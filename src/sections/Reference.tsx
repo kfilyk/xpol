@@ -1,0 +1,118 @@
+// The sign-in panel, the class list, and how to use the stylesheet elsewhere.
+
+export const Panel = () => (
+    <section className="sg-section" id="panel">
+        <h2 className="sg-h">Panel <span>a form alone on a page</span></h2>
+        <div className="sg-demo" style={{ justifyContent: 'center', padding: '32px' }}>
+            <div className="panel">
+                <h1 className="panel-title">MOSAIC</h1>
+                <input className="inputbox lg" placeholder="Email" />
+                <input className="inputbox lg" type="password" placeholder="Password" />
+                <button className="btn cta">Sign in</button>
+                <p className="error">Wrong email or password</p>
+                <p className="fineprint">Access is by invitation.</p>
+                <button className="btn hatched" style={{ marginTop: '16px' }}>Dev sign-in</button>
+            </div>
+        </div>
+        <p className="sg-cap small" style={{ color: 'var(--text-3)', marginTop: '6px' }}>.panel › .panel-title · .inputbox.lg · .btn.cta · .error · .fineprint · .btn.hatched</p>
+    </section>
+);
+
+export const Classes = () => (
+    <section className="sg-section" id="classes">
+        <h2 className="sg-h">Class list <span>everything in xpol.css</span></h2>
+        <table className="sg-table"><tbody>
+            <tr><th>Class</th><th>What it is</th></tr>
+
+            <tr className="sg-group"><td colSpan={2}>Utilities</td></tr>
+            <tr><td>.hidden · .inert · .opaque</td><td>display none · no pointer events · force full opacity on self and children</td></tr>
+            <tr><td>.small · .muted · .note · .error</td><td>10px · grey #C0C0C0 · 10px italic grey hint · error red</td></tr>
+            <tr><td>.bold · .light · .tabular · .nowrap</td><td>weight and number alignment helpers</td></tr>
+            <tr><td>.display · .wide</td><td>Geist Mono 20px app name · uppercase 600 tracked 2px</td></tr>
+            <tr><td>.text-outline · .text-outline-soft</td><td>1px hard black outline for text over images (100% / 50%)</td></tr>
+            <tr><td>.glass</td><td>75% black + 8px backdrop blur</td></tr>
+            <tr><td>.edge · .edge-dim · .edge-hi · .edge-dashed</td><td>inside hairline: 25% white · #242424 · white · dashed empty state</td></tr>
+            <tr><td>.divider-top / -bottom / -left / -right</td><td>1px 25% white border on one side</td></tr>
+            <tr><td>.pixelated · .checker · .hatch</td><td>nearest-neighbour images · 12px checkerboard · fine diagonal hatch</td></tr>
+            <tr><td>.row · .col · .gap-1/2/3 · .grow</td><td>flex row / column, 2 / 4 / 8px gaps, flex: 1</td></tr>
+
+            <tr className="sg-group"><td colSpan={2}>App chrome</td></tr>
+            <tr><td>.toolbar › .toolbar-left · .toolbar-right</td><td>fixed 32px glass bar across the top</td></tr>
+            <tr><td>.app-name</td><td>the product name in the toolbar</td></tr>
+            <tr><td>.sidebar</td><td>fixed glass column under the toolbar; 6px green scrollbar</td></tr>
+            <tr><td>.ruler</td><td>glass measuring strip, 10px text</td></tr>
+            <tr><td>.selected-tool</td><td>green fill for the toolbar item that is on</td></tr>
+
+            <tr className="sg-group"><td colSpan={2}>Icons</td></tr>
+            <tr><td>.icon</td><td>masked SVG from <code>--icon-src</code>, coloured by <code>currentColor</code> or <code>--icon-color</code>; needs an inner <code>&lt;span&gt;</code></td></tr>
+            <tr><td>.icon.button</td><td>20px square button: 50% → 100% with a hairline</td></tr>
+            <tr><td>.icon.chevron · .right .down .left</td><td>8px chevron, the only fold / dropdown indicator</td></tr>
+            <tr><td>.icon.i-check / i-close / i-plus / i-grip / i-chevron</td><td>built-in glyphs</td></tr>
+            <tr><td>.icon.fit · .inset-0…8 · .grow-1/2</td><td>fill parent height · pad inward · scale outward</td></tr>
+            <tr><td>.icon.disabled · .icon.shimmer</td><td>checkerboard, no interaction · stepped attention pulse</td></tr>
+
+            <tr className="sg-group"><td colSpan={2}>Buttons</td></tr>
+            <tr><td>button (bare)</td><td>dim text that brightens on hover</td></tr>
+            <tr><td>.btn · .primary · .danger · .disabled</td><td>text button · white, blue on hover · red on hover · 40%</td></tr>
+            <tr><td>.btn-row</td><td>buttons side by side under a top divider, sharing the width</td></tr>
+            <tr><td>.btn.cta · .btn.hatched</td><td>solid white uppercase, inverts on hover · hatched secondary</td></tr>
+
+            <tr className="sg-group"><td colSpan={2}>Inputs</td></tr>
+            <tr><td>.inputbox · .inputbox.lg</td><td>20px field, 6% white · 34px form field with a real border</td></tr>
+            <tr><td>.search</td><td>transparent field, soft edge that goes white on focus</td></tr>
+            <tr><td>.selection</td><td>native select with a square chevron</td></tr>
+            <tr><td>.option-input</td><td>wrapper: .inputbox + .icon.chevron that opens an .option-list</td></tr>
+            <tr><td>.check · .on</td><td>8px square checkbox</td></tr>
+            <tr><td>.slider-container › .slider · .slider-value</td><td>2px line, 12px square thumb (<code>--color</code>), value centred over it</td></tr>
+            <tr><td>.slider-bar · .opacity .weight › .slider-bar-fill · input · .slider-bar-value</td><td>20px vertical bar, red line handle, set <code>--value</code> (0–1) · checkerboard fading to white · empty, filling white (<code>.empty</code> at 0%, <code>.full</code> at 100%)</td></tr>
+
+            <tr className="sg-group"><td colSpan={2}>Lists, rows, data</td></tr>
+            <tr><td>.option-list › .option-list-item · .active .disabled .danger</td><td>menu; items invert to white</td></tr>
+            <tr><td>.option-list.confirm › .confirm-message</td><td>a question above two items</td></tr>
+            <tr><td>.list-row · .head .off › .label .count</td><td>18px data row; hover 12% white</td></tr>
+            <tr><td>.control-row</td><td>20px label-left, control-right row</td></tr>
+            <tr><td>.swatch</td><td>12px square of a data colour</td></tr>
+            <tr><td>.chip · .active .selected</td><td>24px block of a data colour (<code>--chip-color</code>, <code>--chip-contrast</code>, <code>--chip-outline</code>)</td></tr>
+            <tr><td>.tag</td><td>green click-to-edit value</td></tr>
+            <tr><td>.stats › .stats-table › .stats-label · .stats-percent</td><td>11px two-column figures</td></tr>
+
+            <tr className="sg-group"><td colSpan={2}>Drawers and thumbnails</td></tr>
+            <tr><td>.drawer · .drop-active</td><td>foldable group · blue ring while a drag is over it</td></tr>
+            <tr><td>.drawer-header › .drawer-title</td><td>16px, 10px text, top divider</td></tr>
+            <tr><td>.drawer-hint</td><td>empty state in a dashed inset edge</td></tr>
+            <tr><td>.thumb · .active .selected</td><td>image tile: soft edge · in use: 2px white, 1px black inside it · only selected: 2px blue</td></tr>
+            <tr><td>.thumb-row</td><td>a .thumb with its .slider-bar down the right side</td></tr>
+            <tr><td>.drop-before · .drop-after</td><td>3px blue bar where a dragged item will land</td></tr>
+
+            <tr className="sg-group"><td colSpan={2}>Floating surfaces</td></tr>
+            <tr><td>.popover-container · .popover-right</td><td>black, white hairline, 6px arrow up (or left)</td></tr>
+            <tr><td>.tooltip · .top .left .right</td><td>the smallest popover: plain text, arrow drawn in outline</td></tr>
+            <tr><td>.window · .static</td><td>draggable panel; white ring 2px outside on hover</td></tr>
+            <tr><td>.window-controls › .window-handle › .window-title</td><td>20px title bar; siblings of the handle are icon buttons</td></tr>
+            <tr><td>.window-content</td><td>body of a window</td></tr>
+            <tr><td>.backdrop</td><td>50% black scrim that centres a window</td></tr>
+            <tr><td>.dialog › .dialog-note · .dialog-list</td><td>body of a modal: 280–480px column</td></tr>
+            <tr><td>.panel › .panel-title · .fineprint</td><td>288px bordered form column</td></tr>
+            <tr><td>.edge-handle + -top / -bottom / -left / -right</td><td>4px resize edge, invisible until hovered</td></tr>
+        </tbody></table>
+    </section>
+);
+
+export const Use = () => (
+    <section className="sg-section" id="use">
+        <h2 className="sg-h">Use it elsewhere</h2>
+        <p className="sg-p">Copy <code>xpol.css</code> into the other project and link it. Fonts load from Google Fonts through the <code>@import</code> at the top of the file; replace that line with your own <code>@font-face</code> rules to self-host.</p>
+    <pre className="sg-pre">{`<link rel="stylesheet" href="xpol.css">`}</pre>
+        <h3 className="sg-sub">Brief for another developer or an AI assistant (click to select)</h3>
+    <pre className="sg-pre">{`Style this app with xpol.css. Use its classes and CSS variables; do not invent new colours, radii, shadows or font sizes.
+    - Background #000. Floating chrome uses .glass. No grey fills: only white at 10% / 20% / 40% alpha (--fill-1/2/3).
+    - border-radius is always 0.
+    - Edges are 1px outlines with outline-offset: -1px (.edge-dim at rest, white on hover, 2px when active, plus a 1px black line inside it over images). Use border only for dividers.
+    - IBM Plex Mono 12px, letter-spacing -0.5px. Secondary text 10px (.small). Geist Mono only for the app name (.display).
+    - Spacing 2 / 4 / 8px. Controls 20px tall, list rows 18px, toolbar 32px.
+    - No transitions. Hover = opacity 0.5 -> 1, or invert to white background with black text.
+    - Colour only as signal: --green editable value, --blue selection/focus, --red drag handle, --danger destructive.
+    - Text over images uses .text-outline. Images use .pixelated.
+- Icons are <span class="icon" style="--icon-src:url(x.svg)"><span></span></span>.`}</pre>
+    </section>
+);

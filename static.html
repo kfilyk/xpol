@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>XPOL — style guide</title>
+<link rel="stylesheet" href="xpol.css" />
+<style>
+/* Layout of this guide only. Everything prefixed sg- stays here; the system is xpol.css. */
+:root { --sidebar-width: 160px; }
+
+html { scroll-padding-top: 48px; }
+
+.sg-main {
+    margin-top: var(--toolbar-height);
+    margin-left: var(--sidebar-width);
+    padding: 32px 32px 96px;
+    max-width: 980px;
+}
+
+.sg-nav a {
+    display: block;
+    padding: 2px 8px;
+    color: var(--text-2);
+    text-decoration: none;
+}
+.sg-nav a:hover { background-color: #FFFFFF; color: #000000; }
+
+.sg-section { margin-bottom: 56px; }
+
+.sg-h {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding-bottom: 4px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    font-weight: bolder;
+    text-transform: uppercase;
+}
+.sg-h span { font-size: var(--fs-xs); font-weight: normal; color: var(--text-3); text-transform: none; }
+
+.sg-sub { margin: 24px 0 8px; color: var(--text-2); }
+.sg-sub code, .sg-p code, .sg-table code { color: #FFFFFF; background-color: var(--fill-1); padding: 0px 3px; }
+code { font-family: inherit; }
+
+.sg-p { max-width: 68ch; line-height: 1.5; color: var(--text-2); margin-bottom: 8px; }
+
+.sg-demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px 24px;
+    padding: 16px;
+    outline: 1px solid var(--line-dim);
+    outline-offset: -1px;
+}
+.sg-demo.image {
+    background-image:
+        linear-gradient(120deg, #3b2a55 0%, #8a5a2b 30%, #d8c9a0 48%, #2c4f70 70%, #101820 100%);
+}
+.sg-item { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.sg-item > .sg-cap { font-size: var(--fs-xs); color: var(--text-3); }
+
+.sg-hero { margin-bottom: 56px; }
+.sg-hero h1 { font-family: var(--font-display); font-size: 56px; font-weight: 500; letter-spacing: -3px; line-height: 1; }
+.sg-hero p { margin-top: 12px; }
+
+.sg-rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background-color: var(--line-dim); outline: 1px solid var(--line-dim); }
+.sg-rules > div { background-color: #000000; padding: 10px 12px; line-height: 1.45; color: var(--text-2); }
+.sg-rules b { display: block; color: #FFFFFF; margin-bottom: 2px; }
+.sg-rules i { font-style: normal; color: var(--text-4); margin-right: 6px; }
+
+.sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.sg-sw { outline: 1px solid var(--line-dim); outline-offset: -1px; }
+.sg-sw > div:first-child { height: 40px; }
+.sg-sw > div:last-child { padding: 4px 6px; border-top: 1px solid var(--line-dim); line-height: 1.4; }
+.sg-sw small { display: block; font-size: var(--fs-xs); color: var(--text-3); }
+.sg-onchecker { background-image: var(--checker); background-size: 12px 12px; }
+
+.sg-table { width: 100%; border-collapse: collapse; text-align: left; }
+.sg-table th { font-weight: normal; font-size: var(--fs-xs); color: var(--text-3); padding: 2px 8px 4px 0; border-bottom: 1px solid var(--line); }
+.sg-table td { padding: 3px 8px 3px 0; border-bottom: 1px solid var(--line-dim); vertical-align: top; color: var(--text-2); }
+.sg-table td:first-child { white-space: nowrap; color: #FFFFFF; }
+.sg-table tr.sg-group td { padding-top: 16px; font-size: var(--fs-xs); color: var(--text-3); text-transform: uppercase; border-bottom-color: var(--line); }
+
+.sg-bar { background-color: #FFFFFF; height: 8px; }
+.sg-hbox { width: 64px; outline: 1px solid var(--line); outline-offset: -1px; display: flex; align-items: center; justify-content: center; font-size: var(--fs-xs); }
+
+.sg-pre {
+    margin: 0;
+    padding: 12px;
+    font-family: inherit;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    color: var(--text-2);
+    background-color: var(--fill-1);
+    outline: 1px solid var(--line-dim);
+    outline-offset: -1px;
+    user-select: all;
+}
+
+.sg-fakethumb { display: block; width: 96px; height: 64px; image-rendering: pixelated; }
+
+@media (max-width: 720px) {
+    .sidebar { display: none; }
+    .sg-main { margin-left: 0; padding: 24px 16px 64px; }
+    .sg-rules { grid-template-columns: 1fr; }
+    .sg-hero h1 { font-size: 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ Chrome: the guide is built from the system it documents ═══ -->
+<div class="toolbar">
+    <div class="toolbar-left">
+        <span class="app-name">XPOL</span>
+        <span class="muted small">style guide · v0.1</span>
+    </div>
+    <div class="toolbar-right" style="padding-right: 8px; gap: 8px;">
+        <span class="small muted">extracted from Mosaic</span>
+        <span class="tag">xpol.css</span>
+    </div>
+</div>
+
+<nav class="sidebar sg-nav">
+    <div class="drawer">
+        <div class="drawer-header"><span class="drawer-title"><span class="icon chevron down"><span></span></span>FOUNDATION</span></div>
+        <a href="#rules">Rules</a>
+        <a href="#colour">Colour</a>
+        <a href="#type">Type</a>
+        <a href="#space">Space &amp; size</a>
+        <a href="#lines">Lines &amp; surfaces</a>
+    </div>
+    <div class="drawer">
+        <div class="drawer-header"><span class="drawer-title"><span class="icon chevron down"><span></span></span>COMPONENTS</span></div>
+        <a href="#icons">Icons</a>
+        <a href="#buttons">Buttons</a>
+        <a href="#inputs">Inputs</a>
+        <a href="#sliders">Sliders</a>
+        <a href="#lists">Lists &amp; rows</a>
+        <a href="#chips">Chips &amp; tags</a>
+        <a href="#drawers">Drawers &amp; thumbs</a>
+        <a href="#floating">Popovers &amp; windows</a>
+        <a href="#panel">Panel</a>
+    </div>
+    <div class="drawer">
+        <div class="drawer-header"><span class="drawer-title"><span class="icon chevron down"><span></span></span>REFERENCE</span></div>
+        <a href="#classes">Class list</a>
+        <a href="#use">Use it elsewhere</a>
+    </div>
+</nav>
+
+<main class="sg-main">
+
+<!-- ═══ Hero ═══ -->
+<header class="sg-hero">
+    <h1>XPOL</h1>
+    <p class="sg-p">A black-field, hairline, monospace interface style. Named for crossed polars: the field is black, and colour appears only where there is something to see.</p>
+    <p class="sg-p small">One file, <code>xpol.css</code>. No build step, no JavaScript. Every example on this page is the real class.</p>
+</header>
+
+<!-- ═══ Rules ═══ -->
+<section class="sg-section" id="rules">
+    <h2 class="sg-h">Rules <span>ten habits that make a screen look like it belongs</span></h2>
+    <div class="sg-rules">
+        <div><b><i>01</i>Black field</b>The page is #000000. Chrome floating over content is 75% black with an 8px blur. Nothing is grey-filled.</div>
+        <div><b><i>02</i>Square</b>border-radius is always 0. Buttons, inputs, thumbs, scrollbars, slider handles.</div>
+        <div><b><i>03</i>Hairlines, drawn inside</b>Edges are 1px <code>outline</code> with <code>outline-offset: -1px</code>, so a line never changes a size. Dim → white on hover → 2px when active.</div>
+        <div><b><i>04</i>One typeface, one size</b>IBM Plex Mono 12px, tracked -0.5px. Secondary text is 10px. Hierarchy is brightness and weight, not size.</div>
+        <div><b><i>05</i>2 / 4 / 8</b>All spacing is 2, 4 or 8px. Controls are 20px tall, bars 32px.</div>
+        <div><b><i>06</i>White at low alpha</b>The only fill is white: 10% for a field, 20% for hover, 40% for a line.</div>
+        <div><b><i>07</i>Instant</b>No transitions. Hover either lifts opacity 50% → 100% or inverts to white with black text.</div>
+        <div><b><i>08</i>Colour is information</b>Green: a live, editable value. Blue: selection and focus. Red: the thing being dragged. Pink-red: destructive.</div>
+        <div><b><i>09</i>Hard text outline</b>Text over imagery gets a 1px black outline on four sides, never a soft shadow.</div>
+        <div><b><i>10</i>Pixels stay pixels</b>Images render pixelated. Disabled things get a checkerboard or a hatch, not a grey wash.</div>
+    </div>
+</section>
+
+<!-- ═══ Colour ═══ -->
+<section class="sg-section" id="colour">
+    <h2 class="sg-h">Colour <span>tokens in :root</span></h2>
+
+    <h3 class="sg-sub">Surfaces &amp; fills</h3>
+    <div class="sg-swatches">
+        <div class="sg-sw"><div style="background:var(--bg)"></div><div>--bg<small>#000000</small></div></div>
+        <div class="sg-sw"><div class="sg-onchecker"><div style="height:100%;background:var(--glass)"></div></div><div>--glass<small>#000000C0 + blur 8px</small></div></div>
+        <div class="sg-sw"><div class="sg-onchecker"><div style="height:100%;background:var(--scrim)"></div></div><div>--scrim<small>#00000080</small></div></div>
+        <div class="sg-sw"><div style="background:var(--field)"></div><div>--field<small>#0A0A0A</small></div></div>
+        <div class="sg-sw"><div style="background:var(--fill-1)"></div><div>--fill-1<small>#FFFFFF10 · field</small></div></div>
+        <div class="sg-sw"><div style="background:var(--fill-2)"></div><div>--fill-2<small>#FFFFFF20 · hover</small></div></div>
+        <div class="sg-sw"><div style="background:var(--fill-3)"></div><div>--fill-3<small>#FFFFFF40</small></div></div>
+        <div class="sg-sw"><div style="background:var(--fg)"></div><div>--fg<small>#FFFFFF · inverted</small></div></div>
+    </div>
+
+    <h3 class="sg-sub">Lines</h3>
+    <div class="sg-swatches">
+        <div class="sg-sw"><div style="background:var(--line-dim)"></div><div>--line-dim<small>#242424 · resting edge</small></div></div>
+        <div class="sg-sw"><div style="background:var(--line-soft)"></div><div>--line-soft<small>#333333 · large input</small></div></div>
+        <div class="sg-sw"><div style="background:var(--line)"></div><div>--line<small>#FFFFFF40 · divider</small></div></div>
+        <div class="sg-sw"><div style="background:var(--line-mid)"></div><div>--line-mid<small>#FFFFFF80 · hover</small></div></div>
+        <div class="sg-sw"><div style="background:var(--line-hi)"></div><div>--line-hi<small>#FFFFFF · active</small></div></div>
+    </div>
+
+    <h3 class="sg-sub">Text</h3>
+    <div class="sg-swatches">
+        <div class="sg-sw"><div style="background:var(--text)"></div><div>--text<small>#FFFFFF</small></div></div>
+        <div class="sg-sw"><div style="background:var(--text-2)"></div><div>--text-2<small>#C0C0C0 · items, units</small></div></div>
+        <div class="sg-sw"><div style="background:var(--text-3)"></div><div>--text-3<small>#808080 · notes</small></div></div>
+        <div class="sg-sw"><div style="background:var(--text-4)"></div><div>--text-4<small>#666666 · placeholder</small></div></div>
+    </div>
+
+    <h3 class="sg-sub">Signal</h3>
+    <div class="sg-swatches">
+        <div class="sg-sw"><div style="background:var(--green)"></div><div>--green<small>#2C9F70 · editable value</small></div></div>
+        <div class="sg-sw"><div style="background:var(--green-hi)"></div><div>--green-hi<small>#4CAF50 · selected tool</small></div></div>
+        <div class="sg-sw"><div style="background:var(--blue)"></div><div>--blue<small>#2563EB · selection, focus</small></div></div>
+        <div class="sg-sw"><div style="background:var(--red)"></div><div>--red<small>#E03010 · drag handle</small></div></div>
+        <div class="sg-sw"><div style="background:var(--danger)"></div><div>--danger<small>#FF5555 · destructive</small></div></div>
+    </div>
+</section>
+
+<!-- ═══ Type ═══ -->
+<section class="sg-section" id="type">
+    <h2 class="sg-h">Type <span>IBM Plex Mono · Geist Mono for the app name only</span></h2>
+    <table class="sg-table">
+        <tr><th>Sample</th><th>Token / class</th><th>Use</th></tr>
+        <tr><td><span class="display">Mosaic</span></td><td><code>.display</code> · --fs-lg 20px</td><td>App name. Geist Mono.</td></tr>
+        <tr><td><span style="font-size:22px" class="wide">SIGN IN</span></td><td><code>.panel-title</code> · --fs-xl 22px</td><td>Title of a sign-in panel. 600, tracked 2px.</td></tr>
+        <tr><td>Quartz 42.7% of area</td><td>--fs 12px</td><td>Everything. Tracked -0.5px.</td></tr>
+        <tr><td><span class="bold">LAYER 3</span></td><td><code>.bold</code></td><td>Window titles, active chips.</td></tr>
+        <tr><td><span class="muted">µm / px</span></td><td><code>.muted</code> · --text-2</td><td>Units, menu items at rest.</td></tr>
+        <tr><td><span style="font-size:11px" class="light">Plagioclase</span></td><td><code>.stats</code> · --fs-sm 11px</td><td>Dense tables; labels lighter weight.</td></tr>
+        <tr><td><span class="small">CANVAS</span></td><td><code>.small</code> · --fs-xs 10px</td><td>Drawer headers, counts, values on sliders.</td></tr>
+        <tr><td><span class="note">Drop an image here</span></td><td><code>.note</code></td><td>Hints and empty states. 10px italic grey.</td></tr>
+        <tr><td><span class="wide small">Continue</span></td><td><code>.wide</code></td><td>Uppercase calls to action. Tracked 2px.</td></tr>
+        <tr><td><span class="error">Wrong password</span></td><td><code>.error</code></td><td>Error text.</td></tr>
+    </table>
+
+    <h3 class="sg-sub">Over imagery: <code>.text-outline</code> and <code>.text-outline-soft</code></h3>
+    <div class="sg-demo image">
+        <span class="text-outline">250 µm · .text-outline</span>
+        <span class="text-outline-soft">250 µm · .text-outline-soft</span>
+        <span>250 µm · none</span>
+    </div>
+</section>
+
+<!-- ═══ Space ═══ -->
+<section class="sg-section" id="space">
+    <h2 class="sg-h">Space &amp; size <span>2 / 4 / 8, then doubles</span></h2>
+    <div class="sg-demo">
+        <div class="sg-item"><div class="sg-bar" style="width:2px"></div><span class="sg-cap">--s-1 · 2</span></div>
+        <div class="sg-item"><div class="sg-bar" style="width:4px"></div><span class="sg-cap">--s-2 · 4</span></div>
+        <div class="sg-item"><div class="sg-bar" style="width:8px"></div><span class="sg-cap">--s-3 · 8</span></div>
+        <div class="sg-item"><div class="sg-bar" style="width:16px"></div><span class="sg-cap">--s-4 · 16</span></div>
+        <div class="sg-item"><div class="sg-bar" style="width:24px"></div><span class="sg-cap">--s-5 · 24</span></div>
+        <div class="sg-item"><div class="sg-bar" style="width:32px"></div><span class="sg-cap">--s-6 · 32</span></div>
+    </div>
+    <h3 class="sg-sub">Heights</h3>
+    <div class="sg-demo" style="align-items:flex-end">
+        <div class="sg-item"><div class="sg-hbox" style="height:16px">16</div><span class="sg-cap">--h-xs · drawer header</span></div>
+        <div class="sg-item"><div class="sg-hbox" style="height:18px">18</div><span class="sg-cap">--h-sm · list row</span></div>
+        <div class="sg-item"><div class="sg-hbox" style="height:20px">20</div><span class="sg-cap">--h · control, title bar</span></div>
+        <div class="sg-item"><div class="sg-hbox" style="height:24px">24</div><span class="sg-cap">--h-md · chip, ruler</span></div>
+        <div class="sg-item"><div class="sg-hbox" style="height:32px">32</div><span class="sg-cap">--h-lg · toolbar</span></div>
+        <div class="sg-item"><div class="sg-hbox" style="height:34px">34</div><span class="sg-cap">--h-xl · large input</span></div>
+    </div>
+</section>
+
+<!-- ═══ Lines ═══ -->
+<section class="sg-section" id="lines">
+    <h2 class="sg-h">Lines &amp; surfaces <span>outlines inside the box</span></h2>
+    <div class="sg-demo">
+        <div class="sg-item"><div class="edge-dim" style="width:96px;height:48px"></div><span class="sg-cap">.edge-dim · rest</span></div>
+        <div class="sg-item"><div class="edge" style="width:96px;height:48px"></div><span class="sg-cap">.edge · chrome</span></div>
+        <div class="sg-item"><div class="edge-hi" style="width:96px;height:48px"></div><span class="sg-cap">.edge-hi · active</span></div>
+        <div class="sg-item"><div style="width:96px;height:48px;outline:2px solid var(--blue);outline-offset:-2px"></div><span class="sg-cap">2px --blue · selected</span></div>
+        <div class="sg-item"><div class="edge-dashed" style="width:96px;height:48px"></div><span class="sg-cap">.edge-dashed · empty</span></div>
+    </div>
+    <h3 class="sg-sub">Glass and patterns</h3>
+    <div class="sg-demo image">
+        <div class="sg-item"><div class="glass edge" style="width:120px;height:48px;display:flex;align-items:center;justify-content:center">.glass</div></div>
+        <div class="sg-item"><div class="checker" style="width:120px;height:48px;background-color:#000"></div><span class="sg-cap text-outline" style="color:#fff">.checker</span></div>
+        <div class="sg-item"><div class="hatch edge-dim" style="width:120px;height:48px;background-color:#000"></div><span class="sg-cap text-outline" style="color:#fff">.hatch</span></div>
+    </div>
+</section>
+
+<!-- ═══ Icons ═══ -->
+<section class="sg-section" id="icons">
+    <h2 class="sg-h">Icons <span>.icon — any SVG, used as a mask, coloured by currentColor</span></h2>
+    <div class="sg-demo">
+        <div class="sg-item">
+            <div class="row gap-3">
+                <span class="icon i-check"><span></span></span>
+                <span class="icon i-close"><span></span></span>
+                <span class="icon i-plus"><span></span></span>
+                <span class="icon i-grip"><span></span></span>
+            </div>
+            <span class="sg-cap">.icon · 1em, inherits colour</span>
+        </div>
+        <div class="sg-item">
+            <div class="row">
+                <span class="icon button i-check"><span></span></span>
+                <span class="icon button i-plus"><span></span></span>
+                <span class="icon button i-close"><span></span></span>
+                <span class="icon button i-grip"><span></span></span>
+            </div>
+            <span class="sg-cap">.icon.button · 20px, hover me</span>
+        </div>
+        <div class="sg-item">
+            <div class="row gap-3" style="height:20px">
+                <span class="icon chevron"><span></span></span>
+                <span class="icon chevron right"><span></span></span>
+                <span class="icon chevron down"><span></span></span>
+                <span class="icon chevron left"><span></span></span>
+            </div>
+            <span class="sg-cap">.icon.chevron · .right .down .left</span>
+        </div>
+        <div class="sg-item">
+            <div class="row gap-3">
+                <span class="icon button i-check" style="--icon-color: var(--green)"><span></span></span>
+                <span class="icon button i-close" style="--icon-color: var(--danger)"><span></span></span>
+            </div>
+            <span class="sg-cap">--icon-color</span>
+        </div>
+        <div class="sg-item">
+            <div class="row gap-3">
+                <span class="icon button i-plus selected-tool opaque"><span></span></span>
+                <span class="icon button i-plus shimmer"><span></span></span>
+            </div>
+            <span class="sg-cap">.selected-tool · .shimmer</span>
+        </div>
+    </div>
+    <h3 class="sg-sub">Markup</h3>
+    <pre class="sg-pre">&lt;span class="icon button" style="--icon-src: url(icons/save.svg)"&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;</pre>
+</section>
+
+<!-- ═══ Buttons ═══ -->
+<section class="sg-section" id="buttons">
+    <h2 class="sg-h">Buttons</h2>
+    <div class="sg-demo">
+        <div class="sg-item">
+            <div class="row gap-3"><button>Bare button</button><button>Another</button></div>
+            <span class="sg-cap">&lt;button&gt; · 50% → 100%</span>
+        </div>
+        <div class="sg-item">
+            <div class="edge-dim" style="width:280px">
+                <div class="btn-row" style="border-top:none">
+                    <div class="btn">Keep as layer</div>
+                    <div class="btn danger">Discard</div>
+                    <div class="btn primary">Import</div>
+                </div>
+            </div>
+            <span class="sg-cap">.btn-row › .btn · .btn.danger · .btn.primary</span>
+        </div>
+        <div class="sg-item">
+            <div class="row gap-3"><div class="btn disabled">Disabled</div></div>
+            <span class="sg-cap">.btn.disabled</span>
+        </div>
+        <div class="sg-item">
+            <button class="btn cta">Continue</button>
+            <span class="sg-cap">.btn.cta</span>
+        </div>
+        <div class="sg-item">
+            <button class="btn hatched">Dev sign-in</button>
+            <span class="sg-cap">.btn.hatched</span>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ Inputs ═══ -->
+<section class="sg-section" id="inputs">
+    <h2 class="sg-h">Inputs</h2>
+    <div class="sg-demo">
+        <div class="sg-item">
+            <input class="inputbox" placeholder="Sample name" />
+            <span class="sg-cap">.inputbox</span>
+        </div>
+        <div class="sg-item">
+            <input class="inputbox" value="TS-027" style="width:80px" />
+            <span class="sg-cap">.inputbox · filled</span>
+        </div>
+        <div class="sg-item">
+            <input class="search" placeholder="Search labels" />
+            <span class="sg-cap">.search</span>
+        </div>
+        <div class="sg-item">
+            <select class="selection"><option>µm</option><option>mm</option><option>px</option></select>
+            <span class="sg-cap">.selection</span>
+        </div>
+        <div class="sg-item">
+            <span class="option-input"><input class="inputbox" value="Granite" style="width:96px" /><span class="icon chevron down"><span></span></span></span>
+            <span class="sg-cap">.option-input</span>
+        </div>
+        <div class="sg-item">
+            <div class="row gap-3" style="height:20px"><span class="check"></span><span class="check on"></span></div>
+            <span class="sg-cap">.check · .check.on</span>
+        </div>
+        <div class="sg-item">
+            <input class="inputbox lg" placeholder="Email" style="width:200px" />
+            <span class="sg-cap">.inputbox.lg</span>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ Sliders ═══ -->
+<section class="sg-section" id="sliders">
+    <h2 class="sg-h">Sliders</h2>
+    <div class="sg-demo">
+        <div class="sg-item">
+            <div class="slider-container"><input class="slider" type="range" min="0" max="100" value="40" /><span class="slider-value">40</span></div>
+            <span class="sg-cap">.slider-container › .slider + .slider-value</span>
+        </div>
+        <div class="sg-item">
+            <div class="slider-container"><input class="slider" type="range" min="0" max="100" value="70" style="--color: var(--green)" /></div>
+            <span class="sg-cap">--color on .slider</span>
+        </div>
+        <div class="sg-item">
+            <div class="row gap-3" style="height:96px;align-items:stretch"><div class="slider-bar opacity" style="--value:0.65"><div class="slider-bar-fill"></div><input type="range" min="0" max="1" step="0.01" value="0.65" oninput="const b=this.parentNode,v=+this.value;b.style.setProperty('--value',v);b.classList.toggle('empty',v<0.005);b.classList.toggle('full',v>=0.995);b.lastElementChild.textContent=Math.round(v*100)+'%'" /><span class="slider-bar-value">65%</span></div><div class="slider-bar opacity full" style="--value:1"><div class="slider-bar-fill"></div><input type="range" min="0" max="1" step="0.01" value="1" oninput="const b=this.parentNode,v=+this.value;b.style.setProperty('--value',v);b.classList.toggle('empty',v<0.005);b.classList.toggle('full',v>=0.995);b.lastElementChild.textContent=Math.round(v*100)+'%'" /><span class="slider-bar-value">100%</span></div></div>
+            <span class="sg-cap">.slider-bar.opacity</span>
+        </div>
+        <div class="sg-item">
+            <div class="row gap-3" style="height:96px;align-items:stretch"><div class="slider-bar weight empty" style="--value:0"><div class="slider-bar-fill"></div><input type="range" min="0" max="1" step="0.01" value="0" oninput="const b=this.parentNode,v=+this.value;b.style.setProperty('--value',v);b.classList.toggle('empty',v<0.005);b.classList.toggle('full',v>=0.995);b.lastElementChild.textContent=Math.round(v*100)+'%'" /><span class="slider-bar-value">0%</span></div><div class="slider-bar weight" style="--value:0.37"><div class="slider-bar-fill"></div><input type="range" min="0" max="1" step="0.01" value="0.37" oninput="const b=this.parentNode,v=+this.value;b.style.setProperty('--value',v);b.classList.toggle('empty',v<0.005);b.classList.toggle('full',v>=0.995);b.lastElementChild.textContent=Math.round(v*100)+'%'" /><span class="slider-bar-value">37%</span></div><div class="slider-bar weight" style="--value:0.63"><div class="slider-bar-fill"></div><input type="range" min="0" max="1" step="0.01" value="0.63" oninput="const b=this.parentNode,v=+this.value;b.style.setProperty('--value',v);b.classList.toggle('empty',v<0.005);b.classList.toggle('full',v>=0.995);b.lastElementChild.textContent=Math.round(v*100)+'%'" /><span class="slider-bar-value">63%</span></div><div class="slider-bar weight full" style="--value:1"><div class="slider-bar-fill"></div><input type="range" min="0" max="1" step="0.01" value="1" oninput="const b=this.parentNode,v=+this.value;b.style.setProperty('--value',v);b.classList.toggle('empty',v<0.005);b.classList.toggle('full',v>=0.995);b.lastElementChild.textContent=Math.round(v*100)+'%'" /><span class="slider-bar-value">100%</span></div></div>
+            <span class="sg-cap">.slider-bar.weight<br>› .slider-bar-fill + input + .slider-bar-value</span>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ Lists ═══ -->
+<section class="sg-section" id="lists">
+    <h2 class="sg-h">Lists &amp; rows</h2>
+    <div class="sg-demo">
+        <div class="sg-item">
+            <div class="edge-hi" style="background:#000">
+                <div class="option-list">
+                    <div class="option-list-item">Rename</div>
+                    <div class="option-list-item active">Duplicate</div>
+                    <div class="option-list-item disabled">Merge down</div>
+                    <div class="option-list-item danger">Delete</div>
+                </div>
+            </div>
+            <span class="sg-cap">.option-list › .option-list-item · .active .disabled .danger</span>
+        </div>
+        <div class="sg-item">
+            <div class="edge-hi" style="background:#000">
+                <div class="option-list confirm">
+                    <div class="confirm-message">Delete sample TS-027 and its 6 layers?</div>
+                    <div class="option-list-item">Cancel</div>
+                    <div class="option-list-item danger">Delete</div>
+                </div>
+            </div>
+            <span class="sg-cap">.option-list.confirm › .confirm-message</span>
+        </div>
+        <div class="sg-item">
+            <div class="edge-dim" style="width:220px">
+                <div class="list-row head"><span class="check on"></span><span class="label">All classes</span><span class="count">4</span></div>
+                <div class="list-row"><span class="check on"></span><span class="swatch" style="background:#E8E4D8"></span><span class="label">Quartz</span><span class="count">18 204</span></div>
+                <div class="list-row"><span class="check on"></span><span class="swatch" style="background:#C97B4A"></span><span class="label">K-feldspar</span><span class="count">9 310</span></div>
+                <div class="list-row off"><span class="check"></span><span class="swatch" style="background:#5B7F4F"></span><span class="label">Hornblende</span><span class="count">2 071</span></div>
+            </div>
+            <span class="sg-cap">.list-row · .head .off › .check .swatch .label .count</span>
+        </div>
+        <div class="sg-item">
+            <div class="edge-dim" style="width:200px">
+                <div class="stats">
+                    <table class="stats-table">
+                        <tr><td class="stats-label">Quartz</td><td class="stats-percent">42.7%</td></tr>
+                        <tr><td class="stats-label">K-feldspar</td><td class="stats-percent">31.0%</td></tr>
+                        <tr><td class="stats-label">Plagioclase</td><td class="stats-percent">19.4%</td></tr>
+                        <tr><td class="stats-label">Biotite</td><td class="stats-percent">6.9%</td></tr>
+                    </table>
+                </div>
+            </div>
+            <span class="sg-cap">.stats › .stats-table › .stats-label .stats-percent</span>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ Chips ═══ -->
+<section class="sg-section" id="chips">
+    <h2 class="sg-h">Chips &amp; tags <span>the colour comes from the data</span></h2>
+    <div class="sg-demo">
+        <div class="sg-item">
+            <div class="row gap-1" style="align-items:flex-start">
+                <span class="chip" style="--chip-color:#E8E4D8; --chip-contrast:#000">Quartz</span>
+                <span class="chip active" style="--chip-color:#C97B4A; --chip-contrast:#000">K-feldspar</span>
+                <span class="chip selected" style="--chip-color:#5B7F4F">Hornblende</span>
+                <span class="chip" style="--chip-color:#3D4E8C">Kyanite</span>
+                <span class="chip" style="--chip-color:#7A2E3A">Garnet</span>
+                <span class="chip">No colour</span>
+            </div>
+            <span class="sg-cap">.chip · .active · .selected — set --chip-color and --chip-contrast</span>
+        </div>
+        <div class="sg-item">
+            <div class="row gap-2"><span class="muted">scale</span><span class="tag">0.52</span><span class="muted">µm/px</span></div>
+            <span class="sg-cap">.tag · a value you can click to edit</span>
+        </div>
+        <div class="sg-item">
+            <div class="row gap-2"><span class="swatch" style="background:#C97B4A"></span><span class="swatch" style="background:#3D4E8C"></span><span class="swatch" style="background:#E8E4D8"></span></div>
+            <span class="sg-cap">.swatch</span>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ Drawers ═══ -->
+<section class="sg-section" id="drawers">
+    <h2 class="sg-h">Drawers &amp; thumbnails</h2>
+    <div class="sg-demo">
+        <div class="sg-item">
+            <div class="col gap-1 edge" style="width:148px;padding:2px;box-sizing:border-box">
+                <div class="drawer">
+                    <div class="drawer-header"><span class="drawer-title"><span class="icon chevron down"><span></span></span>CANVAS</span><span>3</span></div>
+                    <div class="thumb-row"><div class="thumb active"><svg class="sg-fakethumb" style="width:100%" viewBox="0 0 12 8" preserveAspectRatio="none" shape-rendering="crispEdges"><rect width="12" height="8" fill="#2c4f70"/><rect x="0" y="0" width="5" height="4" fill="#8a5a2b"/><rect x="5" y="2" width="4" height="6" fill="#d8c9a0"/><rect x="9" y="0" width="3" height="3" fill="#3b2a55"/></svg></div><div class="slider-bar opacity" style="--value:0.5"><div class="slider-bar-fill"></div><input type="range" min="0" max="1" step="0.01" value="0.5" oninput="const b=this.parentNode,v=+this.value;b.style.setProperty('--value',v);b.classList.toggle('empty',v<0.005);b.classList.toggle('full',v>=0.995);b.lastElementChild.textContent=Math.round(v*100)+'%'" /><span class="slider-bar-value">50%</span></div></div>
+                    <div class="thumb-row"><div class="thumb selected"><svg class="sg-fakethumb" style="width:100%" viewBox="0 0 12 8" preserveAspectRatio="none" shape-rendering="crispEdges"><rect width="12" height="8" fill="#1a1a1a"/><rect x="0" y="0" width="5" height="4" fill="#666"/><rect x="5" y="2" width="4" height="6" fill="#ccc"/><rect x="9" y="0" width="3" height="3" fill="#333"/></svg></div><div class="slider-bar opacity full" style="--value:1"><div class="slider-bar-fill"></div><input type="range" min="0" max="1" step="0.01" value="1" oninput="const b=this.parentNode,v=+this.value;b.style.setProperty('--value',v);b.classList.toggle('empty',v<0.005);b.classList.toggle('full',v>=0.995);b.lastElementChild.textContent=Math.round(v*100)+'%'" /><span class="slider-bar-value">100%</span></div></div>
+                    <div class="thumb-row"><div class="thumb drop-after"><svg class="sg-fakethumb" style="width:100%" viewBox="0 0 12 8" preserveAspectRatio="none" shape-rendering="crispEdges"><rect width="12" height="8" fill="#5B7F4F"/><rect x="0" y="0" width="5" height="4" fill="#C97B4A"/><rect x="5" y="2" width="4" height="6" fill="#E8E4D8"/><rect x="9" y="0" width="3" height="3" fill="#3D4E8C"/></svg></div><div class="slider-bar weight empty" style="--value:0"><div class="slider-bar-fill"></div><input type="range" min="0" max="1" step="0.01" value="0" oninput="const b=this.parentNode,v=+this.value;b.style.setProperty('--value',v);b.classList.toggle('empty',v<0.005);b.classList.toggle('full',v>=0.995);b.lastElementChild.textContent=Math.round(v*100)+'%'" /><span class="slider-bar-value">0%</span></div></div>
+                </div>
+                <div class="drawer" style="margin-top:4px">
+                    <div class="drawer-header"><span class="drawer-title"><span class="icon chevron down"><span></span></span>SERIES</span></div>
+                    <div class="drawer-hint">Drop images here</div>
+                </div>
+                <div class="drawer">
+                    <div class="drawer-header"><span class="drawer-title"><span class="icon chevron right"><span></span></span>MAPS</span><span>2</span></div>
+                </div>
+            </div>
+            <span class="sg-cap">.drawer › .drawer-header › .drawer-title<br>.thumb-row › .thumb + .slider-bar<br>.thumb · .active · .selected · .drop-after<br>.drawer-hint</span>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ Floating ═══ -->
+<section class="sg-section" id="floating">
+    <h2 class="sg-h">Popovers, tooltips &amp; windows</h2>
+    <div class="sg-demo" style="padding-top:24px">
+        <div class="sg-item">
+            <div class="popover-container" style="width:180px">
+                <div style="padding:4px">
+                    <div class="control-row"><span>Visible</span><span class="check on"></span></div>
+                    <div class="control-row"><span>Angle</span><input class="inputbox" value="67.5" style="width:48px;text-align:right" /></div>
+                    <div class="control-row"><span>Blend</span><select class="selection"><option>lighten</option><option>normal</option></select></div>
+                </div>
+            </div>
+            <span class="sg-cap">.popover-container › .control-row</span>
+        </div>
+        <div class="sg-item">
+            <div class="popover-container popover-right" style="margin-left:8px"><div class="option-list"><div class="option-list-item">Opens right</div><div class="option-list-item">Arrow points left</div></div></div>
+            <span class="sg-cap">.popover-container.popover-right</span>
+        </div>
+        <div class="sg-item">
+            <div class="tooltip" style="position:relative">Fill region <span class="muted">· F</span></div>
+            <span class="sg-cap">.tooltip</span>
+        </div>
+        <div class="sg-item">
+            <div class="window static">
+                <div class="window-controls">
+                    <div class="window-handle"><button class="window-title">STATS <span class="light small">TS-027</span></button></div>
+                    <span class="icon button i-grip"><span></span></span>
+                    <span class="icon button i-close"><span></span></span>
+                </div>
+                <div class="window-content">
+                    <div class="stats" style="width:200px">
+                        <table class="stats-table">
+                            <tr><td class="stats-label">Grains</td><td class="stats-percent">1 482</td></tr>
+                            <tr><td class="stats-label">Mean area</td><td class="stats-percent">0.031 mm²</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <span class="sg-cap">.window › .window-controls › .window-handle › .window-title<br>.window-content · hover for the ring</span>
+        </div>
+        <div class="sg-item">
+            <div class="window static">
+                <div class="window-controls"><div class="window-handle"><button class="window-title">IMPORT SEGMENTATION MAP</button></div></div>
+                <div class="window-content">
+                    <div class="dialog">
+                        <div class="dialog-note">TS-027_segmap.png</div>
+                        <div class="dialog-list">
+                            <div class="list-row"><span class="check on"></span><span class="swatch" style="background:#E8E4D8"></span><span class="label">Quartz</span><span class="count">18 204</span></div>
+                            <div class="list-row"><span class="check on"></span><span class="swatch" style="background:#C97B4A"></span><span class="label">K-feldspar</span><span class="count">9 310</span></div>
+                        </div>
+                        <div class="btn-row"><div class="btn">Keep as layer</div><div class="btn primary">Import</div></div>
+                    </div>
+                </div>
+            </div>
+            <span class="sg-cap">.dialog › .dialog-note · .dialog-list · .btn-row<br>wrap in .backdrop to make it modal</span>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ Panel ═══ -->
+<section class="sg-section" id="panel">
+    <h2 class="sg-h">Panel <span>a form alone on a page</span></h2>
+    <div class="sg-demo" style="justify-content:center;padding:32px">
+        <div class="panel">
+            <h1 class="panel-title">MOSAIC</h1>
+            <input class="inputbox lg" placeholder="Email" />
+            <input class="inputbox lg" type="password" placeholder="Password" />
+            <button class="btn cta">Sign in</button>
+            <p class="error">Wrong email or password</p>
+            <p class="fineprint">Access is by invitation.</p>
+            <button class="btn hatched" style="margin-top:16px">Dev sign-in</button>
+        </div>
+    </div>
+    <p class="sg-cap small" style="color:var(--text-3);margin-top:6px">.panel › .panel-title · .inputbox.lg · .btn.cta · .error · .fineprint · .btn.hatched</p>
+</section>
+
+<!-- ═══ Class list ═══ -->
+<section class="sg-section" id="classes">
+    <h2 class="sg-h">Class list <span>everything in xpol.css</span></h2>
+    <table class="sg-table">
+        <tr><th>Class</th><th>What it is</th></tr>
+
+        <tr class="sg-group"><td colspan="2">Utilities</td></tr>
+        <tr><td>.hidden · .inert · .opaque</td><td>display none · no pointer events · force full opacity on self and children</td></tr>
+        <tr><td>.small · .muted · .note · .error</td><td>10px · grey #C0C0C0 · 10px italic grey hint · error red</td></tr>
+        <tr><td>.bold · .light · .tabular · .nowrap</td><td>weight and number alignment helpers</td></tr>
+        <tr><td>.display · .wide</td><td>Geist Mono 20px app name · uppercase 600 tracked 2px</td></tr>
+        <tr><td>.text-outline · .text-outline-soft</td><td>1px hard black outline for text over images (100% / 50%)</td></tr>
+        <tr><td>.glass</td><td>75% black + 8px backdrop blur</td></tr>
+        <tr><td>.edge · .edge-dim · .edge-hi · .edge-dashed</td><td>inside hairline: 25% white · #242424 · white · dashed empty state</td></tr>
+        <tr><td>.divider-top / -bottom / -left / -right</td><td>1px 25% white border on one side</td></tr>
+        <tr><td>.pixelated · .checker · .hatch</td><td>nearest-neighbour images · 12px checkerboard · fine diagonal hatch</td></tr>
+        <tr><td>.row · .col · .gap-1/2/3 · .grow</td><td>flex row / column, 2 / 4 / 8px gaps, flex: 1</td></tr>
+
+        <tr class="sg-group"><td colspan="2">App chrome</td></tr>
+        <tr><td>.toolbar › .toolbar-left · .toolbar-right</td><td>fixed 32px glass bar across the top</td></tr>
+        <tr><td>.app-name</td><td>the product name in the toolbar</td></tr>
+        <tr><td>.sidebar</td><td>fixed glass column under the toolbar; 6px green scrollbar</td></tr>
+        <tr><td>.ruler</td><td>glass measuring strip, 10px text</td></tr>
+        <tr><td>.selected-tool</td><td>green fill for the toolbar item that is on</td></tr>
+
+        <tr class="sg-group"><td colspan="2">Icons</td></tr>
+        <tr><td>.icon</td><td>masked SVG from <code>--icon-src</code>, coloured by <code>currentColor</code> or <code>--icon-color</code>; needs an inner <code>&lt;span&gt;</code></td></tr>
+        <tr><td>.icon.button</td><td>20px square button: 50% → 100% with a hairline</td></tr>
+        <tr><td>.icon.chevron · .right .down .left</td><td>8px chevron, the only fold / dropdown indicator</td></tr>
+        <tr><td>.icon.i-check / i-close / i-plus / i-grip / i-chevron</td><td>built-in glyphs</td></tr>
+        <tr><td>.icon.fit · .inset-0…8 · .grow-1/2</td><td>fill parent height · pad inward · scale outward</td></tr>
+        <tr><td>.icon.disabled · .icon.shimmer</td><td>checkerboard, no interaction · stepped attention pulse</td></tr>
+
+        <tr class="sg-group"><td colspan="2">Buttons</td></tr>
+        <tr><td>button (bare)</td><td>dim text that brightens on hover</td></tr>
+        <tr><td>.btn · .primary · .danger · .disabled</td><td>text button · white, blue on hover · red on hover · 40%</td></tr>
+        <tr><td>.btn-row</td><td>buttons side by side under a top divider, sharing the width</td></tr>
+        <tr><td>.btn.cta · .btn.hatched</td><td>solid white uppercase, inverts on hover · hatched secondary</td></tr>
+
+        <tr class="sg-group"><td colspan="2">Inputs</td></tr>
+        <tr><td>.inputbox · .inputbox.lg</td><td>20px field, 6% white · 34px form field with a real border</td></tr>
+        <tr><td>.search</td><td>transparent field, soft edge that goes white on focus</td></tr>
+        <tr><td>.selection</td><td>native select with a square chevron</td></tr>
+        <tr><td>.option-input</td><td>wrapper: .inputbox + .icon.chevron that opens an .option-list</td></tr>
+        <tr><td>.check · .on</td><td>8px square checkbox</td></tr>
+        <tr><td>.slider-container › .slider · .slider-value</td><td>2px line, 12px square thumb (<code>--color</code>), value centred over it</td></tr>
+        <tr><td>.slider-bar · .opacity .weight › .slider-bar-fill · input · .slider-bar-value</td><td>20px vertical bar, red line handle, set <code>--value</code> (0–1) · checkerboard fading to white · empty, filling white (<code>.empty</code> at 0%, <code>.full</code> at 100%)</td></tr>
+
+        <tr class="sg-group"><td colspan="2">Lists, rows, data</td></tr>
+        <tr><td>.option-list › .option-list-item · .active .disabled .danger</td><td>menu; items invert to white</td></tr>
+        <tr><td>.option-list.confirm › .confirm-message</td><td>a question above two items</td></tr>
+        <tr><td>.list-row · .head .off › .label .count</td><td>18px data row; hover 12% white</td></tr>
+        <tr><td>.control-row</td><td>20px label-left, control-right row</td></tr>
+        <tr><td>.swatch</td><td>12px square of a data colour</td></tr>
+        <tr><td>.chip · .active .selected</td><td>24px block of a data colour (<code>--chip-color</code>, <code>--chip-contrast</code>, <code>--chip-outline</code>)</td></tr>
+        <tr><td>.tag</td><td>green click-to-edit value</td></tr>
+        <tr><td>.stats › .stats-table › .stats-label · .stats-percent</td><td>11px two-column figures</td></tr>
+
+        <tr class="sg-group"><td colspan="2">Drawers and thumbnails</td></tr>
+        <tr><td>.drawer · .drop-active</td><td>foldable group · blue ring while a drag is over it</td></tr>
+        <tr><td>.drawer-header › .drawer-title</td><td>16px, 10px text, top divider</td></tr>
+        <tr><td>.drawer-hint</td><td>empty state in a dashed inset edge</td></tr>
+        <tr><td>.thumb · .active .selected</td><td>image tile: soft edge · in use: 2px white, 1px black inside it · only selected: 2px blue</td></tr>
+        <tr><td>.thumb-row</td><td>a .thumb with its .slider-bar down the right side</td></tr>
+        <tr><td>.drop-before · .drop-after</td><td>3px blue bar where a dragged item will land</td></tr>
+
+        <tr class="sg-group"><td colspan="2">Floating surfaces</td></tr>
+        <tr><td>.popover-container · .popover-right</td><td>black, white hairline, 6px arrow up (or left)</td></tr>
+        <tr><td>.tooltip</td><td>black, white hairline, 6×8px padding</td></tr>
+        <tr><td>.window · .static</td><td>draggable panel; white ring 2px outside on hover</td></tr>
+        <tr><td>.window-controls › .window-handle › .window-title</td><td>20px title bar; siblings of the handle are icon buttons</td></tr>
+        <tr><td>.window-content</td><td>body of a window</td></tr>
+        <tr><td>.backdrop</td><td>50% black scrim that centres a window</td></tr>
+        <tr><td>.dialog › .dialog-note · .dialog-list</td><td>body of a modal: 280–480px column</td></tr>
+        <tr><td>.panel › .panel-title · .fineprint</td><td>288px bordered form column</td></tr>
+        <tr><td>.edge-handle + -top / -bottom / -left / -right</td><td>4px resize edge, invisible until hovered</td></tr>
+    </table>
+</section>
+
+<!-- ═══ Use ═══ -->
+<section class="sg-section" id="use">
+    <h2 class="sg-h">Use it elsewhere</h2>
+    <p class="sg-p">Copy <code>xpol.css</code> into the other project and link it. Fonts load from Google Fonts through the <code>@import</code> at the top of the file; replace that line with your own <code>@font-face</code> rules to self-host.</p>
+    <pre class="sg-pre">&lt;link rel="stylesheet" href="xpol.css"&gt;</pre>
+    <h3 class="sg-sub">Brief for another developer or an AI assistant (click to select)</h3>
+    <pre class="sg-pre">Style this app with xpol.css. Use its classes and CSS variables; do not invent new colours, radii, shadows or font sizes.
+- Background #000. Floating chrome uses .glass. No grey fills: only white at 10% / 20% / 40% alpha (--fill-1/2/3).
+- border-radius is always 0.
+- Edges are 1px outlines with outline-offset: -1px (.edge-dim at rest, white on hover, 2px when active, plus a 1px black line inside it over images). Use border only for dividers.
+- IBM Plex Mono 12px, letter-spacing -0.5px. Secondary text 10px (.small). Geist Mono only for the app name (.display).
+- Spacing 2 / 4 / 8px. Controls 20px tall, list rows 18px, toolbar 32px.
+- No transitions. Hover = opacity 0.5 -> 1, or invert to white background with black text.
+- Colour only as signal: --green editable value, --blue selection/focus, --red drag handle, --danger destructive.
+- Text over images uses .text-outline. Images use .pixelated.
+- Icons are &lt;span class="icon" style="--icon-src:url(x.svg)"&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;.</pre>
+</section>
+
+</main>
+</body>
+</html>

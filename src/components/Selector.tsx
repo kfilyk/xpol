@@ -1,0 +1,35 @@
+import { Chevron, Icon } from './Icon';
+import { Popover } from './Popover';
+
+/** `icon`: a built-in name (check, close, plus…) or an SVG's url, as for Icon. */
+export type Option = { value: string; label?: string; icon?: string };
+
+/** A dropdown: the box shows the choice; its list opens in a popover. `icon` leads the box when the choice has none. */
+export const Selector = ({ options, value, onChange, icon, width }: {
+  options: Option[]; value: string; onChange: (value: string) => void; icon?: string; width?: number;
+}) => {
+  const current = options.find(o => o.value === value);
+  const lead = current?.icon ?? icon;
+  return (
+    <Popover
+      width={width}
+      anchor={(open, toggle) => (
+        <span className={`selection${open ? ' open' : ''}`} style={{ width }} onClick={toggle}>
+          {lead && <Icon name={lead} />}
+          <span className="selection-value">{current?.label ?? value}</span>
+          <Chevron to={open ? 'up' : 'down'} />
+        </span>
+      )}
+    >
+      {close => (
+        <div className="option-list">
+          {options.map(o => (
+            <div key={o.value} className={`option-list-item${o.value === value ? ' active' : ''}`} onClick={() => { onChange(o.value); close(); }}>
+              {o.icon && <Icon name={o.icon} />}{o.label ?? o.value}
+            </div>
+          ))}
+        </div>
+      )}
+    </Popover>
+  );
+};

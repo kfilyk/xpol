@@ -1,0 +1,1325 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   XPOL — a black-field, hairline, monospace interface style.
+   Extracted from Mosaic (src/App.css and src/components/**.css).
+
+   Use:  <link rel="stylesheet" href="xpol.css">   — no build step, no JS.
+   See the style guide (npm run dev) for every class live.
+
+   THE RULES (follow these and a new screen will look like it belongs)
+    1. The field is pure black. Chrome that floats over content is 75% black
+       with an 8px blur (.glass). Nothing is grey-filled.
+    2. Everything is square. border-radius is always 0.
+    3. Edges are 1px hairlines drawn with `outline` + `outline-offset: -1px`,
+       not `border`, so a line never changes an element's size.
+       Dim (#242424) at rest -> white on hover -> 2px white when active. Over
+       imagery, the active line also has a 1px black line just inside it.
+    4. One typeface, IBM Plex Mono, at 12px with -0.5px tracking. Secondary
+       text is 10px. Hierarchy comes from brightness and weight, not size.
+       Geist Mono is used once: the app name.
+    5. Spacing is 2 / 4 / 8px. Controls are 20px tall, bars are 32px.
+    6. White at low alpha is the only fill: 10% field, 20% hover, 40% line.
+    7. Hover is instant. No transitions, no easing. Either brightness goes
+       50% -> 100%, or the element inverts to white with black text.
+    8. Colour is information, never decoration: green = live / editable value,
+       blue = selection and focus, red = the thing you are dragging,
+       pink-red = destructive. Data colours (labels, swatches) come from data.
+    9. Text over imagery gets a hard 1px black outline (.text-outline),
+       never a soft shadow.
+   10. Images render pixelated. Disabled things get a checkerboard or hatch.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+
+/* ── 1. TOKENS ─────────────────────────────────────────────────────────── */
+
+:root {
+    /* Surfaces */
+    --bg:        #000000;
+    --fg:        #FFFFFF;
+    --glass:     #000000C0;     /* floating chrome, with --glass-blur */
+    --glass-blur: blur(8px);
+    --scrim:     #00000080;     /* behind a modal */
+    --field:     #0A0A0A;       /* large form inputs */
+
+    /* White fills */
+    --fill-1:    #FFFFFF10;     /* resting input */
+    --fill-2:    #FFFFFF20;     /* hovered row, focused input */
+    --fill-3:    #FFFFFF40;
+
+    /* Lines */
+    --line-dim:  #242424;       /* resting edge of a window or input */
+    --line-soft: #333333;       /* edge of a large form input */
+    --line:      #FFFFFF40;     /* divider, chrome edge */
+    --line-mid:  #FFFFFF80;     /* hovered edge, select edge */
+    --line-hi:   #FFFFFF;       /* active edge, popover edge */
+
+    /* Text */
+    --text:      #FFFFFF;
+    --text-2:    #C0C0C0;       /* list items, units */
+    --text-3:    #808080;       /* notes, hints */
+    --text-4:    #666666;       /* placeholders, fine print */
+
+    /* Signal colours */
+    --green:     #2C9F70;       /* live / click-to-edit value, scroll thumb */
+    --green-hi:  #4CAF50;       /* the selected tool */
+    --blue:      #2563EB;       /* selection, focus, drop target */
+    --red:       #E03010;       /* drag thumb */
+    --danger:    #FF5555;       /* destructive action, error text */
+
+    /* Type */
+    --font:         "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    --font-display: "Geist Mono", "IBM Plex Mono", ui-monospace, monospace;
+    --fs-xs:  10px;             /* secondary text, drawer headers, counts */
+    --fs-sm:  11px;             /* dense tables */
+    --fs:     12px;             /* everything else */
+    --fs-lg:  20px;             /* app name (display font) */
+    --fs-xl:  22px;             /* sign-in title */
+    --tracking:      -0.5px;
+    --tracking-wide:  2px;      /* uppercase call-to-action */
+
+    /* Space */
+    --s-1: 2px;
+    --s-2: 4px;
+    --s-3: 8px;
+    --s-4: 16px;
+    --s-5: 24px;
+    --s-6: 32px;
+
+    /* Heights */
+    --h-xs: 16px;               /* drawer header */
+    --h-sm: 18px;               /* list row */
+    --h:    20px;               /* control, window title bar */
+    --h-md: 24px;               /* chip, ruler */
+    --h-lg: 32px;               /* toolbar */
+    --h-xl: 34px;               /* large form input and button */
+
+    /* Layout */
+    --toolbar-height: 32px;
+    --sidebar-width:  148px;    /* a 122px thumbnail and its 20px slider bar */
+    --ruler-size:     24px;
+
+    /* Effects */
+    --shadow: rgba(0, 0, 0, 0.12) 0px 2px 10px, rgba(0, 0, 0, 0.16) 0px 2px 5px;
+    --text-outline:      1px 1px #000000, -1px 1px #000000, -1px -1px #000000, 1px -1px #000000;
+    --text-outline-soft: 1px 1px #00000080, -1px 1px #00000080, -1px -1px #00000080, 1px -1px #00000080;
+    --checker: repeating-conic-gradient(#FFFFFF20 0% 25%, transparent 0% 50%);
+    --hatch:   repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 6px);
+    --hatch-hi: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 6px);
+
+    /* Built-in icons, for .icon (pass any SVG url as --icon-src) */
+    --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'%3E%3Cpath d='M34 13 0 47l10.5 10L34 34l23.5 23L68 47z'/%3E%3C/svg%3E");
+    --icon-check:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'%3E%3Cpath d='M7 30 0 37l24 23L68 15l-7-7-37 38z'/%3E%3C/svg%3E");
+    --icon-close:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'%3E%3Cpath d='M8 0 0 8l26 26L0 60l8 8 26-26 26 26 8-8-26-26L68 8l-8-8-26 26z'/%3E%3C/svg%3E");
+    --icon-plus:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'%3E%3Cpath d='M28 0h12v28h28v12H40v28H28V40H0V28h28z'/%3E%3C/svg%3E");
+    --icon-grip:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'%3E%3Cpath d='M12 0h14v14H12zM42 0h14v14H42zM12 27h14v14H12zM42 27h14v14H42zM12 54h14v14H12zM42 54h14v14H42z'/%3E%3C/svg%3E");
+}
+
+
+/* ── 2. BASE ───────────────────────────────────────────────────────────── */
+
+* {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    overscroll-behavior: none;
+}
+
+html {
+    font-family: var(--font);
+    font-size: var(--fs);
+    letter-spacing: var(--tracking);
+}
+
+body {
+    margin: 0px;
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+h1, h2, h3, h4, h5, h6, p {
+    margin: 0px;
+    font-size: inherit;
+}
+
+button, input, select, textarea {
+    font: inherit;
+    letter-spacing: inherit;
+    border-radius: 0px;
+}
+
+/* A bare button or select is dim text that brightens on hover. */
+button, select {
+    background-color: transparent;
+    border: none;
+    color: var(--text);
+    cursor: pointer;
+    outline: none;
+    opacity: 0.5;
+}
+
+button:hover, select:hover {
+    opacity: 1;
+}
+
+[contenteditable] {
+    cursor: text;
+}
+
+/* <div placeholder="…" contenteditable> shows its placeholder while empty. */
+div[placeholder]:empty:before,
+span[placeholder]:empty:before {
+    content: attr(placeholder);
+    color: var(--text);
+    opacity: 0.75;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #666666;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #FFFFFF;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+}
+
+
+/* ── 3. UTILITIES ──────────────────────────────────────────────────────── */
+
+.hidden { display: none !important; }
+.inert  { pointer-events: none !important; }
+.opaque, .opaque *, .opaque::before, .opaque *::before { opacity: 1 !important; }
+
+.small  { font-size: var(--fs-xs); }
+.muted  { color: var(--text-2); }
+.note   { font-size: var(--fs-xs); font-style: italic; color: var(--text-3); }
+.error  { color: var(--danger); }
+.bold   { font-weight: bolder; }
+.light  { font-weight: lighter; }
+.tabular { font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+
+/* The app name: the one place the display font appears. */
+.display {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+}
+
+/* Uppercase, widely tracked: titles and calls to action on a sign-in page. */
+.wide {
+    font-weight: 600;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+}
+
+/* Text that must read over an image. */
+.text-outline      { text-shadow: var(--text-outline); }
+.text-outline-soft { text-shadow: var(--text-outline-soft); }
+
+/* Floating chrome: translucent black, blurred. */
+.glass {
+    background-color: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+}
+
+/* Hairlines. Outlines sit inside the box, so they never move the layout. */
+.edge        { outline: 1px solid var(--line);     outline-offset: -1px; }
+.edge-dim    { outline: 1px solid var(--line-dim); outline-offset: -1px; }
+.edge-hi     { outline: 1px solid var(--line-hi);  outline-offset: -1px; }
+.edge-dashed { outline: 1px dashed var(--line-dim); outline-offset: -4px; }
+.divider-top    { border-top:    1px solid var(--line); }
+.divider-bottom { border-bottom: 1px solid var(--line); }
+.divider-left   { border-left:   1px solid var(--line); }
+.divider-right  { border-right:  1px solid var(--line); }
+
+.pixelated { image-rendering: pixelated; }
+.checker   { background-image: var(--checker); background-size: 12px 12px; }
+.hatch     { background-image: var(--hatch); }
+
+.row { display: flex; flex-direction: row;    align-items: center; }
+.col { display: flex; flex-direction: column; align-items: stretch; }
+.gap-1 { gap: var(--s-1); }
+.gap-2 { gap: var(--s-2); }
+.gap-3 { gap: var(--s-3); }
+.grow  { flex: 1; }
+
+
+/* ── 4. APP CHROME ─────────────────────────────────────────────────────── */
+
+.toolbar {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: var(--toolbar-height);
+    background-color: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+}
+
+.toolbar-left  { display: flex; align-items: center; height: 100%; }
+.toolbar-right { display: flex; align-items: center; height: 100%; margin-left: auto; }
+
+.app-name {
+    padding: 0px 8px;
+    margin-left: 4px;
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+}
+
+.sidebar {
+    position: fixed;
+    top: var(--toolbar-height);
+    left: 0px;
+    bottom: 0px;
+    z-index: 3;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    width: var(--sidebar-width);
+    padding: 2px;
+    background-color: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.sidebar::-webkit-scrollbar       { width: 6px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background-color: var(--green); border: none; }
+
+/* A measuring strip along an edge of the stage. */
+.ruler {
+    box-sizing: border-box;
+    background-color: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--line);
+    letter-spacing: 0px;
+    font-size: var(--fs-xs);
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Toolbar item that is switched on. */
+.selected-tool {
+    background-color: var(--green-hi);
+}
+
+
+/* ── 5. ICON ───────────────────────────────────────────────────────────────
+   <span class="icon" style="--icon-src: url(save.svg)"><span></span></span>
+   The SVG is a mask; the colour is currentColor, or --icon-color.          */
+
+.icon {
+    position: relative;
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+}
+
+.icon > span:first-child {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.icon > span::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--icon-color, currentColor);
+    -webkit-mask-image: var(--icon-src);
+    mask-image: var(--icon-src);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    image-rendering: pixelated;
+}
+
+.icon.i-chevron { --icon-src: var(--icon-chevron); }
+.icon.i-check   { --icon-src: var(--icon-check); }
+.icon.i-close   { --icon-src: var(--icon-close); }
+.icon.i-plus    { --icon-src: var(--icon-plus); }
+.icon.i-grip    { --icon-src: var(--icon-grip); }
+
+/* Chevron: 8px everywhere. The source points up. */
+.icon.chevron {
+    flex: 0 0 auto;
+    width: 8px;
+    height: 8px;
+    pointer-events: none;
+    --icon-src: var(--icon-chevron);
+}
+
+.icon.chevron.right { transform: rotate(90deg); }
+.icon.chevron.down  { transform: rotate(180deg); }
+.icon.chevron.left  { transform: rotate(-90deg); }
+
+/* A 20px square icon button: half bright, then full with a hairline. */
+.icon.button {
+    width: 20px;
+    height: 20px;
+    padding: 4px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.icon.button > span::before { opacity: 0.5; }
+
+.icon.button:hover {
+    outline: 1px solid var(--icon-color, currentColor);
+    outline-offset: -1px;
+}
+
+.icon.button:hover > span::before { opacity: 1; }
+
+/* Fill the height of the parent, square. */
+.icon.fit { width: auto; height: 100%; aspect-ratio: 1/1; }
+
+/* Inset: padding, so the drawing shrinks inside the same box. */
+.icon.inset-0 { padding: 0px; box-sizing: border-box; }
+.icon.inset-1 { padding: 1px; box-sizing: border-box; }
+.icon.inset-2 { padding: 2px; box-sizing: border-box; }
+.icon.inset-3 { padding: 3px; box-sizing: border-box; }
+.icon.inset-4 { padding: 4px; box-sizing: border-box; }
+.icon.inset-6 { padding: 6px; box-sizing: border-box; }
+.icon.inset-8 { padding: 8px; box-sizing: border-box; }
+
+/* Grow: the drawing scales past its box. */
+.icon.grow-1 > span::before { transform: scale(1.25); }
+.icon.grow-2 > span::before { transform: scale(1.5); }
+
+/* Disabled: a fine checkerboard and a faint drawing. For light surfaces. */
+.icon.disabled {
+    pointer-events: none;
+    cursor: default;
+    outline: 1px dotted #F2F2F2;
+    outline-offset: -1px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='2' height='2' fill='%23F2F2F2'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%23F2F2F2'/%3E%3C/svg%3E") repeat;
+    background-size: 4px 4px;
+}
+
+.icon.disabled > span::before {
+    opacity: 0.1;
+    background-color: #000000;
+}
+
+/* Draws the eye: three hard steps, no easing. */
+.icon.shimmer {
+    cursor: pointer;
+    animation: shimmer 3s steps(3) infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { transform: scale(1.1); filter: brightness(150%); }
+    50%      { transform: scale(1);   filter: brightness(100%); }
+}
+
+
+/* ── 6. BUTTONS ────────────────────────────────────────────────────────── */
+
+/* Text button. Put several in a .btn-row and they share the width. */
+.btn {
+    flex: 1;
+    padding: 4px 8px;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--text);
+    cursor: pointer;
+    opacity: 1;
+}
+
+.btn:hover {
+    background-color: var(--fill-2);
+}
+
+.btn.primary {
+    background-color: #FFFFFF;
+    color: #000000;
+}
+
+.btn.primary:hover {
+    background-color: var(--blue);
+    color: #FFFFFF;
+}
+
+.btn.danger:hover {
+    background-color: var(--danger);
+    color: #000000;
+}
+
+.btn.disabled, .btn:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.btn-row {
+    display: flex;
+    flex-direction: row;
+    border-top: 1px solid var(--line);
+}
+
+/* Call to action: solid white, inverts on hover. Sign-in pages. */
+.btn.cta {
+    flex: 0 0 auto;
+    height: var(--h-xl);
+    padding: 0px 16px;
+    border: 1px solid #FFFFFF;
+    background-color: #FFFFFF;
+    color: #000000;
+    font-weight: 600;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+}
+
+.btn.cta:hover {
+    background-color: transparent;
+    color: #FFFFFF;
+}
+
+/* Hatched: secondary or dev-only action, set apart from the real one. */
+.btn.hatched {
+    flex: 0 0 auto;
+    height: 30px;
+    padding: 0px 16px;
+    border: 1px solid var(--line-soft);
+    background-color: transparent;
+    background-image: var(--hatch);
+    color: #777777;
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+}
+
+.btn.hatched:hover {
+    border-color: #FFFFFF;
+    background-image: var(--hatch-hi);
+    color: #FFFFFF;
+}
+
+
+/* ── 7. INPUTS ─────────────────────────────────────────────────────────── */
+
+.inputbox {
+    min-height: var(--h);
+    padding: 0px 4px;
+    background-color: var(--fill-1);
+    color: #FFFFFF;
+    border: unset;
+    border-radius: 0px;
+    outline: 1px solid var(--line-dim);
+    outline-offset: -1px;
+}
+
+.inputbox:hover               { outline-color: #FFFFFF; }
+.inputbox:focus-visible       { background-color: var(--fill-2); }
+.inputbox::placeholder        { font-style: italic; opacity: 0.5; }
+.inputbox:hover::placeholder  { opacity: 1; }
+.inputbox option              { background-color: #000000; color: #FFFFFF; }
+
+/* Large: forms and sign-in. A real border, which turns white on focus. */
+.inputbox.lg {
+    box-sizing: border-box;
+    height: var(--h-xl);
+    padding: 0px 10px;
+    background-color: var(--field);
+    border: 1px solid var(--line-soft);
+    outline: none;
+}
+
+.inputbox.lg::placeholder { font-style: normal; opacity: 1; color: var(--text-4); }
+.inputbox.lg:focus        { border-color: #FFFFFF; }
+
+/* Search field: a soft edge that goes white while typing. */
+.search {
+    padding: 0px 8px;
+    min-height: var(--h);
+    background-color: transparent;
+    color: #FFFFFF;
+    border: none;
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+}
+
+.search::placeholder   { font-style: italic; }
+.search:focus-within   { outline-color: #FFFFFF; }
+
+/* Dropdown (Selector): a box showing the choice and a chevron; its .option-list
+   opens in a popover. An .icon may lead the box, and each option. */
+.selection {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--h);
+    padding: 0px 4px;
+    background-color: var(--fill-1);
+    color: #FFFFFF;
+    outline: 1px solid var(--line-dim);
+    outline-offset: -1px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.selection:hover,
+.selection.open                 { outline-color: #FFFFFF; }
+.selection > .selection-value   { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.selection > .icon.chevron      { color: var(--text-2); }
+
+/* Text input with a chevron that opens an .option-list. */
+.option-input {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.option-input .inputbox { padding-right: 16px; }
+
+.option-input > .icon.chevron {
+    position: absolute;
+    right: 4px;
+    color: var(--text-2);
+}
+
+/* Checkbox: an 8px square that fills white. */
+.check {
+    flex: 0 0 auto;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    outline: 1px solid #FFFFFF;
+    cursor: pointer;
+}
+
+.check.on { background-color: #FFFFFF; }
+
+/* Range slider: a 2px line and a 12px square. Colour the square with --color. */
+.slider-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.slider {
+    position: relative;
+    margin: 0px;
+    padding: 4px 4px;
+    background-color: transparent;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.slider::-webkit-slider-runnable-track {
+    height: 2px;
+    border-radius: 0%;
+    outline: solid 1px var(--line-mid);
+}
+
+.slider::-webkit-slider-thumb {
+    position: relative;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 0%;
+    background: var(--color, #FFFFFF);
+    transform: translate(0px, -50%);
+    z-index: 1;
+}
+
+.slider::-webkit-slider-thumb:hover {
+    outline: 1px solid #FFFFFF;
+    outline-offset: 0px;
+}
+
+.slider::-moz-range-track {
+    height: 2px;
+    background: transparent;
+    outline: solid 1px var(--line-mid);
+}
+
+.slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: none;
+    border-radius: 0%;
+    background: var(--color, #FFFFFF);
+}
+
+.slider-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -55%);
+    font-size: var(--fs-xs);
+    text-shadow: var(--text-outline);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Slider bar: vertical, 20px wide, as tall as its flex-row parent; 0% at the
+   bottom. From the outside in: a 1px line, a 1px black inset, the fill, and a
+   red handle 1px inside that on every side.
+
+     <div class="slider-bar opacity" style="--value: 0.65">
+         <div class="slider-bar-fill"></div>
+         <input type="range" min="0" max="1" step="0.01" value="0.65">
+         <span class="slider-bar-value">65%</span>
+     </div>
+
+     .opacity   how see-through one thing is: a checkerboard fading to white
+     .weight    its share of a blend: empty, filled white up to the handle
+
+   Keep --value (0 to 1) and the text in step with the input. On a .weight bar,
+   add .empty at 0% and .full at 100%, so the fill reaches the very ends. */
+.slider-bar {
+    position: relative;
+    isolation: isolate;             /* for the value's blend mode */
+    box-sizing: border-box;
+    flex: 0 0 20px;
+    width: 20px;
+    border: 1px solid var(--line-mid);
+    background-color: #000000;
+}
+
+.slider-bar:has(input:focus-visible) { border-color: var(--blue); }
+
+.slider-bar-fill {
+    position: absolute;
+    inset: 1px;
+}
+
+.slider-bar.opacity .slider-bar-fill {
+    background-image:
+        linear-gradient(to top, rgba(0, 0, 0, 0), rgba(255, 255, 255, 1)),
+        var(--checker);
+    background-size: 100% 100%, 12px 12px;
+}
+
+/* Up to the middle of the handle, whose travel stops 2.5px from each end. */
+.slider-bar.weight .slider-bar-fill {
+    top: auto;
+    height: calc(2.5px + var(--value, 0) * (100% - 7px));
+    background-color: #FFFFFF;
+}
+
+.slider-bar.weight.empty .slider-bar-fill { height: 0px; }
+.slider-bar.weight.full .slider-bar-fill  { height: auto; top: 1px; }
+
+/* Sticks out 4px past each end, to make up for the handle's grab margins. */
+.slider-bar input {
+    -webkit-appearance: none;
+    appearance: none;
+    writing-mode: vertical-lr;
+    direction: rtl !important;      /* upwards */
+    position: absolute;
+    top: -4px;
+    left: 2px;
+    width: calc(100% - 4px);
+    height: calc(100% + 8px);
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    outline: none;
+    cursor: ns-resize;
+    background: transparent;
+}
+
+/* 3px of red; the 6px transparent borders above and below are the grab margin. */
+.slider-bar input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: content-box;
+    width: 14px;
+    height: 3px;
+    border: solid transparent;
+    border-width: 6px 0px;
+    border-radius: 0%;
+    background-color: var(--red);
+    background-clip: content-box;
+}
+
+.slider-bar input::-moz-range-track { background: transparent; }
+
+.slider-bar input::-moz-range-thumb {
+    box-sizing: content-box;
+    width: 14px;
+    height: 3px;
+    border: solid transparent;
+    border-width: 6px 0px;
+    border-radius: 0%;
+    background-color: var(--red);
+    background-clip: content-box;
+}
+
+/* Runs down the bar, clear of the handle at 100%. */
+.slider-bar-value {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    writing-mode: vertical-rl;
+    font-size: var(--fs-xs);
+    font-weight: bolder;
+    line-height: 1;
+    color: #000000;
+    letter-spacing: 0px;
+    pointer-events: none;
+}
+
+/* Black on the filled part, white on the empty part. */
+.slider-bar.weight .slider-bar-value {
+    color: #FFFFFF;
+    mix-blend-mode: difference;
+}
+
+
+/* ── 8. LISTS, MENUS, ROWS ─────────────────────────────────────────────── */
+
+/* Menu: grey items that invert to white on hover or when current. */
+.option-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 4px;
+    font-size: var(--fs);
+    text-align: left;
+}
+
+.option-list-item {
+    padding: 2px 8px;
+    color: var(--text-2);
+    cursor: pointer;
+}
+
+.option-list-item:hover,
+.option-list-item.active {
+    background-color: #FFFFFF;
+    color: #000000;
+}
+
+/* An option's icon, before its text. It takes the item's colour, so it inverts with it. */
+.option-list-item > .icon { margin-right: 6px; vertical-align: -1px; }
+
+.option-list-item.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.option-list-item.danger:hover {
+    background-color: var(--danger);
+    color: #000000;
+}
+
+/* Confirmation: a question above two option-list items. */
+.option-list.confirm { max-width: 240px; }
+
+.confirm-message {
+    padding: 2px 8px 6px;
+    margin-bottom: 2px;
+    border-bottom: 1px solid var(--line);
+    color: #FFFFFF;
+    overflow-wrap: anywhere;
+}
+
+/* Data row: check, swatch, label, count. 18px tall. */
+.list-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    height: var(--h-sm);
+    padding: 0px 8px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.list-row:hover               { background-color: var(--fill-2); }
+.list-row.off > :not(.check)  { opacity: 0.4; }
+.list-row.head                { border-bottom: 1px solid var(--line-dim); }
+.list-row > .label            { flex: 1; }
+.list-row > .count            { font-size: var(--fs-xs); opacity: 0.5; }
+
+/* Form row inside a popover or window: label left, control right. 20px tall. */
+.control-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: var(--h);
+    text-align: left;
+}
+
+/* A 12px square of a data colour: style="background-color: …". */
+.swatch {
+    flex: 0 0 auto;
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+}
+
+/* Chip: a block of a data colour. Dimmed at rest; bright and ringed when
+   hovered or active. Set --chip-color, and --chip-contrast for the text. */
+.chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: var(--h-md);
+    padding: 0px 8px;
+    white-space: nowrap;
+    background-color: var(--chip-color, #FFFFFF20);
+    color: var(--chip-contrast, #FFFFFF);
+    outline-offset: -2px;
+    filter: brightness(0.75);
+    cursor: pointer;
+    user-select: none;
+}
+
+.chip:hover,
+.chip.active {
+    font-weight: bolder;
+    outline: 2px solid var(--chip-outline, currentColor);
+    filter: unset;
+}
+
+.chip.selected {
+    height: var(--h-lg);
+    font-weight: bolder;
+    filter: unset;
+}
+
+/* Tag: a value you can click to edit. Always green. */
+.tag {
+    display: inline-block;
+    padding: 0px 4px;
+    white-space: nowrap;
+    background-color: var(--green);
+    color: #FFFFFF;
+    text-shadow: var(--text-outline-soft);
+    cursor: pointer;
+}
+
+.tag:hover {
+    filter: brightness(1.25);
+    outline: 1px solid white;
+    outline-offset: -1px;
+}
+
+/* Dense two-column figures. */
+.stats {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 8px 8px;
+    box-sizing: border-box;
+    font-size: var(--fs-sm);
+}
+
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.stats-table tr {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+}
+
+.stats-table td { white-space: nowrap; padding: 0px; }
+.stats-label    { width: 100%; text-align: left; font-weight: lighter; }
+.stats-percent  { text-align: right; font-variant-numeric: tabular-nums; }
+
+
+/* ── 9. DRAWERS AND THUMBNAILS ─────────────────────────────────────────── */
+
+.drawer {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+}
+
+.drawer.drop-active {
+    outline: 2px solid var(--blue);
+    outline-offset: -2px;
+}
+
+/* Click to fold. Chevron (.icon.chevron.down / .right), then the name. */
+.drawer-header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--h-xs);
+    padding: 0px 4px;
+    font-size: var(--fs-xs);
+    border-top: 1px solid var(--line);
+    cursor: pointer;
+    user-select: none;
+}
+
+.drawer-header:hover { background-color: var(--fill-2); }
+
+.drawer-title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Empty state: italic grey inside a dashed inset edge. */
+.drawer-hint {
+    padding: 8px 0px;
+    font-size: var(--fs-xs);
+    font-style: italic;
+    text-align: center;
+    color: var(--text-3);
+    outline: 1px dashed var(--line-dim);
+    outline-offset: -4px;
+}
+
+/* A thumbnail with its .slider-bar down the right side. */
+.thumb-row {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 2px;
+}
+
+.thumb-row > .thumb {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+/* Thumbnail: soft edge. Active (in use, any number of them): 2px white with a
+   black line just inside it. Only selected, not in use: 2px blue. */
+.thumb {
+    position: relative;
+    flex: 0 0 auto;
+    cursor: pointer;
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+}
+
+.thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.thumb:not(.active):not(.selected):hover { outline-color: #FFFFFF7F; }
+.thumb.selected { outline: 2px solid var(--blue); outline-offset: -2px; }
+.thumb.active   { outline: 2px solid #FFFFFF;     outline-offset: -2px; }
+
+.thumb.active::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border: 1px solid #000000;
+    pointer-events: none;
+}
+
+/* Drag to reorder: a 3px blue bar where the item will land. */
+.drop-before { box-shadow: 0px -3px 0px 0px var(--blue); }
+.drop-after  { box-shadow: 0px  3px 0px 0px var(--blue); }
+
+
+/* ── 10. FLOATING SURFACES ─────────────────────────────────────────────── */
+
+/* Popover: black, white hairline, a 6px arrow pointing at its anchor.
+   Position it yourself (or with a popover library). */
+.popover-container {
+    position: relative;
+    outline: 1px solid #FFFFFF;
+    background-color: #000000;
+    z-index: 10;
+}
+
+.popover-container::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 6px solid #FFFFFF;
+}
+
+/* Opens to the right of its anchor: the arrow points left. */
+.popover-container.popover-right::before {
+    top: 12px;
+    left: -6px;
+    transform: none;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-right: 6px solid #FFFFFF;
+    border-left: none;
+}
+
+/* Tooltip: the smallest popover, holding a word or two of plain text. Its arrow
+   is drawn in outline, where a popover's is solid. Opens below its anchor, or
+   add .top, .left or .right. If it is pushed sideways to stay on screen, set
+   --arrow-shift to how far, and the arrow keeps pointing at the anchor. */
+.tooltip {
+    position: absolute;
+    z-index: 4000;
+    padding: 6px 8px;
+    white-space: nowrap;
+    font-size: var(--fs);
+    line-height: 96%;
+    color: #FFFFFF;
+    background-color: #000000;
+    outline: 1px solid #FFFFFF;
+    outline-offset: -1px;
+    pointer-events: none;
+}
+
+/* A black triangle over the edge, with a white line along its two sides. */
+.tooltip::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    top: -5px;
+    left: calc(50% - var(--arrow-shift, 0px));
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top: none;
+    border-bottom-color: #000000;
+    filter: drop-shadow(0px -1px 0px #FFFFFF);
+}
+
+.tooltip.top::before {
+    top: auto;
+    bottom: -5px;
+    border: 6px solid transparent;
+    border-bottom: none;
+    border-top-color: #000000;
+    filter: drop-shadow(0px 1px 0px #FFFFFF);
+}
+
+.tooltip.left::before,
+.tooltip.right::before {
+    top: calc(50% - var(--arrow-shift, 0px));
+    transform: translateY(-50%);
+    border: 6px solid transparent;
+}
+
+.tooltip.left::before {
+    left: auto;
+    right: -5px;
+    border-right: none;
+    border-left-color: #000000;
+    filter: drop-shadow(1px 0px 0px #FFFFFF);
+}
+
+.tooltip.right::before {
+    left: -5px;
+    border-left: none;
+    border-right-color: #000000;
+    filter: drop-shadow(-1px 0px 0px #FFFFFF);
+}
+
+/* Window: draggable panel. Dim edge at rest; on hover a white ring appears
+   2px outside it. Add .static to place it in normal flow. */
+.window {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: max-content;
+    background-color: #000000;
+    outline: 1px solid var(--line-dim);
+    outline-offset: -1px;
+    box-shadow: var(--shadow);
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: all;
+}
+
+.window.static { position: relative; }
+
+.window:hover::after {
+    content: '';
+    position: absolute;
+    inset: 0px;
+    z-index: 0;
+    pointer-events: none;
+    outline: 1px solid #FFFFFF;
+    outline-offset: 2px;
+}
+
+/* Title bar: 20px, the handle (title) then icon buttons. */
+.window-controls {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: var(--h);
+    font-weight: bolder;
+    outline: 1px solid var(--line-dim);
+    outline-offset: -1px;
+}
+
+.window-controls > * {
+    position: relative;
+    height: var(--h);
+}
+
+.window-controls > *:hover::after {
+    content: '';
+    position: absolute;
+    inset: 0px;
+    z-index: 2;
+    background-color: var(--fill-2);
+    pointer-events: none;
+}
+
+.window-controls > *:not(:last-child) {
+    box-shadow: 0.5px 0 0 0 var(--line-dim), -0.5px 0 0 0 var(--line-dim) inset;
+}
+
+.window-handle {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    gap: 2px;
+    cursor: grab;
+}
+
+.window-handle:active {
+    cursor: grabbing;
+    z-index: 4;
+}
+
+.window-title {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex: 1;
+    gap: 8px;
+    padding: 0px 8px 0px 4px;
+    white-space: nowrap;
+    font-weight: bolder;
+    pointer-events: none;
+    opacity: 1;
+}
+
+.window-content {
+    position: relative;
+    box-sizing: border-box;
+    align-self: stretch;
+}
+
+/* Modal: a scrim that centres a .window.static. */
+.backdrop {
+    position: fixed;
+    inset: 0px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--scrim);
+}
+
+/* Body of a dialog window. */
+.dialog {
+    display: flex;
+    flex-direction: column;
+    min-width: 280px;
+    max-width: 480px;
+    text-align: left;
+}
+
+.dialog-note {
+    padding: 4px 8px;
+    font-style: italic;
+    opacity: 0.5;
+    word-break: break-all;
+}
+
+.dialog-list {
+    max-height: 50vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* Panel: a bordered column for a form on an empty page (sign-in). */
+.panel {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 288px;
+    padding: 32px;
+    border: 1px solid #2A2A2A;
+}
+
+.panel-title {
+    margin: 0 0 24px;
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    letter-spacing: var(--tracking-wide);
+    text-align: center;
+}
+
+.panel p         { color: #AAAAAA; text-align: center; }
+.panel .fineprint { margin-top: 4px; font-size: var(--fs-xs); color: var(--text-4); }
+.panel .error    { color: var(--danger); }
+
+/* Resize edge: invisible until hovered, then a white bar. Parent must be
+   position: relative (or a .window). */
+.edge-handle {
+    position: absolute;
+    z-index: 13;
+    opacity: 0;
+    user-select: none;
+    background-color: transparent;
+}
+
+.edge-handle:hover { opacity: 1; }
+
+.edge-handle-top, .edge-handle-bottom { left: 0; width: 100%; height: 4px; cursor: row-resize; }
+.edge-handle-left, .edge-handle-right { top: 0; height: 100%; width: 4px;  cursor: col-resize; }
+
+.edge-handle-bottom { bottom: -4px; }
+.edge-handle-top    { top: -4px; }
+.edge-handle-right  { right: 0; }
+.edge-handle-left   { left: 0; }
+
+.edge-handle-bottom:hover { box-shadow: inset 0 1px 0 0 #FFFFFF, inset 0 4px 0 0 #FFFFFF; }
+.edge-handle-top:hover    { box-shadow: inset 0 -1px 0 0 #FFFFFF, inset 0 -4px 0 0 #FFFFFF; }
+.edge-handle-right:hover  { box-shadow: inset -1px 0 0 0 #FFFFFF, 2px 0 0 0 #FFFFFF; }
+.edge-handle-left:hover   { box-shadow: inset 1px 0 0 0 #FFFFFF, -2px 0 0 0 #FFFFFF; }
