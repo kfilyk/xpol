@@ -440,6 +440,9 @@ span[placeholder]:empty:before {
 /* Text button. Put several in a .btn-row and they share the width. */
 .btn {
     flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     box-sizing: border-box;
     height: var(--h);
     padding: 0px 8px;
