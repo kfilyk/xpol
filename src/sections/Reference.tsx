@@ -71,7 +71,7 @@ export const Classes = () => (
             <tr className="sg-group"><td colSpan={2}>Lists, rows, data</td></tr>
             <tr><td>.option-list › .option-list-item · .active .disabled .danger</td><td>menu; items invert to white</td></tr>
             <tr><td>.option-list.confirm › .confirm-message</td><td>a question above two items</td></tr>
-            <tr><td>.list-row · .head .off › .label .count</td><td>20px data row; hover 12% white</td></tr>
+            <tr><td>.list-row · .head .off › .label .count</td><td>16px data row, 8px clear of the box on every side; hover 12% white</td></tr>
             <tr><td>.control-row</td><td>20px label-left, control-right row</td></tr>
             <tr><td>.swatch</td><td>12px square of a data colour, the size of a .check</td></tr>
             <tr><td>.chip · .active .selected</td><td>24px block of a data colour (<code>--chip-color</code>, <code>--chip-contrast</code>, <code>--chip-outline</code>)</td></tr>
@@ -111,7 +111,7 @@ export const Use = () => (
     - border-radius is always 0.
     - Edges are 1px outlines with outline-offset: -1px (.edge-dim at rest, white on hover, 2px when active, plus a 1px black line inside it over images). Use border only for dividers.
     - IBM Plex Mono 12px, letter-spacing -0.5px. Secondary text 10px (.small). Geist Mono only for the app name (.display).
-    - Spacing 2 / 4 / 8px. Every row, control and drawer header is 20px tall; list headers and window title bars 24px; toolbar 32px.
+    - Spacing 2 / 4 / 8px. List rows 16px; every other row, control and drawer header 20px; list headers and window title bars 24px; toolbar 32px.
     - Headers: the text starts at 8px on the left; chevrons, icons and counts go on the opposite side, at the right edge.
     - No transitions. Hover = opacity 0.5 -> 1, or invert to white background with black text.
     - Colour only as signal: --green editable value, --blue selection/focus, --red drag handle, --danger destructive.
