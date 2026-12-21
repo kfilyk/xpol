@@ -16,7 +16,7 @@ import { MINERALS, Stats } from './data';
 export const Tooltips = () => {
   const tip = useTooltip();
   return (
-    <Section id="tooltips" title="Tooltips" note="the smallest popover: a word or two of text · hover these">
+    <Section id="tooltips" title="Tooltips" note="the smallest popover: a word or two of text · hover these · never the HTML title attribute">
       <div className="sg-demo">
         <Item cap=".tooltip · what an icon does">
           <div className="row">

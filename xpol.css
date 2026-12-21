@@ -26,6 +26,9 @@
     9. Text over imagery gets a hard 1px black outline (.text-outline),
        never a soft shadow.
    10. Images render pixelated. Disabled things get a checkerboard or hatch.
+
+   NEVER use the HTML `title` attribute. The browser's own tooltip is slow,
+   grey and out of style; every tooltip is a .tooltip (useTooltip).
    ══════════════════════════════════════════════════════════════════════════ */
 
 @import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
@@ -1377,7 +1380,8 @@ textarea.inputbox {
 
 .cells-row > .icon.button { flex: 0 0 var(--h-md); width: var(--h-md); height: auto; padding: 6px; background-color: #000000; }
 /* Hover: the usual 20% white, over the cell's black (the lines behind would show through a plain fill). */
-.cell.button:hover, .cells-row > .icon.button:hover, .window-handle:hover { box-shadow: inset 0 0 0 99px var(--fill-2); }
+.cell.button:hover, .window-handle:hover { box-shadow: inset 0 0 0 99px var(--fill-2); }
+/* An icon cell keeps the icon button's own hover: a 1px white edge inside. */
 .cell.button { justify-content: space-between; cursor: pointer; color: var(--text-2); }  /* label left, icon right */
 .cell.button:hover { color: #FFFFFF; }
 
