@@ -65,9 +65,9 @@ const Check = () => {
 };
 
 /** A Selector holding its own choice, for the examples. */
-const Pick = ({ options, icon }: { options: Option[]; icon?: string }) => {
+const Pick = ({ options, icon, empty }: { options: Option[]; icon?: string; empty?: boolean }) => {
   const [value, setValue] = useState(options[0].value);
-  return <Selector options={options} value={value} onChange={setValue} icon={icon} />;
+  return <Selector options={options} value={value} onChange={setValue} icon={icon} empty={empty && value === ''} />;
 };
 
 export const Inputs = () => (
@@ -77,6 +77,7 @@ export const Inputs = () => (
       <Item cap=".inputbox · filled"><input className="inputbox" defaultValue="TS-027" style={{ width: 80 }} /></Item>
       <Item cap=".search"><input className="search" placeholder="Search labels" /></Item>
       <Item cap=".selection · pick from the list"><Pick options={[{ value: 'µm' }, { value: 'mm' }, { value: 'px' }]} /></Item>
+      <Item cap=".selection.empty · nothing chosen yet: faded, a plus for the chevron"><Pick options={[{ value: '', label: 'No scope' }, { value: 'zeiss', label: 'Zeiss' }]} icon="grip" empty /></Item>
       <Item cap=".selection · icon on the box"><Pick icon="grip" options={[{ value: 'none', label: 'No scope' }, { value: 'zeiss', label: 'Zeiss' }]} /></Item>
       <Item cap=".selection · icons on the options"><Pick options={[{ value: 'add', label: 'Add', icon: 'plus' }, { value: 'done', label: 'Done', icon: 'check' }, { value: 'drop', label: 'Remove', icon: 'close' }]} /></Item>
       <Item cap=".option-input · type, or pick from the list"><OptionInput options={['Granite', 'Gabbro', 'Schist', 'Marble']} value="Granite" /></Item>

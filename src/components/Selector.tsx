@@ -5,8 +5,9 @@ import { Popover } from './Popover.js';
 export type Option = { value: string; label?: string; icon?: string };
 
 /** A dropdown: the box shows the choice; its list opens in a popover. `icon` leads the box when the choice has none. */
-export const Selector = ({ options, value, onChange, icon, width }: {
-  options: Option[]; value: string; onChange: (value: string) => void; icon?: string; width?: number;
+/** `empty`: nothing chosen yet, and choosing is the thing to do; the box is faded until hovered, with a plus for the chevron. */
+export const Selector = ({ options, value, onChange, icon, width, empty = false }: {
+  options: Option[]; value: string; onChange: (value: string) => void; icon?: string; width?: number; empty?: boolean;
 }) => {
   const current = options.find(o => o.value === value);
   const lead = current?.icon ?? icon;
@@ -14,10 +15,10 @@ export const Selector = ({ options, value, onChange, icon, width }: {
     <Popover
       width={width}
       anchor={(open, toggle) => (
-        <span className={`selection${open ? ' open' : ''}`} style={{ width }} onClick={toggle}>
+        <span className={`selection${open ? ' open' : ''}${empty ? ' empty' : ''}`} style={{ width }} onClick={toggle}>
           {lead && <Icon name={lead} />}
           <span className="selection-value">{current?.label ?? value}</span>
-          <Chevron to={open ? 'up' : 'down'} />
+          {empty ? <Icon name="plus" /> : <Chevron to={open ? 'up' : 'down'} />}
         </span>
       )}
     >

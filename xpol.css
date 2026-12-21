@@ -30,6 +30,10 @@
        never a soft shadow.
    10. Images render pixelated. Disabled things get a checkerboard or hatch.
 
+   An empty value shows as -- (two hyphens), not a blank or "none": a stage
+   angle not set, a polygon with no name. A box where choosing is the next step
+   (no scope yet) says so and is faded, with a plus: .selection.empty.
+
    NEVER use the HTML `title` attribute. The browser's own tooltip is slow,
    grey and out of style; every tooltip is a .tooltip (useTooltip).
    ══════════════════════════════════════════════════════════════════════════ */
@@ -622,6 +626,10 @@ textarea.inputbox {
 
 .selection > .selection-value   { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .selection > .icon.chevron      { color: var(--text-2); }
+/* Empty, and choosing is the thing to do (no scope yet): faded until hovered or
+   open, with a plus in the chevron's place. */
+.selection.empty:not(:hover):not(.open) { opacity: 0.5; }
+.selection.empty > .icon.i-plus { flex: 0 0 auto; width: 8px; height: 8px; color: var(--text-2); }   /* the chevron's size and colour */
 
 /* In a toolbar a .selection is a toolbar item, like the tools: the full bar
    height, no box or fill of its own, lifting on hover and while open. */
