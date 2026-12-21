@@ -1,7 +1,6 @@
 // Icons, buttons, inputs, sliders, lists and chips. Everything here works.
 import { useState, type CSSProperties } from 'react';
 import { Chevron, Icon } from '../components/Icon';
-import { OptionInput } from '../components/OptionInput';
 import { Selector, type Option } from '../components/Selector';
 import { Slider } from '../components/Slider';
 import { useTooltip } from '../components/Tooltip';
@@ -65,9 +64,9 @@ const Check = () => {
 };
 
 /** A Selector holding its own choice, for the examples. */
-const Pick = ({ options, icon, empty }: { options: Option[]; icon?: string; empty?: boolean }) => {
+const Pick = ({ options, icon, empty, editable }: { options: Option[]; icon?: string; empty?: boolean; editable?: boolean }) => {
   const [value, setValue] = useState(options[0].value);
-  return <Selector options={options} value={value} onChange={setValue} icon={icon} empty={empty && value === ''} />;
+  return <Selector options={options} value={value} onChange={setValue} icon={icon} empty={empty && value === ''} editable={editable} />;
 };
 
 export const Inputs = () => (
@@ -80,7 +79,7 @@ export const Inputs = () => (
       <Item cap=".selection.empty · nothing chosen yet: faded, a plus for the chevron"><Pick options={[{ value: '', label: 'No scope' }, { value: 'zeiss', label: 'Zeiss' }]} icon="grip" empty /></Item>
       <Item cap=".selection · icon on the box"><Pick icon="grip" options={[{ value: 'none', label: 'No scope' }, { value: 'zeiss', label: 'Zeiss' }]} /></Item>
       <Item cap=".selection · icons on the options"><Pick options={[{ value: 'add', label: 'Add', icon: 'plus' }, { value: 'done', label: 'Done', icon: 'check' }, { value: 'drop', label: 'Remove', icon: 'close' }]} /></Item>
-      <Item cap=".option-input · type, or pick from the list"><OptionInput options={['Granite', 'Gabbro', 'Schist', 'Marble']} value="Granite" /></Item>
+      <Item cap=".selection · editable: type, or pick from the list"><Pick options={[{ value: 'Granite' }, { value: 'Gabbro' }, { value: 'Schist' }, { value: 'Marble' }]} editable /></Item>
       <Item cap=".check · .check.on"><div className="row gap-3" style={{ height: 20 }}><Check /><Check /></div></Item>
       <Item cap=".inputbox.lg"><input className="inputbox lg" placeholder="Email" style={{ width: 200 }} /></Item>
       <Item cap={<>.inputbox.plain<br />reads as text; dotted underline, white on hover, field when typing</>}>

@@ -8,7 +8,7 @@ interface IconProps extends ComponentProps<'span'> {
   colour?: string;
 }
 
-const BUILT_IN = ['check', 'close', 'plus', 'grip', 'chevron', 'merge', 'cloud', 'cog', 'folder'];
+const BUILT_IN = ['check', 'close', 'plus', 'grip', 'chevron', 'merge', 'cloud', 'cog', 'folder', 'power', 'user'];
 
 export const Icon = ({ name, classes = '', colour, style, ...props }: IconProps) => {
   const builtIn = BUILT_IN.includes(name);

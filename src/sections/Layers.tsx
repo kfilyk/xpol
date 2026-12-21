@@ -1,6 +1,8 @@
 // The layer list: drawers, thumbnails and their sliders, working on a picture.
 import { useState } from 'react';
 import { Drawer } from '../components/Drawer';
+import { Icon } from '../components/Icon';
+import { Selector } from '../components/Selector';
 import { Slider } from '../components/Slider';
 import { Item, Section } from './Item';
 import { Blocks, PICTURES } from './data';
@@ -104,13 +106,38 @@ export const LayerPicture = ({ weights, grid }: LayerStack) => {
   );
 };
 
+/** The sidebar's top rows: who is working (click for settings; sign out at the
+ *  end), the scope (none yet: faded, with a plus), the sample (typed or picked,
+ *  its save mark after it, its actions under the list). They stay; the drawers
+ *  under them scroll. */
+const SidebarHead = () => {
+  const [scope, setScope] = useState(''), [sample, setSample] = useState('TS-027');
+  return (
+    <div className="cells">
+      <div className="cells-row">
+        <div className="cell button"><span className="row gap-3"><Icon name="user" />dev@localhost</span><Icon name="power" classes="row-end" aria-label="Sign out" /></div>
+      </div>
+      <div className="cells-row">
+        <div className="cell"><Selector options={[{ value: '', label: 'NO SCOPE' }, { value: 'zeiss', label: 'Zeiss' }]} value={scope} onChange={setScope} icon="grip" empty={!scope} /></div>
+      </div>
+      <div className="cells-row">
+        <div className="cell"><Selector editable options={[{ value: 'TS-027' }, { value: '9B' }, { value: 'HW' }]} value={sample} onChange={setSample} icon="folder"
+          after={<span className="unsaved" />} actions={[{ label: 'Save all now', onClick: () => {} }, { label: 'Delete sample', onClick: () => {}, danger: true }]} /></div>
+      </div>
+    </div>
+  );
+};
+
 export const Drawers = () => {
   const stack = useLayerStack();
   return (
     <Section id="drawers" title="Drawers & thumbnails" note="a working layer list">
       <div className="sg-demo">
-        <Item cap={<>.drawer › .drawer-header<br />.thumb-row › .thumb + .slider-bar<br />.thumb · .active · .selected · .drop-before · .drop-after<br />.drawer-hint</>}>
-          <div className="edge" style={{ width: 148, padding: '2px 0', boxSizing: 'border-box' }}><LayerList {...stack} /></div>
+        <Item cap={<>.sidebar › .cells (stay) + .sidebar-layers (scroll)<br />.drawer › .drawer-header (sticks at the top)<br />.thumb-row › .thumb + .slider-bar<br />.thumb · .active · .selected · .drop-before · .drop-after<br />.drawer-hint<br />scroll the drawers: each header stays until the next pushes it off</>}>
+          <div className="edge glass" style={{ width: 148, height: 340, display: 'flex', flexDirection: 'column' }}>
+            <SidebarHead />
+            <div className="sidebar-layers"><LayerList {...stack} /></div>
+          </div>
         </Item>
         <Item cap={<>Click an image to show it alone. Cmd or Ctrl-click to blend several.<br />Drag a slider to change its share. Drag a thumbnail to reorder: the blend stays the same.</>}>
           <div className="edge" style={{ width: 360 }}><LayerPicture {...stack} /></div>

@@ -1,7 +1,6 @@
 // Tooltips, popovers and windows: all opened by what is on the page.
 import { useState } from 'react';
 import { Icon } from '../components/Icon';
-import { OptionInput } from '../components/OptionInput';
 import { Popover } from '../components/Popover';
 import { Selector } from '../components/Selector';
 import { useTooltip, type Side } from '../components/Tooltip';
@@ -41,6 +40,7 @@ export const Tooltips = () => {
 
 export const Popovers = () => {
   const [visible, setVisible] = useState(true);
+  const [rock, setRock] = useState('Gabbro');
   const [done, setDone] = useState('');
   const button = (label: string) => (open: boolean, toggle: () => void) =>
     <div className={`btn edge${open ? ' primary' : ''}`} onClick={toggle}>{label}</div>;
@@ -52,7 +52,7 @@ export const Popovers = () => {
             <div style={{ padding: 4 }}>
               <div className="control-row"><span>Visible</span><span className={`check${visible ? ' on' : ''}`} onClick={() => setVisible(v => !v)} /></div>
               <div className="control-row"><span>Angle</span><input className="inputbox" defaultValue="67.5" style={{ width: 48, textAlign: 'right' }} /></div>
-              <div className="control-row"><span>Rock</span><OptionInput options={['Granite', 'Gabbro', 'Schist']} value="Gabbro" width={96} /></div>
+              <div className="control-row"><span>Rock</span><Selector editable options={[{ value: 'Granite' }, { value: 'Gabbro' }, { value: 'Schist' }]} value={rock} onChange={setRock} width={96} /></div>
             </div>
           </Popover>
         </Item>

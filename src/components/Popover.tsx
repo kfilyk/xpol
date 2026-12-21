@@ -47,7 +47,7 @@ export const Popover = ({ side = 'bottom', anchor, children, width }: PopoverPro
   }, [open]);
 
   return (
-    <span ref={anchorRef} style={{ display: 'inline-flex' }} onMouseDownCapture={() => { inside.current = open; }}>
+    <span ref={anchorRef} className="popover-anchor" style={{ display: 'inline-flex' }} onMouseDownCapture={() => { inside.current = open; }}>
       {anchor(open, () => setOpen(o => !o))}
       {open && createPortal(
         <div style={{ position: 'fixed', zIndex: 2000, ...at, ...(side === 'bottom' ? { transform: 'translateX(-50%)' } : {}) }}>

@@ -124,10 +124,12 @@
     --icon-merge:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath transform='translate(512 0) scale(-.1 .1)' d='M1903 4338 l-649 -773 378 -3 378 -2 0 -394 0 -394 -1005 -999 -1004 -998 386 -387 386 -386 891 884 c489 486 893 884 896 884 3 0 407 -398 896 -884 l891 -884 386 386 386 387 -1004 998 -1005 999 0 394 0 394 378 2 378 3 -646 769 c-356 424 -651 771 -657 773 -6 2 -303 -344 -660 -769z'/%3E%3C/svg%3E");
     --icon-cloud:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 67.73333 67.733335'%3E%3Cpath d='m 38.745683,10.922663 c -3.668991,0.529817 -5.960451,1.364281 -8.675769,3.165662 -2.622593,1.735153 -5.205456,4.662396 -6.3843,7.218767 -0.198683,0.437101 -0.423854,0.794728 -0.503328,0.794728 -0.06623,0 -0.55631,-0.09272 -1.059635,-0.198683 -3.205396,-0.675519 -6.384304,0.357627 -8.702256,2.834526 -1.178843,1.258314 -1.867608,2.516632 -2.278217,4.132576 l -0.317891,1.231829 -1.298053,0.410608 c -4.6756392,1.483489 -7.9870018,4.980285 -9.21882679,9.775137 -0.38411951,1.456996 -0.41060831,4.304766 -0.0662276,5.880977 0.55630987,2.609351 1.92058999,5.046508 3.89416129,6.940606 1.8411161,1.774892 3.7484599,2.82128 6.2650951,3.470307 l 1.125862,0.291399 h 22.318569 22.318571 l 1.125866,-0.291399 c 2.516627,-0.649027 4.423971,-1.695415 6.265087,-3.470307 5.099497,-4.900807 5.58958,-12.689132 1.152355,-18.199234 -1.033146,-1.28481 -2.702072,-2.662333 -4.106087,-3.390833 l -1.0199,-0.543063 -0.01325,-1.417262 c -0.05298,-6.291587 -3.231877,-12.0666 -8.569793,-15.589888 -2.410668,-1.589452 -4.847829,-2.516636 -7.814811,-2.927244 -1.19209,-0.17219 -3.602759,-0.238418 -4.437222,-0.119209 z'/%3E%3C/svg%3E");
     --icon-cog:     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512.000000 512.000000'%3E%3Cg transform='translate(0.000000,512.000000) scale(0.100000,-0.100000)'%3E%3Cpath d='M2077 5088 c-7 -18 -71 -178 -142 -356 l-129 -322 -105 -51 c-112 -53 -221 -117 -310 -182 l-53 -39 -362 51 c-198 29 -370 53 -380 54 -15 2 -65 -78 -248 -393 -126 -217 -231 -400 -234 -407 -3 -6 101 -146 230 -311 l236 -301 -10 -135 c-7 -93 -7 -179 0 -272 l10 -135 -235 -300 c-129 -164 -235 -300 -235 -302 0 -2 105 -186 234 -408 186 -322 237 -404 252 -402 10 1 182 25 380 54 l362 51 53 -39 c92 -67 190 -124 304 -179 l110 -53 141 -353 142 -353 472 0 472 0 142 352 141 352 130 65 c72 35 173 94 225 130 52 36 100 69 106 72 6 3 181 -19 388 -49 l377 -54 33 56 c18 31 120 207 226 391 106 184 198 342 203 351 8 12 -40 79 -227 316 l-236 301 10 136 c6 88 6 184 0 272 l-10 136 236 301 c187 237 235 304 227 316 -5 9 -96 167 -203 351 -106 184 -208 360 -226 391 l-33 56 -378 -55 c-213 -30 -383 -50 -390 -45 -113 80 -223 147 -328 199 l-130 65 -141 352 -142 352 -471 3 -471 2 -13 -32z m580 -1599 c447 -50 787 -393 833 -839 59 -581 -439 -1079 -1020 -1020 -640 66 -1027 736 -760 1316 150 327 458 532 828 553 12 0 66 -4 119 -10z'/%3E%3C/g%3E%3C/svg%3E");
-    --icon-folder:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 67.73333 56.068551'%3E%3Cg transform='translate(-2.7747616e-7,-5.832393)'%3E%3Cpath d='M 0,2686 C 0,453 -6,634 73,544 c 60,-68 125,-98 217,-98 58,0 86,5 121,22 55,27 113,83 142,137 l 22,40 5,1435 5,1435 2048,3 2047,2 v 215 215 h -908 -907 l -365,365 -365,365 H 1068 0 Z m 887,3213 c -4,-3 -7,-579 -7,-1279 0,-909 -3,-1288 -11,-1326 -7,-29 -22,-77 -35,-107 -13,-29 -24,-55 -24,-57 0,-2 921,-3 2048,-2 l 2047,3 51,27 c 28,15 69,47 91,72 78,88 73,-4 73,1412 V 3220 H 3007 c -1163,0 -2117,-3 -2120,-7 z m 3671,-2040 -3,-148 -532,-3 -533,-2 v 150 150 h 535 536 z'/%3E%3C/g%3E%3C/svg%3E");
+    --icon-folder:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 67.73333 56.068551'%3E%3Cg transform='matrix(0.01322873 0 0 -0.01322873 0.0013805 61.910456)'%3E%3Cpath d='M0 2686C0 453-6 634 73 544c60-68 125-98 217-98 58 0 86 5 121 22 55 27 113 83 142 137l22 40 5 1435 5 1435 2048 3 2047 2v430h-1815l-730 730H0Z'/%3E%3Cpath d='M887 3213c-4-3-7-579-7-1279 0-909-3-1288-11-1326-7-29-22-77-35-107-13-29-24-55-24-57 0-2 921-3 2048-2l2047 3 51 27c28 15 69 47 91 72 78 88 73-4 73 1412V3220H3007c-1163 0-2117-3-2120-7zm3671-2040-3-148-532-3-533-2v300h1071z'/%3E%3C/g%3E%3C/svg%3E");
     --icon-mark-asterisk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0.6v10.8M1.32 3.3l9.36 5.4M1.32 8.7l9.36-5.4' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E");
     --icon-mark-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M0.8 6.2l3.6 3.6 6.8-7' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E");
     --icon-plus:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'%3E%3Cpath d='M28 0h12v28h28v12H40v28H28V40H0V28h28z'/%3E%3C/svg%3E");
+    --icon-power:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.2 2.6A4.6 4.6 0 1 0 8.8 2.6' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M5 0h2v6H5z'/%3E%3C/svg%3E");
+    --icon-user:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='3' r='3'/%3E%3Cpath d='M1 12a5 5 0 0 1 10 0z'/%3E%3C/svg%3E");
     --icon-grip:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'%3E%3Cpath d='M12 0h14v14H12zM42 0h14v14H42zM12 27h14v14H12zM42 27h14v14H42zM12 54h14v14H12zM42 54h14v14H42z'/%3E%3C/svg%3E");
 }
 
@@ -302,18 +304,32 @@ span[placeholder]:empty:before {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 2px;
     width: var(--sidebar-width);
-    padding: 2px 0px;
     border-top: 1px solid var(--line);
     border-right: 1px solid var(--line);
-    overflow-x: hidden;
-    overflow-y: auto;
 }
 
-.sidebar::-webkit-scrollbar       { width: 6px; }
-.sidebar::-webkit-scrollbar-track { background: transparent; }
-.sidebar::-webkit-scrollbar-thumb { background-color: var(--green); border: none; }
+/* The sidebar's parts: at the top, rows that stay (a .cells block: the user,
+   scope, sample), full width; under them .sidebar-layers, the drawers, which
+   scroll on their own with the scrollbar on the left (rtl), shown only when they
+   overflow. Its drawer headers stick to its top. 2px around: a thumbnail's
+   outline reaches past it, and overflow-x: hidden would cut it off. */
+.sidebar > .cells { flex: 0 0 auto; }
+.sidebar-layers {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 2px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    direction: rtl;
+}
+.sidebar-layers > * { direction: ltr; }
+.sidebar-layers::-webkit-scrollbar       { width: 6px; }
+.sidebar-layers::-webkit-scrollbar-track { background: transparent; }
+.sidebar-layers::-webkit-scrollbar-thumb { background-color: var(--green); border: none; }
 
 /* A measuring strip along an edge of the stage. */
 .ruler {
@@ -374,6 +390,8 @@ span[placeholder]:empty:before {
 .icon.i-folder  { --icon-src: var(--icon-folder); }
 .icon.i-plus    { --icon-src: var(--icon-plus); }
 .icon.i-grip    { --icon-src: var(--icon-grip); }
+.icon.i-power   { --icon-src: var(--icon-power); }     /* sign out */
+.icon.i-user    { --icon-src: var(--icon-user); }
 
 /* Chevron: 8px everywhere. The source points up. */
 .icon.chevron {
@@ -636,22 +654,14 @@ textarea.inputbox {
 /* In a toolbar a .selection is a toolbar item, like the tools: the full bar
    height, no box or fill of its own, lifting on hover and while open. */
 .toolbar .selection { align-self: stretch; height: var(--toolbar-height); padding: 0px 8px; outline: none; background: none; }
-.toolbar .selection:hover, .toolbar .selection.open { background-color: var(--fill-2); }
+.toolbar .selection:hover, .toolbar .selection.open { background-color: var(--fill-2); outline: 1px solid #FFFFFF; outline-offset: -1px; }   /* and a white edge, as a hovered icon */
 
-/* Text input with a chevron that opens an .option-list. */
-.option-input {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-}
-
-.option-input .inputbox { padding-right: 16px; }
-
-.option-input > .icon.chevron {
-    position: absolute;
-    right: 4px;
-    color: var(--text-2);
-}
+/* Editable (Selector's `editable`): the value is a field sized to its text, so
+   a mark after it sits beside it; the chevron stays at the right end. */
+.selection > .inputbox { flex: 0 1 auto; min-width: 0; padding: 0px; outline: none; background: transparent; font: inherit; field-sizing: content; }
+.selection > .icon.chevron, .selection > .icon.i-plus { margin-left: auto; }
+/* A line between a list's options and the actions under them (save all, delete). */
+.option-list-divider { margin: 2px -4px; border-top: 1px solid var(--line); }
 
 /* Checkbox: an 8px square that fills white. */
 /* A 12px square with an inside edge: the check, and the colour swatch beside it. */
@@ -1051,7 +1061,17 @@ textarea.inputbox {
     font-size: var(--fs-xs);        /* a section label, quieter than the rows of controls */
     cursor: pointer;
     user-select: none;
+    /* In a scrolling list the header stays at the top while its drawer scrolls
+       past, until the next drawer's header pushes it off. On glass, so what
+       scrolls under it blurs. */
+    position: sticky;
+    top: -2px;                      /* flush, through .sidebar-layers' 2px padding */
+    z-index: 2;
+    background-color: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
 }
+.drawer-header:hover { background-color: #303030C0; }   /* the 20% lift, kept opaque enough to cover what scrolls under */
 
 .drawer + .drawer > .drawer-header { border-top: 1px solid var(--line); }
 
@@ -1427,19 +1447,46 @@ textarea.inputbox {
 }
 
 .cells-row > .icon.button { flex: 0 0 var(--h-md); width: var(--h-md); height: auto; padding: 6px; }
-/* Hover: the usual 20% white. */
-.cell.button:hover, .window-handle:hover { box-shadow: inset 0 0 0 99px var(--fill-2); }
-.window-handle:hover { outline: 1px solid #FFFFFF; outline-offset: -1px; }   /* lifts, with a white edge like a hovered icon */
-/* An icon cell lifts like the other cells, and keeps the icon button's white edge. */
-.cells-row > .icon.button:hover { box-shadow: inset 0 0 0 99px var(--fill-2); }
+/* Hover on anything you can use in a cell (a button cell, a field, a dropdown,
+   an icon, a window's handle): it lifts 20% white and its edge goes white, as a
+   hovered icon button's does. Every hover in xpol ends on a white edge. */
+.cell.button:hover, .cell:has(.inputbox, .selection):hover, .cells-row > .icon.button:hover, .window-handle:hover {
+    box-shadow: inset 0 0 0 99px var(--fill-2);
+    outline: 1px solid #FFFFFF;
+    outline-offset: -1px;
+}
 /* A destructive one: the glyph goes red; the edge stays white, like every hover. */
 .cells-row > .icon.button.danger:hover { color: var(--danger); outline-color: #FFFFFF; }
 .cell.button { justify-content: space-between; cursor: pointer; color: var(--text-2); }  /* label left, icon right */
 .cell.button:hover { color: #FFFFFF; }
 
+/* An action at a row's end, in the chevron's place and at its size (sign out
+   beside the user): no box of its own, brightening on hover. The glyph is 8px;
+   invisible padding, cancelled by margins, makes the click area the row's full
+   height and reach the cell's edge, so it is easy to hit. */
+.icon.row-end {
+    flex: 0 0 auto;
+    box-sizing: content-box;
+    width: 8px;
+    height: 8px;
+    padding: 8px 6px 8px 8px;
+    margin: -8px -6px -8px auto;
+    color: var(--text-2);
+    cursor: pointer;
+}
+.icon.row-end:hover { color: #FFFFFF; }
+
+/* Settings and other read-outs: a .cell-label column, then the value. A
+   .heading row names a section (bold), as in a window that mixes the user's
+   settings with their organization's. */
+.cell-label { flex: 0 0 88px; color: var(--text-2); }
+.cells-row.heading > .cell { font-weight: bolder; }
+
 /* A control in a cell fills it: no edge, no fill, no side padding of its own.
    A plain name sizes to its text, so a mark after it (*) sits right beside it. */
-.cell .selection, .cell .option-input, .cell .inputbox {
+/* A dropdown fills its cell (through the popover's anchor), so its chevron sits at the right edge. */
+.cell > .popover-anchor { flex: 1 1 auto; min-width: 0; }
+.cell .selection, .cell .inputbox {
     flex: 1 1 auto;
     min-width: 0;
     padding: 0px;
@@ -1447,11 +1494,11 @@ textarea.inputbox {
     background-color: transparent;
 }
 .cell .inputbox.plain { flex: 0 1 auto; field-sizing: content; border-bottom: none; }
+.cell .selection > .inputbox { flex: 0 1 auto; }   /* an editable dropdown's field stays its text's size, so its mark sits beside it */
 
 /* A cell holding a field is the field, as in a window's title bar: it lifts on
    hover, and takes the field fill while you type. No underline. Make the cell a
    <label> and a click anywhere in it starts editing. */
-.cell:has(.inputbox):hover        { box-shadow: inset 0 0 0 99px var(--fill-2); }
 .cell:has(.inputbox:focus)        { box-shadow: inset 0 0 0 99px var(--fill-1); }
 .cell .inputbox:focus             { background-color: transparent; }
 

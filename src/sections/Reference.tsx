@@ -41,7 +41,7 @@ export const Classes = () => (
             <tr className="sg-group"><td colSpan={2}>App chrome</td></tr>
             <tr><td>.toolbar › .toolbar-left · .toolbar-right</td><td>fixed 32px glass bar across the top</td></tr>
             <tr><td>.app-name</td><td>the product name in the toolbar</td></tr>
-            <tr><td>.sidebar</td><td>fixed glass column under the toolbar; 6px green scrollbar</td></tr>
+            <tr><td>.sidebar › .cells + .sidebar-layers</td><td>fixed glass column under the toolbar. Rows at the top (user, scope, sample) stay, full width; .sidebar-layers under them scrolls, with a 6px green scrollbar on the left, shown only when it overflows</td></tr>
             <tr><td>.ruler</td><td>glass measuring strip, 10px text</td></tr>
             <tr><td>.selected-tool</td><td>green fill for the toolbar item that is on</td></tr>
 
@@ -64,8 +64,7 @@ export const Classes = () => (
             <tr><td>.inputbox.plain</td><td>an input that reads as text: no fill or padding, dotted underline; field when typing</td></tr>
             <tr><td>textarea.inputbox</td><td>several 16px lines; grows with its text, 3 to 12 lines</td></tr>
             <tr><td>.search</td><td>transparent field, soft edge that goes white on focus</td></tr>
-            <tr><td>.selection</td><td>native select with a square chevron</td></tr>
-            <tr><td>.option-input</td><td>wrapper: .inputbox + .icon.chevron that opens an .option-list</td></tr>
+            <tr><td>.selection (Selector)</td><td>the one dropdown: the choice and a chevron; its .option-list opens in a popover. Options: icon (leads, on the left), empty (faded, a plus for the chevron), editable (type or pick), after (a mark after the value), actions (under an .option-list-divider)</td></tr>
             <tr><td>.check · .on</td><td>12px square checkbox, the size of a .swatch</td></tr>
             <tr><td>.slider-container › .slider · .slider-value</td><td>2px line, 12px square thumb (<code>--color</code>), value centred over it</td></tr>
             <tr><td>.slider-bar · .opacity .weight › .slider-bar-fill · input · .slider-bar-value</td><td>20px vertical bar, red line handle, set <code>--value</code> (0–1) · checkerboard fading to white · empty, filling white (<code>.empty</code> at 0%, <code>.full</code> at 100%)</td></tr>
@@ -82,7 +81,7 @@ export const Classes = () => (
 
             <tr className="sg-group"><td colSpan={2}>Drawers and thumbnails</td></tr>
             <tr><td>.drawer · .drop-active</td><td>foldable group · blue ring while a drag is over it</td></tr>
-            <tr><td>.drawer-header</td><td>20px, 10px uppercase: a section label; name left, count and chevron right; divider between drawers</td></tr>
+            <tr><td>.drawer-header</td><td>20px, 10px uppercase: a section label; name left, count and chevron right, the chevron where a dropdown's is; divider between drawers; sticks to the top of a scrolling list until the next one pushes it off</td></tr>
             <tr><td>.unsaved · .saving · .saved · .error</td><td>save state after a name: amber asterisk, turning blue, green check, red asterisk; the chevron's size and stroke</td></tr>
             <tr><td>.drawer-hint</td><td>empty state in a dashed inset edge</td></tr>
             <tr><td>.thumb · .active .selected</td><td>image tile: soft edge · in use: 2px white, 1px black inside it · only selected: 2px blue</td></tr>
@@ -92,10 +91,12 @@ export const Classes = () => (
             <tr className="sg-group"><td colSpan={2}>Floating surfaces</td></tr>
             <tr><td>.popover-container · .popover-right</td><td>black, white hairline, 6px arrow up (or left)</td></tr>
             <tr><td>.tooltip · .top .left .right</td><td>the smallest popover: plain text, arrow drawn in outline</td></tr>
-            <tr><td>.cells › .cells-row › .cell · .cell.button</td><td>controls packed into boxes split by 1px lines, like a title bar; 24px rows; a control in a cell loses its own edge</td></tr>
+            <tr><td>.cells › .cells-row › .cell · .cell.button</td><td>controls packed into boxes split by 1px lines, like a title bar; 24px rows, no fill (glass shows through); a control in a cell loses its own edge. Hover on anything usable: 20% lift and a white edge</td></tr>
+            <tr><td>.icon.row-end</td><td>an action at a row's end, in the chevron's place and size (sign out); full-height click area</td></tr>
+            <tr><td>.cells-row.heading · .cell-label</td><td>a bold section row; an 88px label column (settings: the user's, then the organization's for an admin)</td></tr>
             <tr><td>.notices › .notice · .ok .error › .notice-head · .notice-message</td><td>corner stack; black box, 24px header (kind left, close right), message 8px clear</td></tr>
             <tr><td>.progress · .busy</td><td>4px track filled to --value; busy: a block steps across</td></tr>
-            <tr><td>.window · .static</td><td>draggable panel; white ring 2px outside on hover</td></tr>
+            <tr><td>.window · .static</td><td>draggable panel; white edge just outside at rest, onto the box's own edge on hover</td></tr>
             <tr><td>.window-controls › .window-handle</td><td>24px title bar: a .cells-row; the handle is a .cell holding the title</td></tr>
             <tr><td>.window-content</td><td>body of a window</td></tr>
             <tr><td>.backdrop</td><td>50% black scrim that centres a window</td></tr>
@@ -119,7 +120,9 @@ export const Use = () => (
     - IBM Plex Mono 12px, letter-spacing -0.5px. Secondary text 10px (.small). Geist Mono only for the app name (.display).
     - Spacing 2 / 4 / 8px. List rows 16px; every other row, control and drawer header 20px; list headers and window title bars 24px; toolbar 32px.
     - Headers: the text starts at 8px on the left; chevrons, icons and counts go on the opposite side, at the right edge.
-    - No transitions. Hover = opacity 0.5 -> 1 (icon buttons 0.75 -> 1), or invert to white background with black text.
+    - No transitions. Hover = opacity 0.5 -> 1 (icon buttons 0.75 -> 1), or invert to white background with black text. Anything with an edge (icons, fields, dropdowns, cells) gets a white edge on hover.
+    - One dropdown: Selector (.selection). It can be editable, carry a mark after its value and actions under its list; no separate type-or-pick input.
+    - A sidebar: rows that stay at the top, full width; under them only the drawers scroll, scrollbar on the left; drawer headers stick.
     - Colour only as signal: --green editable value, --blue selection/focus, --red drag handle, --pending (amber) not yet saved, --danger destructive.
     - Text over images uses .text-outline. Images use .pixelated.
 - Icons are <span class="icon" style="--icon-src:url(x.svg)"><span></span></span>.
