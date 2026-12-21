@@ -131,7 +131,7 @@ const SAVE = svg('M0 0h9l3 3v9H0zM2 1v3h6V1zM3 7v4h6V7z');
 const LayerCells = () => {
   const [kind, setKind] = useState('basic'), [channel, setChannel] = useState('xpol');
   return (
-    <div className="cells" style={{ width: 280, outline: '1px solid #FFFFFF', outlineOffset: -1 }}>
+    <div className="popover-container" style={{ width: 280 }}><div className="cells">
       <div className="cells-row">
         <Icon name={SAVE} classes="button" aria-label="Save to sample" />
         <label className="cell"><input className="inputbox plain" defaultValue="dev_red_xpol.jpg" spellCheck={false} /><span className="unsaved" /></label>
@@ -146,7 +146,7 @@ const LayerCells = () => {
         <div className="cell"><span className="small muted">KIND</span><Selector options={[{ value: 'basic' }, { value: 'mask' }, { value: 'seg' }]} value={kind} onChange={setKind} /></div>
         <div className="cell"><span className="small muted">CHANNEL</span><Selector options={[{ value: 'xpol' }, { value: 'ppol' }, { value: 'refl' }]} value={channel} onChange={setChannel} /></div>
       </div>
-    </div>
+    </div></div>
   );
 };
 
