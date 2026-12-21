@@ -109,6 +109,14 @@ export const Feedback = () => {
         <Item cap={<>as it looks: a running job<br />.progress inside, .btn-row of actions</>}>
           <Notice title="Working 0:12" progress="busy" actions={<div className="btn danger">Cancel</div>}>Predicting TS-027 with the G-CNN...</Notice>
         </Item>
+        <Item cap={<>.spinner: saving, in a small space<br />save status: unsaved · saving · saved · failed</>}>
+          <div className="row gap-3">
+            <span>TS-027<span className="unsaved" /></span>
+            <span className="spinner" />
+            <Icon name="cloud" colour="var(--blue)" />
+            <span>TS-027<span className="unsaved error" /></span>
+          </div>
+        </Item>
         <Item cap={<>.progress · --value 0 to 1<br />.progress.busy: a block steps across</>}>
           <div style={{ width: 280 }} className="col gap-3">
             <div onClick={() => setValue(v => (v + 0.17) % 1)} style={{ cursor: 'pointer' }}><Progress value={value} /></div>
