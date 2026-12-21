@@ -254,7 +254,8 @@ span[placeholder]:empty:before {
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
 }
-.sidebar::before { content: ''; position: absolute; inset: -1px -1px 0px 0px; z-index: -1; pointer-events: none; }   /* under its top and right edge lines too */
+.sidebar::before { content: ''; position: absolute; inset: -1px -1px 0px 0px; z-index: -1; pointer-events: none;
+    border-top: 1px solid var(--line); border-right: 1px solid var(--line); }   /* out to the edges, where it draws the edge lines */
 
 /* Hairlines. Outlines sit inside the box, so they never move the layout. */
 .edge        { outline: 1px solid var(--line);     outline-offset: -1px; }
@@ -311,8 +312,8 @@ span[placeholder]:empty:before {
     flex-direction: column;
     align-items: stretch;
     width: var(--sidebar-width);
-    border-top: 1px solid var(--line);
-    border-right: 1px solid var(--line);
+    border-top: 1px solid transparent;     /* the lines are drawn on the glass (::before) */
+    border-right: 1px solid transparent;
 }
 
 /* The sidebar's parts: at the top, rows that stay (a .cells block: the user,
