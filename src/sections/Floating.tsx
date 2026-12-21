@@ -134,20 +134,19 @@ const LayerCells = () => {
   return (
     <div className="cells" style={{ width: 280, outline: '1px solid #FFFFFF', outlineOffset: -1 }}>
       <div className="cells-row">
+        <Icon name={SAVE} classes="button" aria-label="Save to sample" />
         <label className="cell"><input className="inputbox plain" defaultValue="dev_red_xpol.jpg" spellCheck={false} /><span className="unsaved" /></label>
-        <Icon name={DOWNLOAD} classes="button" aria-label="Download" />
         <Icon name="close" classes="button" aria-label="Remove" />
       </div>
       <div className="cells-row">
+        <Icon name={DOWNLOAD} classes="button" aria-label="Download" />
         <div className="cell">13.16 KB</div>
-        <div className="cell muted" style={{ justifyContent: 'flex-end', fontStyle: 'italic' }}>Unsaved changes</div>
       </div>
       <div className="cells-row">
+        <Icon name={MERGE} classes="button" aria-label="Merge down" />
         <div className="cell"><span className="small muted">KIND</span><Selector options={[{ value: 'basic' }, { value: 'mask' }, { value: 'seg' }]} value={kind} onChange={setKind} /></div>
         <div className="cell"><span className="small muted">CHANNEL</span><Selector options={[{ value: 'xpol' }, { value: 'ppol' }, { value: 'refl' }]} value={channel} onChange={setChannel} /></div>
       </div>
-      <div className="cells-row"><div className="cell button">Save to sample<Icon name={SAVE} /></div></div>
-      <div className="cells-row"><div className="cell button">Merge down<Icon name={MERGE} /></div></div>
     </div>
   );
 };
