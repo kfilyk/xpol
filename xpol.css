@@ -1231,8 +1231,6 @@ textarea.inputbox {
     align-items: flex-start;
     min-height: max-content;
     background-color: #000000;
-    outline: 1px solid var(--line-dim);
-    outline-offset: -1px;
     box-shadow: var(--shadow);
     user-select: none;
     -webkit-user-select: none;
@@ -1241,15 +1239,16 @@ textarea.inputbox {
 
 .window.static { position: relative; }
 
-.window:hover::after {
+.window::after {
     content: '';
     position: absolute;
     inset: 0px;
     z-index: 3;                     /* over the title bar's cells */
     pointer-events: none;
     outline: 1px solid #FFFFFF;
-    outline-offset: -1px;           /* the window's own edge turns white (rule 3), not a frame outside it */
+    outline-offset: 0px;            /* at rest: white, just outside the window, as a popover's edge */
 }
+.window:hover::after { outline-offset: -1px; }   /* hovered: onto the window's own edge, where a hovered cell's edge merges */
 
 /* Title bar: a row of cells (see .cells), 24px. The handle is a cell holding
    the title; fold and close are square icon cells. */
