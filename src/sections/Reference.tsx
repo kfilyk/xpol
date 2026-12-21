@@ -76,7 +76,7 @@ export const Classes = () => (
             <tr><td>.swatch</td><td>12px square of a data colour, the size of a .check</td></tr>
             <tr><td>.chip · .active .selected</td><td>24px block of a data colour (<code>--chip-color</code>, <code>--chip-contrast</code>, <code>--chip-outline</code>)</td></tr>
             <tr><td>.tag</td><td>green click-to-edit value</td></tr>
-            <tr><td>.stats › .stats-table › .stats-label · .stats-percent</td><td>11px two-column figures</td></tr>
+            <tr><td>.stats › .stats-table › .stats-label · .stats-percent</td><td>11px two-column figures; 16px rows, padded like a list</td></tr>
 
             <tr className="sg-group"><td colSpan={2}>Drawers and thumbnails</td></tr>
             <tr><td>.drawer · .drop-active</td><td>foldable group · blue ring while a drag is over it</td></tr>

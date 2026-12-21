@@ -955,7 +955,7 @@ span[placeholder]:empty:before {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding: 4px 8px 8px;
+    padding: 6px 8px;               /* like a list: 16px rows, 8px clear of the box */
     box-sizing: border-box;
     font-size: var(--fs-sm);
 }
@@ -968,7 +968,9 @@ span[placeholder]:empty:before {
 .stats-table tr {
     display: flex;
     flex-direction: row;
+    align-items: center;
     gap: 8px;
+    height: var(--h-sm);
 }
 
 .stats-table td { white-space: nowrap; padding: 0px; }
