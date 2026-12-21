@@ -1376,6 +1376,7 @@ textarea.inputbox {
     min-width: 0;
     padding: 0px 8px;
     background-color: #000000;
+    white-space: nowrap;            /* a cell is one line */
 }
 
 .cells-row > .icon.button { flex: 0 0 var(--h-md); width: var(--h-md); height: auto; padding: 6px; background-color: #000000; }
