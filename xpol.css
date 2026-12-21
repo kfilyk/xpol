@@ -1241,7 +1241,7 @@ span[placeholder]:empty:before {
     align-items: center;
     flex: 1;
     gap: 8px;
-    padding: 0px 8px 0px 4px;
+    padding: 0px 8px;
     white-space: nowrap;
     font-weight: bolder;
     pointer-events: none;
