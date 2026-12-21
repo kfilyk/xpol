@@ -1,14 +1,14 @@
 import type { ComponentProps, CSSProperties } from 'react';
 
 interface IconProps extends ComponentProps<'span'> {
-  /** A built-in drawing (check, close, plus, grip, chevron, merge, cloud), or any SVG's url. */
+  /** A built-in drawing (check, close, plus, grip, chevron, merge, cloud, more), or any SVG's url. */
   name: string;
   /** Extra classes: button, fit, inset-4, selected-tool, down... */
   classes?: string;
   colour?: string;
 }
 
-const BUILT_IN = ['check', 'close', 'plus', 'grip', 'chevron', 'merge', 'cloud'];
+const BUILT_IN = ['check', 'close', 'plus', 'grip', 'chevron', 'merge', 'cloud', 'more'];
 
 export const Icon = ({ name, classes = '', colour, style, ...props }: IconProps) => {
   const builtIn = BUILT_IN.includes(name);
