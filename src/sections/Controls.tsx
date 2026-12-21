@@ -1,6 +1,7 @@
 // Icons, buttons, inputs, sliders, lists and chips. Everything here works.
 import { useState, type CSSProperties } from 'react';
 import { Chevron, Icon } from '../components/Icon';
+import { InputBox } from '../components/InputBox';
 import { Selector, type Option } from '../components/Selector';
 import { Slider } from '../components/Slider';
 import { useTooltip } from '../components/Tooltip';
@@ -72,7 +73,7 @@ const Pick = ({ options, icon, empty, editable }: { options: Option[]; icon?: st
 export const Inputs = () => (
   <Section id="inputs" title="Inputs">
     <div className="sg-demo">
-      <Item cap=".inputbox"><input className="inputbox" placeholder="Sample name" /></Item>
+      <Item cap={<>InputBox<br />Enter keeps, Escape puts back, Tab takes the hint</>}><InputBox placeholder="Sample name" /></Item>
       <Item cap=".inputbox · filled"><input className="inputbox" defaultValue="TS-027" style={{ width: 80 }} /></Item>
       <Item cap=".search"><input className="search" placeholder="Search labels" /></Item>
       <Item cap=".selection · pick from the list"><Pick options={[{ value: 'µm' }, { value: 'mm' }, { value: 'px' }]} /></Item>
@@ -84,7 +85,7 @@ export const Inputs = () => (
       <Item cap=".inputbox.lg"><input className="inputbox lg" placeholder="Email" style={{ width: 200 }} /></Item>
       <Item cap={<>.inputbox.plain<br />reads as text; dotted underline, white on hover, field when typing</>}>
         <div className="col" style={{ width: 200 }}>
-          <input className="inputbox plain" defaultValue="dev_white_down.png" spellCheck={false} />
+          <InputBox classes="plain" defaultValue="dev_white_down.png" spellCheck={false} />
           <span className="muted">51.72KB</span>
         </div>
       </Item>

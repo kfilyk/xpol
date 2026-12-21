@@ -1066,14 +1066,11 @@ textarea.inputbox {
     cursor: pointer;
     user-select: none;
     /* In a scrolling list the header stays at the top while its drawer scrolls
-       past, until the next drawer's header pushes it off. On glass, so what
-       scrolls under it blurs. */
+       past, until the next drawer's header pushes it off. */
     position: sticky;
     top: -2px;                      /* flush, through .sidebar-layers' 2px padding */
     z-index: 2;
-    background-color: transparent;  /* no tint: only a blur, so it matches the sidebar and stays readable over what scrolls under */
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
+    background-color: transparent;  /* see-through, no blur: a blur inside the glass sidebar sees only its tint, and reads as a solid bar */
 }
 .drawer-header:hover { background-color: var(--fill-2); }
 

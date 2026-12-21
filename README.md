@@ -1,8 +1,8 @@
 # xpol
 
 A black-field, hairline, monospace interface style: one stylesheet and a few
-small React components (Icon, Selector, Popover, OptionInput, Slider, Window,
-Modal, Drawer, Tooltip).
+small React components (Icon, InputBox, Selector, Popover, Slider, Window,
+Modal, Drawer, Tooltip, Notice, Progress).
 
 ```
 npm i @sudonyym/xpol

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Chevron, Icon } from './Icon.js';
+import { InputBox } from './InputBox.js';
 import { Popover } from './Popover.js';
 
 /** `icon`: a built-in name (check, close, plus…) or an SVG's url, as for Icon. */
@@ -25,9 +26,7 @@ export const Selector = ({ options, value, onChange, icon, width, empty = false,
         <span className={`selection${open ? ' open' : ''}${empty ? ' empty' : ''}`} style={{ width }} onClick={() => { if (!(editable && open)) toggle(); }}>
           {lead && <Icon name={lead} />}
           {editable
-            ? <input key={value} className="inputbox" defaultValue={value} placeholder={placeholder}
-                onBlur={e => commit(e.target.value)}
-                onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
+            ? <InputBox key={value} defaultValue={value} placeholder={placeholder} onCommit={commit} />
             : <span className="selection-value">{current?.label ?? (value || placeholder)}</span>}
           {after}
           {empty ? <Icon name="plus" /> : <Chevron to={open ? 'up' : 'down'} />}
