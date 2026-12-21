@@ -1383,7 +1383,8 @@ textarea.inputbox {
 /* Hover: the usual 20% white, over the cell's black (the lines behind would show through a plain fill). */
 .cell.button:hover, .window-handle:hover { box-shadow: inset 0 0 0 99px var(--fill-2); }
 .window-handle:hover { outline: 1px solid #FFFFFF; outline-offset: -1px; }   /* lifts, with a white edge like a hovered icon */
-/* An icon cell keeps the icon button's own hover: a 1px white edge inside. */
+/* An icon cell lifts like the other cells, and keeps the icon button's white edge. */
+.cells-row > .icon.button:hover { box-shadow: inset 0 0 0 99px var(--fill-2); }
 .cell.button { justify-content: space-between; cursor: pointer; color: var(--text-2); }  /* label left, icon right */
 .cell.button:hover { color: #FFFFFF; }
 
