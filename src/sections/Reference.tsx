@@ -71,7 +71,7 @@ export const Classes = () => (
             <tr className="sg-group"><td colSpan={2}>Lists, rows, data</td></tr>
             <tr><td>.option-list › .option-list-item · .active .disabled .danger</td><td>menu; items invert to white</td></tr>
             <tr><td>.option-list.confirm › .confirm-message</td><td>a question above two items</td></tr>
-            <tr><td>.list-row · .head .off › .label .count</td><td>18px data row; hover 12% white</td></tr>
+            <tr><td>.list-row · .head .off › .label .count</td><td>20px data row; hover 12% white</td></tr>
             <tr><td>.control-row</td><td>20px label-left, control-right row</td></tr>
             <tr><td>.swatch</td><td>12px square of a data colour</td></tr>
             <tr><td>.chip · .active .selected</td><td>24px block of a data colour (<code>--chip-color</code>, <code>--chip-contrast</code>, <code>--chip-outline</code>)</td></tr>
@@ -80,7 +80,7 @@ export const Classes = () => (
 
             <tr className="sg-group"><td colSpan={2}>Drawers and thumbnails</td></tr>
             <tr><td>.drawer · .drop-active</td><td>foldable group · blue ring while a drag is over it</td></tr>
-            <tr><td>.drawer-header › .drawer-title</td><td>16px, 10px text, top divider</td></tr>
+            <tr><td>.drawer-header › .drawer-title</td><td>20px, 10px text, top divider</td></tr>
             <tr><td>.drawer-hint</td><td>empty state in a dashed inset edge</td></tr>
             <tr><td>.thumb · .active .selected</td><td>image tile: soft edge · in use: 2px white, 1px black inside it · only selected: 2px blue</td></tr>
             <tr><td>.thumb-row</td><td>a .thumb with its .slider-bar down the right side</td></tr>
@@ -111,7 +111,7 @@ export const Use = () => (
     - border-radius is always 0.
     - Edges are 1px outlines with outline-offset: -1px (.edge-dim at rest, white on hover, 2px when active, plus a 1px black line inside it over images). Use border only for dividers.
     - IBM Plex Mono 12px, letter-spacing -0.5px. Secondary text 10px (.small). Geist Mono only for the app name (.display).
-    - Spacing 2 / 4 / 8px. Controls 20px tall, list rows 18px, toolbar 32px.
+    - Spacing 2 / 4 / 8px. Every row is 20px tall (controls, list rows, headers); toolbar 32px.
     - No transitions. Hover = opacity 0.5 -> 1, or invert to white background with black text.
     - Colour only as signal: --green editable value, --blue selection/focus, --red drag handle, --danger destructive.
     - Text over images uses .text-outline. Images use .pixelated.
