@@ -21,7 +21,8 @@
     5. Spacing is 2 / 4 / 8px. Controls are 20px tall, bars are 32px.
     6. White at low alpha is the only fill: 10% field, 20% hover, 40% line.
     7. Hover is instant. No transitions, no easing. Either brightness goes
-       50% -> 100%, or the element inverts to white with black text.
+       50% -> 100% (icon buttons 75% -> 100%), or the element inverts to white
+       with black text.
     8. Colour is information, never decoration: green = live / editable value,
        blue = selection and focus, red = the thing you are dragging,
        amber = changed, not yet saved, pink-red = destructive. Data colours (labels, swatches) come from data.
@@ -384,7 +385,7 @@ span[placeholder]:empty:before {
     cursor: pointer;
 }
 
-.icon.button > span::before { opacity: 0.5; }
+.icon.button > span::before { opacity: 0.75; }   /* at rest; full on hover */
 
 .icon.button:hover {
     outline: 1px solid var(--icon-color, currentColor);

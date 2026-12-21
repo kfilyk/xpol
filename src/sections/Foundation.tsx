@@ -29,7 +29,7 @@ export const Rules = () => (
             <Item cap={<><b><i>06</i>White at low alpha</b>The only fill is white: 10% for a field, 20% for hover, 40% for a line.</>}>
                 <div className="row gap-3">{['--fill-1', '--fill-2', '--fill-3'].map(f => <Box key={f} style={{ background: `var(${f})` }} />)}</div>
             </Item>
-            <Item cap={<><b><i>07</i>Instant</b>No transitions. Hover either lifts opacity 50% → 100% or inverts to white with black text.</>}>
+            <Item cap={<><b><i>07</i>Instant</b>No transitions. Hover either lifts opacity 50% → 100% (icons 75% → 100%) or inverts to white with black text.</>}>
                 <div className="row gap-3" style={{ alignItems: 'center' }}><button>hover me</button><div className="option-list-item">hover me</div></div>
             </Item>
             <Item cap={<><b><i>08</i>Colour is information</b>Green: a live, editable value. Blue: selection and focus. Red: the thing being dragged. Amber: changed, not yet saved. Pink-red: destructive.</>}>
