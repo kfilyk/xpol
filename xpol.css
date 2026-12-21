@@ -13,6 +13,8 @@
        not `border`, so a line never changes an element's size.
        Dim (#242424) at rest -> white on hover -> 2px white when active. Over
        imagery, the active line also has a 1px black line just inside it.
+       Floating boxes (windows, popovers) are the exception: their edge is white
+       at rest, just outside the box, and moves onto the box's own edge on hover.
     4. One typeface, IBM Plex Mono, at 12px with -0.5px tracking. Secondary
        text is 10px. Hierarchy comes from brightness and weight, not size.
        Geist Mono is used once: the app name.

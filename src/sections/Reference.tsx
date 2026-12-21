@@ -115,7 +115,7 @@ export const Use = () => (
     <pre className="sg-pre">{`Style this app with xpol.css. Use its classes and CSS variables; do not invent new colours, radii, shadows or font sizes.
     - Background #000. Floating chrome uses .glass. No grey fills: only white at 10% / 20% / 40% alpha (--fill-1/2/3).
     - border-radius is always 0.
-    - Edges are 1px outlines with outline-offset: -1px (.edge-dim at rest, white on hover, 2px when active, plus a 1px black line inside it over images). Use border only for dividers.
+    - Edges are 1px outlines with outline-offset: -1px (.edge-dim at rest, white on hover, 2px when active, plus a 1px black line inside it over images). Windows and popovers are the exception: white at rest, just outside the box, moving onto the box's edge on hover. Use border only for dividers.
     - IBM Plex Mono 12px, letter-spacing -0.5px. Secondary text 10px (.small). Geist Mono only for the app name (.display).
     - Spacing 2 / 4 / 8px. List rows 16px; every other row, control and drawer header 20px; list headers and window title bars 24px; toolbar 32px.
     - Headers: the text starts at 8px on the left; chevrons, icons and counts go on the opposite side, at the right edge.

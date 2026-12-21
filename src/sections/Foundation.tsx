@@ -17,7 +17,7 @@ export const Rules = () => (
             <Item cap={<><b><i>02</i>Square</b>border-radius is always 0. Buttons, inputs, thumbs, scrollbars, slider handles.</>}>
                 <div className="row gap-3" style={{ alignItems: 'center' }}><button className="btn">Button</button><input className="inputbox" defaultValue="input" style={{ width: 64 }} /><span className="check on" /></div>
             </Item>
-            <Item cap={<><b><i>03</i>Hairlines, drawn inside</b>Edges are 1px <code>outline</code> with <code>outline-offset: -1px</code>, so a line never changes a size. Dim → white on hover → 2px when active.</>}>
+            <Item cap={<><b><i>03</i>Hairlines, drawn inside</b>Edges are 1px <code>outline</code> with <code>outline-offset: -1px</code>, so a line never changes a size. Dim → white on hover → 2px when active. Windows and popovers are white at rest, just outside the box, moving onto its edge on hover.</>}>
                 <div className="row gap-3"><Box className="edge-dim">rest</Box><Box className="edge">hover</Box><Box className="edge-hi">active</Box></div>
             </Item>
             <Item cap={<><b><i>04</i>One typeface, one size</b>IBM Plex Mono 12px, tracked -0.5px. Secondary text is 10px. Hierarchy is brightness and weight, not size.</>}>
