@@ -440,7 +440,9 @@ span[placeholder]:empty:before {
 /* Text button. Put several in a .btn-row and they share the width. */
 .btn {
     flex: 1;
-    padding: 4px 8px;
+    box-sizing: border-box;
+    height: var(--h);
+    padding: 0px 8px;
     text-align: center;
     white-space: nowrap;
     color: var(--text);
@@ -605,9 +607,10 @@ span[placeholder]:empty:before {
 .check {
     flex: 0 0 auto;
     display: inline-block;
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
     outline: 1px solid #FFFFFF;
+    outline-offset: -1px;
     cursor: pointer;
 }
 
@@ -801,14 +804,17 @@ span[placeholder]:empty:before {
 .option-list {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding: 4px 4px;
+    padding: 2px 0px;
     font-size: var(--fs);
     text-align: left;
 }
 
 .option-list-item {
-    padding: 2px 8px;
+    box-sizing: border-box;
+    height: var(--h);
+    line-height: var(--h);
+    padding: 0px 8px;
+    white-space: nowrap;
     color: var(--text-2);
     cursor: pointer;
 }
@@ -837,7 +843,6 @@ span[placeholder]:empty:before {
 
 .confirm-message {
     padding: 2px 8px 6px;
-    margin-bottom: 2px;
     border-bottom: 1px solid var(--line);
     color: #FFFFFF;
     overflow-wrap: anywhere;
@@ -849,6 +854,7 @@ span[placeholder]:empty:before {
     flex-direction: row;
     align-items: center;
     gap: 8px;
+    box-sizing: border-box;
     height: var(--h);
     padding: 0px 8px;
     text-align: left;
@@ -904,7 +910,7 @@ span[placeholder]:empty:before {
 .chip:hover,
 .chip.active {
     font-weight: bolder;
-    outline: 2px solid var(--chip-outline, currentColor);
+    outline: 2px solid var(--chip-outline, #FFFFFF);
     filter: unset;
 }
 
@@ -1061,6 +1067,7 @@ span[placeholder]:empty:before {
 .popover-container {
     position: relative;
     outline: 1px solid #FFFFFF;
+    outline-offset: -1px;
     background-color: #000000;
     z-index: 10;
 }
