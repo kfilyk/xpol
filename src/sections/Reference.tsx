@@ -39,9 +39,9 @@ export const Classes = () => (
             <tr><td>.row · .col · .gap-1/2/3 · .grow</td><td>flex row / column, 2 / 4 / 8px gaps, flex: 1</td></tr>
 
             <tr className="sg-group"><td colSpan={2}>App chrome</td></tr>
-            <tr><td>.toolbar › .toolbar-left · .toolbar-right</td><td>fixed 32px glass bar across the top</td></tr>
+            <tr><td>.toolbar › .toolbar-left · .toolbar-right</td><td>fixed 32px solid black bar across the top</td></tr>
             <tr><td>.app-name</td><td>the product name in the toolbar</td></tr>
-            <tr><td>.sidebar › .cells + .sidebar-layers</td><td>fixed glass column under the toolbar. Rows at the top (user, scope, sample) stay, full width; .sidebar-layers under them scrolls, with a 6px green scrollbar on the left, shown only when it overflows</td></tr>
+            <tr><td>.sidebar › .cells + .sidebar-layers</td><td>fixed solid black column under the toolbar. Rows at the top (user, scope, sample) stay, full width; .sidebar-layers under them scrolls, with a 6px green scrollbar on the left, shown only when it overflows</td></tr>
             <tr><td>.ruler</td><td>glass measuring strip, 10px text</td></tr>
             <tr><td>.selected-tool</td><td>green fill for the toolbar item that is on</td></tr>
 
@@ -67,7 +67,7 @@ export const Classes = () => (
             <tr><td>.selection (Selector)</td><td>the one dropdown: the choice and a chevron; its .option-list opens in a popover. Options: icon (leads, on the left), empty (faded, a plus for the chevron), editable (type or pick), after (a mark after the value), actions (under an .option-list-divider)</td></tr>
             <tr><td>.check · .on</td><td>12px square checkbox, the size of a .swatch</td></tr>
             <tr><td>.slider-container › .slider · .slider-value</td><td>2px line, 12px square thumb (<code>--color</code>), value centred over it</td></tr>
-            <tr><td>.slider-bar · .opacity .weight › .slider-bar-fill · input · .slider-bar-value</td><td>20px vertical bar, red line handle, set <code>--value</code> (0–1) · checkerboard fading to white · empty, filling white (<code>.empty</code> at 0%, <code>.full</code> at 100%)</td></tr>
+            <tr><td>.slider-bar · .opacity .weight › .slider-bar-fill · input · .slider-bar-value</td><td>20px vertical bar, red line handle, set <code>--value</code> (0–1) · opacity and weight look the same: see-through, filling white up to the handle (<code>.empty</code> at 0%, <code>.full</code> at 100%)</td></tr>
 
             <tr className="sg-group"><td colSpan={2}>Lists, rows, data</td></tr>
             <tr><td>.option-list › .option-list-item · .active .disabled .danger</td><td>menu; items invert to white</td></tr>
@@ -114,7 +114,7 @@ export const Use = () => (
     <pre className="sg-pre">{`<link rel="stylesheet" href="xpol.css">`}</pre>
         <h3 className="sg-sub">Brief for another developer or an AI assistant (click to select)</h3>
     <pre className="sg-pre">{`Style this app with xpol.css. Use its classes and CSS variables; do not invent new colours, radii, shadows or font sizes.
-    - Background #000. Floating chrome uses .glass. No grey fills: only white at 10% / 20% / 40% alpha (--fill-1/2/3).
+    - Background #000. The toolbar and sidebar are solid black; rulers and floating chrome over the picture use .glass. No grey fills: only white at 10% / 20% / 40% alpha (--fill-1/2/3).
     - border-radius is always 0.
     - Edges are 1px outlines with outline-offset: -1px (.edge-dim at rest, white on hover, 2px when active, plus a 1px black line inside it over images). Windows and popovers are the exception: white at rest, just outside the box, moving onto the box's edge on hover. Use border only for dividers.
     - IBM Plex Mono 12px, letter-spacing -0.5px. Secondary text 10px (.small). Geist Mono only for the app name (.display).
