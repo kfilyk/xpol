@@ -1123,18 +1123,19 @@ textarea.inputbox {
     z-index: 10;
 }
 
-/* The edge: 1px white inside the box, on a layer over the contents, so nothing
-   inside (a cell's black) can cover it, and a hovered edge cell's white edge
-   lands on it. */
+/* The edge: 1px white, on a layer over the contents so nothing inside can cover
+   it. At rest it sits just outside the box; while the popover is hovered it
+   moves onto the box's own edge, where a hovered edge cell's white edge lands. */
 .popover-container::after {
     content: '';
     position: absolute;
     inset: 0px;
     z-index: 3;
     outline: 1px solid #FFFFFF;
-    outline-offset: -1px;
+    outline-offset: 0px;
     pointer-events: none;
 }
+.popover-container:hover::after { outline-offset: -1px; }
 
 .popover-container::before {
     content: '';
