@@ -611,6 +611,11 @@ textarea.inputbox {
 .selection > .selection-value   { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .selection > .icon.chevron      { color: var(--text-2); }
 
+/* In a toolbar a .selection is a toolbar item, like the tools: the full bar
+   height, no box or fill of its own, lifting on hover and while open. */
+.toolbar .selection { align-self: stretch; height: var(--toolbar-height); padding: 0px 8px; outline: none; background: none; }
+.toolbar .selection:hover, .toolbar .selection.open { background-color: var(--fill-2); }
+
 /* Text input with a chevron that opens an .option-list. */
 .option-input {
     position: relative;
