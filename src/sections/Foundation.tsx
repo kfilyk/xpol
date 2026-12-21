@@ -32,8 +32,8 @@ export const Rules = () => (
             <Item cap={<><b><i>07</i>Instant</b>No transitions. Hover either lifts opacity 50% → 100% or inverts to white with black text.</>}>
                 <div className="row gap-3" style={{ alignItems: 'center' }}><button>hover me</button><div className="option-list-item">hover me</div></div>
             </Item>
-            <Item cap={<><b><i>08</i>Colour is information</b>Green: a live, editable value. Blue: selection and focus. Red: the thing being dragged. Pink-red: destructive.</>}>
-                <div className="row gap-3" style={{ alignItems: 'center' }}><span className="tag">0.52</span><Box style={{ outline: '2px solid var(--blue)', outlineOffset: -2 }} /><div style={{ width: 24, height: 3, background: 'var(--red)' }} /><span style={{ color: 'var(--danger)' }}>Delete</span></div>
+            <Item cap={<><b><i>08</i>Colour is information</b>Green: a live, editable value. Blue: selection and focus. Red: the thing being dragged. Amber: changed, not yet saved. Pink-red: destructive.</>}>
+                <div className="row gap-3" style={{ alignItems: 'center' }}><span className="tag">0.52</span><Box style={{ outline: '2px solid var(--blue)', outlineOffset: -2 }} /><div style={{ width: 24, height: 3, background: 'var(--red)' }} /><span>TS-027<span className="unsaved" /></span><span style={{ color: 'var(--danger)' }}>Delete</span></div>
             </Item>
             <Item cap={<><b><i>09</i>Hard text outline</b>Text over imagery gets a 1px black outline on four sides, never a soft shadow.</>}>
                 <div className="sg-demo image" style={{ outline: 'none', padding: '8px 12px' }}><span className="text-outline">250 µm</span></div>
@@ -84,6 +84,7 @@ export const Colour = () => (
             <div className="sg-sw"><div style={{ background: 'var(--green-hi)' }}></div><div>--green-hi<small>#4CAF50 · selected tool</small></div></div>
             <div className="sg-sw"><div style={{ background: 'var(--blue)' }}></div><div>--blue<small>#2563EB · selection, focus</small></div></div>
             <div className="sg-sw"><div style={{ background: 'var(--red)' }}></div><div>--red<small>#E03010 · drag handle</small></div></div>
+            <div className="sg-sw"><div style={{ background: 'var(--pending)' }}></div><div>--pending<small>#F0C030 · not yet saved</small></div></div>
             <div className="sg-sw"><div style={{ background: 'var(--danger)' }}></div><div>--danger<small>#FF5555 · destructive</small></div></div>
         </div>
     </section>

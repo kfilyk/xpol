@@ -22,7 +22,7 @@
        50% -> 100%, or the element inverts to white with black text.
     8. Colour is information, never decoration: green = live / editable value,
        blue = selection and focus, red = the thing you are dragging,
-       pink-red = destructive. Data colours (labels, swatches) come from data.
+       amber = changed, not yet saved, pink-red = destructive. Data colours (labels, swatches) come from data.
     9. Text over imagery gets a hard 1px black outline (.text-outline),
        never a soft shadow.
    10. Images render pixelated. Disabled things get a checkerboard or hatch.
@@ -61,8 +61,9 @@
     --text-4:    #666666;       /* placeholders, fine print */
 
     /* Signal colours */
-    --green:     #2C9F70;       /* live / click-to-edit value, unsaved changes, scroll thumb */
+    --green:     #2C9F70;       /* live / click-to-edit value, scroll thumb */
     --green-hi:  #4CAF50;       /* the selected tool */
+    --pending:   #F0C030;       /* changed, not yet saved (amber, as git marks modified) */
     --blue:      #2563EB;       /* selection, focus, drop target */
     --red:       #E03010;       /* drag thumb */
     --danger:    #FF5555;       /* destructive action, error text */
@@ -1048,11 +1049,11 @@ textarea.inputbox {
 .thumb:not(.active):not(.selected):hover { outline-color: var(--line-mid); }
 .thumb.active   { outline: 2px solid #FFFFFF;     outline-offset: -2px; }
 
-/* Unsaved: a deep teal asterisk, the editor's mark for changes not yet saved. After a
+/* Unsaved: an amber asterisk, the editor's mark for changes not yet saved. After a
    name (TS-027*), or .corner in the top left of a thumbnail, outlined so it
    shows on any image. Faded while .saving; red if saving failed (.error). */
 .unsaved::before { content: '*'; }
-.unsaved         { font-weight: bolder; color: var(--green); }
+.unsaved         { font-weight: bolder; color: var(--pending); }
 .unsaved.corner  { position: absolute; left: 4px; top: 2px; z-index: 1; line-height: 1; text-shadow: var(--text-outline); pointer-events: none; }
 .unsaved.saving  { opacity: 0.4; }
 .unsaved.error   { color: var(--danger); }

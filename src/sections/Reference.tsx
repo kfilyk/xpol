@@ -118,7 +118,7 @@ export const Use = () => (
     - Spacing 2 / 4 / 8px. List rows 16px; every other row, control and drawer header 20px; list headers and window title bars 24px; toolbar 32px.
     - Headers: the text starts at 8px on the left; chevrons, icons and counts go on the opposite side, at the right edge.
     - No transitions. Hover = opacity 0.5 -> 1, or invert to white background with black text.
-    - Colour only as signal: --green editable value, --blue selection/focus, --red drag handle, --danger destructive.
+    - Colour only as signal: --green editable value, --blue selection/focus, --red drag handle, --pending (amber) not yet saved, --danger destructive.
     - Text over images uses .text-outline. Images use .pixelated.
 - Icons are <span class="icon" style="--icon-src:url(x.svg)"><span></span></span>.`}</pre>
     </section>
