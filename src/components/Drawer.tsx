@@ -7,8 +7,8 @@ export const Drawer = ({ title, count, startClosed = false, children }: PropsWit
   return (
     <div className="drawer">
       <div className="drawer-header" onClick={() => setClosed(c => !c)}>
-        <span className="drawer-title"><Chevron to={closed ? 'right' : 'down'} />{title}</span>
-        {count !== undefined && <span>{count}</span>}
+        <span>{title}</span>
+        <span>{count}<Chevron to={closed ? 'down' : 'up'} /></span>
       </div>
       {!closed && children}
     </div>

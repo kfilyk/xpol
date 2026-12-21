@@ -109,7 +109,7 @@ export const Drawers = () => {
   return (
     <Section id="drawers" title="Drawers & thumbnails" note="a working layer list">
       <div className="sg-demo">
-        <Item cap={<>.drawer › .drawer-header › .drawer-title<br />.thumb-row › .thumb + .slider-bar<br />.thumb · .active · .selected · .drop-before · .drop-after<br />.drawer-hint</>}>
+        <Item cap={<>.drawer › .drawer-header<br />.thumb-row › .thumb + .slider-bar<br />.thumb · .active · .selected · .drop-before · .drop-after<br />.drawer-hint</>}>
           <div className="edge" style={{ width: 148, padding: '2px 0', boxSizing: 'border-box' }}><LayerList {...stack} /></div>
         </Item>
         <Item cap={<>Click an image to show it alone. Cmd or Ctrl-click to blend several.<br />Drag a slider to change its share. Drag a thumbnail to reorder: the blend stays the same.</>}>

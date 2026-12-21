@@ -980,7 +980,8 @@ span[placeholder]:empty:before {
     outline-offset: -2px;
 }
 
-/* Click to fold. Chevron (.icon.chevron.down / .right), then the name. */
+/* Click to fold. The name on the left; the count and chevron on the right,
+   opposite the text (down when folded, up when open, like a .selection). */
 .drawer-header {
     flex: 0 0 auto;
     display: flex;
@@ -996,10 +997,10 @@ span[placeholder]:empty:before {
 .drawer-header:hover { background-color: var(--fill-2); }
 .drawer + .drawer > .drawer-header { border-top: 1px solid var(--line); }
 
-.drawer-title {
+.drawer-header > span {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 8px;
 }
 
 /* Empty state: italic grey inside a dashed inset edge. */
