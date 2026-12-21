@@ -45,7 +45,7 @@ export const Window = ({ title, x, y, width, z = 0, onFocus, onClose, children }
         ...s.box,
         // Some of the title bar always stays in reach.
         x: Math.max(60 - s.box.width, Math.min(s.box.x + dx, window.innerWidth - 60)),
-        y: Math.max(TOOLBAR + 2, Math.min(s.box.y + dy, window.innerHeight - 20)),
+        y: Math.max(TOOLBAR + 2, Math.min(s.box.y + dy, window.innerHeight - 24)),
       });
     },
     onPointerUp: () => { start.current = null; },

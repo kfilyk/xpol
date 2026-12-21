@@ -90,7 +90,7 @@ export const Classes = () => (
             <tr><td>.popover-container · .popover-right</td><td>black, white hairline, 6px arrow up (or left)</td></tr>
             <tr><td>.tooltip · .top .left .right</td><td>the smallest popover: plain text, arrow drawn in outline</td></tr>
             <tr><td>.window · .static</td><td>draggable panel; white ring 2px outside on hover</td></tr>
-            <tr><td>.window-controls › .window-handle › .window-title</td><td>20px title bar; siblings of the handle are icon buttons</td></tr>
+            <tr><td>.window-controls › .window-handle › .window-title</td><td>24px title bar; siblings of the handle are icon buttons</td></tr>
             <tr><td>.window-content</td><td>body of a window</td></tr>
             <tr><td>.backdrop</td><td>50% black scrim that centres a window</td></tr>
             <tr><td>.dialog › .dialog-note · .dialog-list</td><td>body of a modal: 280–480px column</td></tr>
@@ -111,7 +111,7 @@ export const Use = () => (
     - border-radius is always 0.
     - Edges are 1px outlines with outline-offset: -1px (.edge-dim at rest, white on hover, 2px when active, plus a 1px black line inside it over images). Use border only for dividers.
     - IBM Plex Mono 12px, letter-spacing -0.5px. Secondary text 10px (.small). Geist Mono only for the app name (.display).
-    - Spacing 2 / 4 / 8px. Every row is 20px tall (controls, list rows, headers); toolbar 32px.
+    - Spacing 2 / 4 / 8px. Every row and control is 20px tall; every header (drawer, list, window title bar) 24px; toolbar 32px.
     - No transitions. Hover = opacity 0.5 -> 1, or invert to white background with black text.
     - Colour only as signal: --green editable value, --blue selection/focus, --red drag handle, --danger destructive.
     - Text over images uses .text-outline. Images use .pixelated.

@@ -87,8 +87,8 @@
     --s-6: 32px;
 
     /* Heights */
-    --h:    20px;               /* control, window title bar */
-    --h-md: 24px;               /* chip, ruler */
+    --h:    20px;               /* every row and control */
+    --h-md: 24px;               /* every header (drawer, list, window title bar); chip, ruler */
     --h-lg: 32px;               /* toolbar */
     --h-xl: 34px;               /* large form input and button */
 
@@ -863,7 +863,7 @@ span[placeholder]:empty:before {
 
 .list-row:hover               { background-color: var(--fill-2); }
 .list-row.off > :not(.check)  { opacity: 0.4; }
-.list-row.head                { border-bottom: 1px solid var(--line-dim); }
+.list-row.head                { height: var(--h-md); border-bottom: 1px solid var(--line-dim); }
 .list-row > .label            { flex: 1; }
 .list-row > .count            { font-size: var(--fs-xs); opacity: 0.5; }
 
@@ -984,7 +984,7 @@ span[placeholder]:empty:before {
     align-items: center;
     justify-content: space-between;
     box-sizing: border-box;
-    height: var(--h);
+    height: var(--h-md);
     padding: 0px 8px;
     cursor: pointer;
     user-select: none;
@@ -1186,13 +1186,13 @@ span[placeholder]:empty:before {
     outline-offset: 2px;
 }
 
-/* Title bar: 20px, the handle (title) then icon buttons. */
+/* Title bar: a 24px header, the handle (title) then square icon buttons. */
 .window-controls {
     position: relative;
     display: flex;
     flex-direction: row;
     width: 100%;
-    height: var(--h);
+    height: var(--h-md);
     font-weight: bolder;
     outline: 1px solid var(--line-dim);
     outline-offset: -1px;
@@ -1200,8 +1200,10 @@ span[placeholder]:empty:before {
 
 .window-controls > * {
     position: relative;
-    height: var(--h);
+    height: var(--h-md);
 }
+
+.window-controls > .icon.button { width: var(--h-md); height: var(--h-md); padding: 6px; }
 
 .window-controls > *:hover::after {
     content: '';
