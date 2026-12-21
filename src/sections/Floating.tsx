@@ -134,7 +134,7 @@ const LayerCells = () => {
   return (
     <div className="cells" style={{ width: 280, outline: '1px solid #FFFFFF', outlineOffset: -1 }}>
       <div className="cells-row">
-        <div className="cell"><input className="inputbox plain" defaultValue="dev_red_xpol.jpg" spellCheck={false} /><span className="unsaved" /></div>
+        <label className="cell"><input className="inputbox plain" defaultValue="dev_red_xpol.jpg" spellCheck={false} /><span className="unsaved" /></label>
         <Icon name={DOWNLOAD} classes="button" aria-label="Download" />
         <Icon name="close" classes="button" aria-label="Remove" />
       </div>
