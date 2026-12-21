@@ -1043,7 +1043,8 @@ textarea.inputbox {
     position: sticky;
     top: 0px;
     z-index: 2;
-    -webkit-backdrop-filter: var(--glass-blur);   /* blurred, so what scrolls under it blurs */
+    background-color: var(--glass);               /* glass, as the sidebar and toolbar */
+    -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
 }
 .drawer-header:hover { background-color: var(--fill-2); }
