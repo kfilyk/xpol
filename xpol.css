@@ -224,7 +224,8 @@ span[placeholder]:empty:before {
 .text-outline-soft { text-shadow: var(--text-outline-soft); }
 
 /* Floating chrome: translucent black, blurred. */
-.glass {
+/* Glass: the class, and the chrome that is always glass. */
+.glass, .toolbar, .sidebar, .ruler {
     background-color: var(--glass);
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
@@ -263,9 +264,6 @@ span[placeholder]:empty:before {
     align-items: center;
     width: 100%;
     height: var(--toolbar-height);
-    background-color: var(--glass);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
 }
 
 .toolbar-left  { display: flex; align-items: center; height: 100%; }
@@ -290,9 +288,6 @@ span[placeholder]:empty:before {
     gap: 2px;
     width: var(--sidebar-width);
     padding: 2px 0px;
-    background-color: var(--glass);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
     border-top: 1px solid var(--line);
     border-right: 1px solid var(--line);
     overflow-x: hidden;
@@ -306,9 +301,6 @@ span[placeholder]:empty:before {
 /* A measuring strip along an edge of the stage. */
 .ruler {
     box-sizing: border-box;
-    background-color: var(--glass);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
     border-bottom: 1px solid var(--line);
     letter-spacing: 0px;
     font-size: var(--fs-xs);
@@ -454,11 +446,13 @@ span[placeholder]:empty:before {
     opacity: 1;
 }
 
-.btn:hover {
+/* Hover fill for buttons, rows and headers (and a focused input). */
+.btn:hover, .list-row:hover, .drawer-header:hover, .inputbox:focus-visible {
     background-color: var(--fill-2);
 }
 
-.btn.primary {
+/* Inverted: white with black text. */
+.btn.primary, .option-list-item:hover, .option-list-item.active {
     background-color: #FFFFFF;
     color: #000000;
 }
@@ -468,12 +462,12 @@ span[placeholder]:empty:before {
     color: #FFFFFF;
 }
 
-.btn.danger:hover {
+.btn.danger:hover, .option-list-item.danger:hover {
     background-color: var(--danger);
     color: #000000;
 }
 
-.btn.disabled, .btn:disabled {
+.btn.disabled, .btn:disabled, .option-list-item.disabled {
     opacity: 0.4;
     pointer-events: none;
 }
@@ -485,17 +479,21 @@ span[placeholder]:empty:before {
 }
 
 /* Call to action: solid white, inverts on hover. Sign-in pages. */
-.btn.cta {
+/* Large uppercase buttons for a sign-in page: .cta, and .hatched below it. */
+.btn.cta, .btn.hatched {
     flex: 0 0 auto;
-    height: var(--h-xl);
     padding: 0px 16px;
-    outline: 1px solid #FFFFFF;
     outline-offset: -1px;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+}
+
+.btn.cta {
+    height: var(--h-xl);
+    outline: 1px solid #FFFFFF;
     background-color: #FFFFFF;
     color: #000000;
     font-weight: 600;
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
 }
 
 .btn.cta:hover {
@@ -505,17 +503,12 @@ span[placeholder]:empty:before {
 
 /* Hatched: secondary or dev-only action, set apart from the real one. */
 .btn.hatched {
-    flex: 0 0 auto;
     height: 30px;
-    padding: 0px 16px;
     outline: 1px solid var(--line-soft);
-    outline-offset: -1px;
     background-color: transparent;
     background-image: var(--hatch);
     color: #777777;
     font-size: var(--fs-xs);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
 }
 
 .btn.hatched:hover {
@@ -527,19 +520,24 @@ span[placeholder]:empty:before {
 
 /* ── 7. INPUTS ─────────────────────────────────────────────────────────── */
 
-.inputbox {
+/* A field: the input box, and the selection box that looks like one. */
+.inputbox, .selection {
     min-height: var(--h);
     padding: 0px 4px;
     background-color: var(--fill-1);
     color: #FFFFFF;
-    border: unset;
-    border-radius: 0px;
     outline: 1px solid var(--line-dim);
     outline-offset: -1px;
 }
 
-.inputbox:hover               { outline-color: #FFFFFF; }
-.inputbox:focus-visible       { background-color: var(--fill-2); }
+.inputbox {
+    border: unset;
+    border-radius: 0px;
+}
+
+/* The edge goes white on hover or focus. */
+.inputbox:hover, .inputbox.lg:focus, .search:focus-within,
+.selection:hover, .selection.open { outline-color: #FFFFFF; }
 .inputbox::placeholder        { font-style: italic; opacity: 0.5; }
 .inputbox:hover::placeholder  { opacity: 1; }
 .inputbox option              { background-color: #000000; color: #FFFFFF; }
@@ -555,7 +553,6 @@ span[placeholder]:empty:before {
 }
 
 .inputbox.lg::placeholder { font-style: normal; opacity: 1; color: var(--text-4); }
-.inputbox.lg:focus        { outline-color: #FFFFFF; }
 
 /* Search field: a soft edge that goes white while typing. */
 .search {
@@ -569,7 +566,6 @@ span[placeholder]:empty:before {
 }
 
 .search::placeholder   { font-style: italic; }
-.search:focus-within   { outline-color: #FFFFFF; }
 
 /* Dropdown (Selector): a box showing the choice and a chevron; its .option-list
    opens in a popover. An .icon may lead the box, and each option. */
@@ -577,18 +573,10 @@ span[placeholder]:empty:before {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-height: var(--h);
-    padding: 0px 4px;
-    background-color: var(--fill-1);
-    color: #FFFFFF;
-    outline: 1px solid var(--line-dim);
-    outline-offset: -1px;
     cursor: pointer;
     user-select: none;
 }
 
-.selection:hover,
-.selection.open                 { outline-color: #FFFFFF; }
 .selection > .selection-value   { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .selection > .icon.chevron      { color: var(--text-2); }
 
@@ -608,13 +596,17 @@ span[placeholder]:empty:before {
 }
 
 /* Checkbox: an 8px square that fills white. */
-.check {
+/* A 12px square with an inside edge: the check, and the colour swatch beside it. */
+.check, .swatch {
     flex: 0 0 auto;
     display: inline-block;
     width: 12px;
     height: 12px;
-    outline: 1px solid #FFFFFF;
     outline-offset: -1px;
+}
+
+.check {
+    outline: 1px solid #FFFFFF;
     cursor: pointer;
 }
 
@@ -823,24 +815,11 @@ span[placeholder]:empty:before {
     cursor: pointer;
 }
 
-.option-list-item:hover,
-.option-list-item.active {
-    background-color: #FFFFFF;
-    color: #000000;
-}
 
 /* An option's icon, before its text. It takes the item's colour, so it inverts with it. */
 .option-list-item > .icon { margin-right: 6px; vertical-align: -1px; }
 
-.option-list-item.disabled {
-    opacity: 0.4;
-    pointer-events: none;
-}
 
-.option-list-item.danger:hover {
-    background-color: var(--danger);
-    color: #000000;
-}
 
 /* Confirmation: a question above two option-list items. */
 .option-list.confirm { max-width: 240px; }
@@ -867,7 +846,6 @@ span[placeholder]:empty:before {
     cursor: pointer;
 }
 
-.list-row:hover               { background-color: var(--fill-2); }
 .list-row.off > :not(.check)  { opacity: 0.4; }
 .list-row.head                { height: var(--h-md); border-bottom: 1px solid var(--line-dim); }
 /* The 6px clearance is a transparent border, part of the row, so no
@@ -892,14 +870,7 @@ span[placeholder]:empty:before {
 }
 
 /* A 12px square of a data colour: style="background-color: …". */
-.swatch {
-    flex: 0 0 auto;
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    outline: 1px solid var(--line);
-    outline-offset: -1px;
-}
+.swatch { outline: 1px solid var(--line); }
 
 /* Chip: a block of a data colour. Dimmed at rest; bright and ringed when
    hovered or active. Set --chip-color, and --chip-contrast for the text. */
@@ -987,7 +958,8 @@ span[placeholder]:empty:before {
     align-items: stretch;
 }
 
-.drawer.drop-active {
+/* Selected: a 2px blue edge inside. */
+.drawer.drop-active, .thumb.selected {
     outline: 2px solid var(--blue);
     outline-offset: -2px;
 }
@@ -1006,7 +978,6 @@ span[placeholder]:empty:before {
     user-select: none;
 }
 
-.drawer-header:hover { background-color: var(--fill-2); }
 .drawer + .drawer > .drawer-header { border-top: 1px solid var(--line); }
 
 .drawer-header > span {
@@ -1060,7 +1031,6 @@ span[placeholder]:empty:before {
 }
 
 .thumb:not(.active):not(.selected):hover { outline-color: var(--line-mid); }
-.thumb.selected { outline: 2px solid var(--blue); outline-offset: -2px; }
 .thumb.active   { outline: 2px solid #FFFFFF;     outline-offset: -2px; }
 
 .thumb.active::after {
@@ -1323,7 +1293,7 @@ span[placeholder]:empty:before {
 
 .panel p         { color: #AAAAAA; text-align: center; }
 .panel .fineprint { margin-top: 4px; font-size: var(--fs-xs); color: var(--text-4); }
-.panel .error    { color: var(--danger); }
+.panel .error    { color: var(--danger); }   /* beats .panel p */
 
 /* Resize edge: invisible until hovered, then a white bar. Parent must be
    position: relative (or a .window). */
