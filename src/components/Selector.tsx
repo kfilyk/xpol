@@ -4,7 +4,8 @@ import { Popover } from './Popover.js';
 /** `icon`: a built-in name (check, close, plus…) or an SVG's url, as for Icon. */
 export type Option = { value: string; label?: string; icon?: string };
 
-/** A dropdown: the box shows the choice; its list opens in a popover. `icon` leads the box when the choice has none. */
+/** A dropdown: the box shows the choice; its list opens in a popover. An icon (the choice's, or `icon`) sits
+ *  where the chevron goes, opposite the text; the chevron takes its place on hover and while open. */
 export const Selector = ({ options, value, onChange, icon, width }: {
   options: Option[]; value: string; onChange: (value: string) => void; icon?: string; width?: number;
 }) => {
@@ -15,8 +16,8 @@ export const Selector = ({ options, value, onChange, icon, width }: {
       width={width}
       anchor={(open, toggle) => (
         <span className={`selection${open ? ' open' : ''}`} style={{ width }} onClick={toggle}>
-          {lead && <Icon name={lead} />}
           <span className="selection-value">{current?.label ?? value}</span>
+          {lead && <Icon name={lead} classes="selection-icon" />}
           <Chevron to={open ? 'up' : 'down'} />
         </span>
       )}
