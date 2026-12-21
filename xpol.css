@@ -1351,13 +1351,13 @@ textarea.inputbox {
 /* Cells: controls packed into boxes split by 1px lines, like a window's title
    bar. Rows are 24px. A .cell holds text 8px in, or a control that fills it
    with no edge or fill of its own; an icon button is a square cell. The lines
-   are the --line-dim showing through 1px gaps. Inside a popover, its edge
-   covers the outer ring. */
+   are the --line-dim showing through 1px gaps. The outer edge is the box it
+   sits in (a popover, a window), so a hovered edge cell's white edge merges with
+   it instead of doubling it. */
 .cells {
     display: flex;
     flex-direction: column;
     gap: 1px;
-    padding: 1px;
     background-color: var(--line-dim);
 }
 
