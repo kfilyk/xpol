@@ -607,8 +607,8 @@ span[placeholder]:empty:before {
 .check {
     flex: 0 0 auto;
     display: inline-block;
-    width: 10px;
-    height: 10px;
+    width: 12px;
+    height: 12px;
     outline: 1px solid #FFFFFF;
     outline-offset: -1px;
     cursor: pointer;
@@ -882,8 +882,8 @@ span[placeholder]:empty:before {
 .swatch {
     flex: 0 0 auto;
     display: inline-block;
-    width: 10px;
-    height: 10px;
+    width: 12px;
+    height: 12px;
     outline: 1px solid var(--line);
     outline-offset: -1px;
 }

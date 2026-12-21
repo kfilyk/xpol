@@ -64,7 +64,7 @@ export const Classes = () => (
             <tr><td>.search</td><td>transparent field, soft edge that goes white on focus</td></tr>
             <tr><td>.selection</td><td>native select with a square chevron</td></tr>
             <tr><td>.option-input</td><td>wrapper: .inputbox + .icon.chevron that opens an .option-list</td></tr>
-            <tr><td>.check · .on</td><td>8px square checkbox</td></tr>
+            <tr><td>.check · .on</td><td>12px square checkbox, the size of a .swatch</td></tr>
             <tr><td>.slider-container › .slider · .slider-value</td><td>2px line, 12px square thumb (<code>--color</code>), value centred over it</td></tr>
             <tr><td>.slider-bar · .opacity .weight › .slider-bar-fill · input · .slider-bar-value</td><td>20px vertical bar, red line handle, set <code>--value</code> (0–1) · checkerboard fading to white · empty, filling white (<code>.empty</code> at 0%, <code>.full</code> at 100%)</td></tr>
 
@@ -73,7 +73,7 @@ export const Classes = () => (
             <tr><td>.option-list.confirm › .confirm-message</td><td>a question above two items</td></tr>
             <tr><td>.list-row · .head .off › .label .count</td><td>20px data row; hover 12% white</td></tr>
             <tr><td>.control-row</td><td>20px label-left, control-right row</td></tr>
-            <tr><td>.swatch</td><td>10px square of a data colour, the size of a .check</td></tr>
+            <tr><td>.swatch</td><td>12px square of a data colour, the size of a .check</td></tr>
             <tr><td>.chip · .active .selected</td><td>24px block of a data colour (<code>--chip-color</code>, <code>--chip-contrast</code>, <code>--chip-outline</code>)</td></tr>
             <tr><td>.tag</td><td>green click-to-edit value</td></tr>
             <tr><td>.stats › .stats-table › .stats-label · .stats-percent</td><td>11px two-column figures</td></tr>
