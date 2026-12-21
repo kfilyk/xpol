@@ -1398,8 +1398,8 @@ textarea.inputbox {
 .window-handle:hover { outline: 1px solid #FFFFFF; outline-offset: -1px; }   /* lifts, with a white edge like a hovered icon */
 /* An icon cell lifts like the other cells, and keeps the icon button's white edge. */
 .cells-row > .icon.button:hover { box-shadow: inset 0 0 0 99px var(--fill-2); }
-/* A destructive one goes red, glyph and edge, drawn over the box's white edge at a corner. */
-.cells-row > .icon.button.danger:hover { color: var(--danger); position: relative; z-index: 4; }
+/* A destructive one: the glyph goes red; the edge stays white, like every hover. */
+.cells-row > .icon.button.danger:hover { color: var(--danger); outline-color: #FFFFFF; }
 .cell.button { justify-content: space-between; cursor: pointer; color: var(--text-2); }  /* label left, icon right */
 .cell.button:hover { color: #FFFFFF; }
 
