@@ -553,6 +553,20 @@ span[placeholder]:empty:before {
     outline-offset: -1px;
 }
 
+/* Plain: an input that reads as text, for names you sometimes change. No fill,
+   edge or side padding, so it lines up with the text around it; a faint dotted
+   underline says it can be edited. White on hover; typing shows the field fill
+   and a solid line, and the text does not move. */
+.inputbox.plain {
+    box-sizing: border-box;
+    padding: 0px;
+    background-color: transparent;
+    outline: none;
+    border-bottom: 1px dotted var(--line);
+}
+.inputbox.plain:hover { border-bottom-color: #FFFFFF; }
+.inputbox.plain:focus { background-color: var(--fill-1); border-bottom: 1px solid #FFFFFF; }
+
 /* Text area: an .inputbox for several lines, on 16px lines like a list.
    It grows with its text (field-sizing), from 3 lines up to 12, then scrolls. */
 textarea.inputbox {

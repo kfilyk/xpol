@@ -61,6 +61,7 @@ export const Classes = () => (
 
             <tr className="sg-group"><td colSpan={2}>Inputs</td></tr>
             <tr><td>.inputbox · .inputbox.lg</td><td>20px field, 6% white · 34px form field with a real border</td></tr>
+            <tr><td>.inputbox.plain</td><td>an input that reads as text: no fill or padding, dotted underline; field when typing</td></tr>
             <tr><td>textarea.inputbox</td><td>several 16px lines; grows with its text, 3 to 12 lines</td></tr>
             <tr><td>.search</td><td>transparent field, soft edge that goes white on focus</td></tr>
             <tr><td>.selection</td><td>native select with a square chevron</td></tr>

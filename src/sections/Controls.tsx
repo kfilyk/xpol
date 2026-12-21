@@ -82,6 +82,12 @@ export const Inputs = () => (
       <Item cap=".option-input · type, or pick from the list"><OptionInput options={['Granite', 'Gabbro', 'Schist', 'Marble']} value="Granite" /></Item>
       <Item cap=".check · .check.on"><div className="row gap-3" style={{ height: 20 }}><Check /><Check /></div></Item>
       <Item cap=".inputbox.lg"><input className="inputbox lg" placeholder="Email" style={{ width: 200 }} /></Item>
+      <Item cap={<>.inputbox.plain<br />reads as text; dotted underline, white on hover, field when typing</>}>
+        <div className="col" style={{ width: 200 }}>
+          <input className="inputbox plain" defaultValue="dev_white_down.png" spellCheck={false} />
+          <span className="muted">51.72KB</span>
+        </div>
+      </Item>
       <Item cap={<>textarea.inputbox<br />16px lines; grows with its text, 3 to 12 lines</>}>
         <textarea className="inputbox" style={{ width: 280 }} placeholder="Notes on this sample" defaultValue={'Medium-grained, equigranular.\nOlivine partly altered to serpentine along fractures.'} />
       </Item>
