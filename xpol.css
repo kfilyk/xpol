@@ -731,6 +731,24 @@ textarea.inputbox {
     background-size: 100% 100%, 12px 12px;
 }
 
+/* Opacity: no border. The checkers run to the edge, with a 1px black line on top,
+   inside it (blue when focused). The input, handle and value move out by the 1px
+   the border took, so they sit exactly where they were. */
+.slider-bar.opacity { border: none; }
+.slider-bar.opacity .slider-bar-fill { inset: 0px; }
+.slider-bar.opacity::after {
+    content: '';
+    position: absolute;
+    inset: 0px;
+    z-index: 1;
+    outline: 1px solid #000000;
+    outline-offset: -1px;
+    pointer-events: none;
+}
+.slider-bar.opacity:has(input:focus-visible)::after { outline-color: var(--blue); }
+.slider-bar.opacity input { top: -3px; left: 3px; width: calc(100% - 6px); height: calc(100% + 6px); }
+.slider-bar.opacity .slider-bar-value { top: 9px; }
+
 /* Up to the middle of the handle, whose travel stops 2.5px from each end. */
 .slider-bar.weight .slider-bar-fill {
     top: auto;
