@@ -622,10 +622,6 @@ textarea.inputbox {
 
 .selection > .selection-value   { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .selection > .icon.chevron      { color: var(--text-2); }
-/* An icon in the box sits where the chevron goes, opposite the text; the chevron
-   takes its place on hover and while open, when it matters that it's a dropdown. */
-.selection:has(> .selection-icon):not(:hover):not(.open) > .icon.chevron { display: none; }
-.selection:is(:hover, .open) > .selection-icon { display: none; }
 
 /* In a toolbar a .selection is a toolbar item, like the tools: the full bar
    height, no box or fill of its own, lifting on hover and while open. */
