@@ -245,12 +245,16 @@ span[placeholder]:empty:before {
 .text-outline      { text-shadow: var(--text-outline); }
 .text-outline-soft { text-shadow: var(--text-outline-soft); }
 
-/* Glass: translucent black, blurred. The class, and the chrome that is always glass. */
-.glass, .toolbar, .sidebar, .ruler {
+/* Glass: translucent black, blurred. The class, and the chrome that is always
+   glass. The sidebar's is on a layer behind its contents: a blur on the sidebar
+   itself would make it a backdrop of its own, and a drawer header's blur would
+   see only its tint (a near-black band) instead of the picture. */
+.glass, .toolbar, .ruler, .sidebar::before {
     background-color: var(--glass);
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
 }
+.sidebar::before { content: ''; position: absolute; inset: -1px -1px 0px 0px; z-index: -1; pointer-events: none; }   /* under its top and right edge lines too */
 
 /* Hairlines. Outlines sit inside the box, so they never move the layout. */
 .edge        { outline: 1px solid var(--line);     outline-offset: -1px; }
@@ -1043,8 +1047,8 @@ textarea.inputbox {
     position: sticky;
     top: 0px;
     z-index: 2;
-    background-color: var(--glass);               /* glass, as the sidebar and toolbar */
-    -webkit-backdrop-filter: var(--glass-blur);
+    background-color: transparent;  /* no tint: on the glass sidebar a second one doubles up, near black */
+    -webkit-backdrop-filter: var(--glass-blur);   /* only a blur: what scrolls under it blurs */
     backdrop-filter: var(--glass-blur);
 }
 .drawer-header:hover { background-color: var(--fill-2); }
