@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { Chevron, Icon } from './Icon';
-import { useTooltip } from './Tooltip';
+import { Chevron, Icon } from './Icon.js';
+import { useTooltip } from './Tooltip.js';
 
 interface WindowProps {
   title: ReactNode;

@@ -1,5 +1,5 @@
 import { useState, type PropsWithChildren } from 'react';
-import { Chevron } from './Icon';
+import { Chevron } from './Icon.js';
 
 /** A group that folds when its header is clicked. */
 export const Drawer = ({ title, count, startClosed = false, children }: PropsWithChildren<{ title: string; count?: number; startClosed?: boolean }>) => {

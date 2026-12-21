@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Chevron } from './Icon';
-import { Popover } from './Popover';
+import { Chevron } from './Icon.js';
+import { Popover } from './Popover.js';
 
 /** A field you can type in, or pick from the list that opens under it. */
 export const OptionInput = ({ options, value: initial, width = 112 }: { options: string[]; value: string; width?: number }) => {

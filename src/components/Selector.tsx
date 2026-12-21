@@ -1,5 +1,5 @@
-import { Chevron, Icon } from './Icon';
-import { Popover } from './Popover';
+import { Chevron, Icon } from './Icon.js';
+import { Popover } from './Popover.js';
 
 /** `icon`: a built-in name (check, close, plus…) or an SVG's url, as for Icon. */
 export type Option = { value: string; label?: string; icon?: string };
