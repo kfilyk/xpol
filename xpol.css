@@ -8,8 +8,7 @@
    THE RULES (follow these and a new screen will look like it belongs)
     1. The field is pure black. Chrome that floats over content is 75% black
        with an 8px blur (.glass). Nothing is grey-filled.
-    2. Everything is square. border-radius is always 0, except the .spinner,
-       which is a round field of view.
+    2. Everything is square. border-radius is always 0.
     3. Edges are 1px hairlines drawn with `outline` + `outline-offset: -1px`,
        not `border`, so a line never changes an element's size.
        Dim (#242424) at rest -> white on hover -> 2px white when active. Over
@@ -1096,11 +1095,13 @@ textarea.inputbox {
 
 /* Unsaved: an amber asterisk, the editor's mark for changes not yet saved. After a
    name (TS-027*), or .corner in the top left of a thumbnail, outlined so it
-   shows on any image. Faded while .saving; red if saving failed (.error). */
+   shows on any image. Blue and spinning while .saving; red if saving failed (.error). */
 .unsaved::before { content: '*'; }
 .unsaved         { font-weight: bolder; color: var(--pending); }
 .unsaved.corner  { position: absolute; left: 4px; top: 2px; z-index: 1; line-height: 1; text-shadow: var(--text-outline); pointer-events: none; }
-.unsaved.saving  { opacity: 0.4; }
+.unsaved.saving  { display: inline-flex; justify-content: center; width: 12px; line-height: 12px; color: var(--blue);
+                   transform-origin: 50% 6.73px; animation: spin-asterisk 1.2s steps(12) infinite; }   /* spins about its ink's centre (measured), blue */
+@keyframes spin-asterisk { to { transform: rotate(360deg); } }
 .unsaved.error   { color: var(--danger); }
 
 .thumb.active::after {
@@ -1502,23 +1503,5 @@ textarea.inputbox {
     from { transform: translateX(-100%); }
     to   { transform: translateX(400%); }
 }
-/* Spinner: saving or working, in a small space. A polariscope's view as the
-   stage turns: a blue Maltese cross in the round field of view (xpol's one
-   circle), turning in 8 steps and dimming at each extinction (0 and 90 degrees),
-   brightest at 45, as a crystal between crossed polars. */
-.spinner {
-    flex: 0 0 auto;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: conic-gradient(var(--blue) 0 25%, transparent 0 50%, var(--blue) 0 75%, transparent 0);
-    outline: 1px solid var(--blue);
-    animation: polariscope 0.8s steps(8) infinite;
-}
 
-@keyframes polariscope {
-    0%   { transform: rotate(0deg);  opacity: 0.35; }
-    50%  { opacity: 1; }
-    100% { transform: rotate(90deg); opacity: 0.35; }
-}
 

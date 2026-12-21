@@ -109,10 +109,10 @@ export const Feedback = () => {
         <Item cap={<>as it looks: a running job<br />.progress inside, .btn-row of actions</>}>
           <Notice title="Working 0:12" progress="busy" actions={<div className="btn danger">Cancel</div>}>Predicting TS-027 with the G-CNN...</Notice>
         </Item>
-        <Item cap={<>.spinner: saving, in a small space<br />save status: unsaved · saving · saved · failed</>}>
+        <Item cap={<>save status: unsaved · saving · saved · failed<br />.unsaved · .unsaved.saving · cloud · .unsaved.error</>}>
           <div className="row gap-3">
             <span>TS-027<span className="unsaved" /></span>
-            <span className="spinner" />
+            <span>TS-027<span className="unsaved saving" /></span>
             <Icon name="cloud" colour="var(--blue)" />
             <span>TS-027<span className="unsaved error" /></span>
           </div>
