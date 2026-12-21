@@ -83,7 +83,7 @@ export const Classes = () => (
             <tr className="sg-group"><td colSpan={2}>Drawers and thumbnails</td></tr>
             <tr><td>.drawer · .drop-active</td><td>foldable group · blue ring while a drag is over it</td></tr>
             <tr><td>.drawer-header</td><td>20px, 10px uppercase: a section label; name left, count and chevron right; divider between drawers</td></tr>
-            <tr><td>.unsaved · .saving · .saved · .error</td><td>save state after a name: amber asterisk, turning blue, green check, red cross; the chevron's size and stroke</td></tr>
+            <tr><td>.unsaved · .saving · .saved · .error</td><td>save state after a name: amber asterisk, turning blue, green check, red asterisk; the chevron's size and stroke</td></tr>
             <tr><td>.drawer-hint</td><td>empty state in a dashed inset edge</td></tr>
             <tr><td>.thumb · .active .selected</td><td>image tile: soft edge · in use: 2px white, 1px black inside it · only selected: 2px blue</td></tr>
             <tr><td>.thumb-row</td><td>a .thumb with its .slider-bar down the right side</td></tr>
