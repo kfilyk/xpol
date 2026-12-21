@@ -54,8 +54,8 @@ export const Window = ({ title, x, y, width, z = 0, onFocus, onClose, children }
 
   return createPortal(
     <div className="window" style={{ position: 'fixed', left: box.x, top: box.y, width: box.width, zIndex: 100 + z }} onPointerDownCapture={onFocus}>
-      <div className="window-controls">
-        <div className="window-handle" {...drag(null)}><span className="window-title">{title}</span></div>
+      <div className="window-controls cells-row">
+        <div className="cell window-handle" {...drag(null)}>{title}</div>
         <span
           className="icon button" role="button" aria-label={folded ? 'Unfold' : 'Fold'}
           style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
@@ -83,8 +83,8 @@ export const Modal = ({ title, onClose, children }: { title: ReactNode; onClose:
   return createPortal(
     <div className="backdrop" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="window static" role="dialog" aria-modal="true">
-        <div className="window-controls">
-          <div className="window-handle" style={{ cursor: 'default' }}><span className="window-title">{title}</span></div>
+        <div className="window-controls cells-row">
+          <div className="cell window-handle" style={{ cursor: 'default' }}>{title}</div>
           <Icon name="close" classes="button inset-6" aria-label="Close" onClick={onClose} />
         </div>
         <div className="window-content">{children}</div>

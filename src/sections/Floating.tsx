@@ -163,7 +163,7 @@ export const Windows = () => {
   return (
     <Section id="windows" title="Windows" note="drag the title · resize from the sides · click one to bring it forward">
       <div className="sg-demo">
-        <Item cap={<>.window › .window-controls › .window-handle › .window-title · .window-content<br />STATS and CLASSES share data: untick a class and its share goes.</>}>
+        <Item cap={<>.window › .window-controls (a .cells-row) › .window-handle (a .cell) · .window-content<br />STATS and CLASSES share data: untick a class and its share goes.</>}>
           <div className="row gap-2">
             {(Object.keys(TITLES) as WindowId[]).map(id => (
               <div key={id} className={`btn edge${open.includes(id) ? ' primary' : ''}`} onClick={() => open.includes(id) ? close(id) : front(id)}>{TITLES[id]}</div>

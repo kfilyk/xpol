@@ -96,7 +96,7 @@ export const Classes = () => (
             <tr><td>.notices › .notice · .ok .error › .notice-head · .notice-message</td><td>corner stack; black box, 24px header (kind left, close right), message 8px clear</td></tr>
             <tr><td>.progress · .busy</td><td>4px track filled to --value; busy: a block steps across</td></tr>
             <tr><td>.window · .static</td><td>draggable panel; white ring 2px outside on hover</td></tr>
-            <tr><td>.window-controls › .window-handle › .window-title</td><td>24px title bar; siblings of the handle are icon buttons</td></tr>
+            <tr><td>.window-controls › .window-handle</td><td>24px title bar: a .cells-row; the handle is a .cell holding the title</td></tr>
             <tr><td>.window-content</td><td>body of a window</td></tr>
             <tr><td>.backdrop</td><td>50% black scrim that centres a window</td></tr>
             <tr><td>.dialog › .dialog-note · .dialog-list</td><td>body of a modal: 280–480px column</td></tr>
