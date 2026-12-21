@@ -1048,7 +1048,7 @@ textarea.inputbox {
     justify-content: space-between;
     box-sizing: border-box;
     height: var(--h);
-    padding: 0px 8px;
+    padding: 0px 6px;               /* the cells' 6px: chevrons line up with a dropdown's */
     cursor: pointer;
     user-select: none;
 }
