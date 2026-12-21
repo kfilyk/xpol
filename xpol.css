@@ -523,7 +523,7 @@ span[placeholder]:empty:before {
 /* A field: the input box, and the selection box that looks like one. */
 .inputbox, .selection {
     min-height: var(--h);
-    padding: 0px 6px;
+    padding: 0px 4px;
     background-color: var(--fill-1);
     color: #FFFFFF;
     outline: 1px solid var(--line-dim);
