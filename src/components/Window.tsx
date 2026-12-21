@@ -26,6 +26,8 @@ export const Window = ({ title, x, y, width, z = 0, onFocus, onClose, children }
   const [folded, setFolded] = useState(false);
   const start = useRef<{ px: number; py: number; box: typeof box; edge: Edge | null } | null>(null);
 
+  const end = () => { start.current = null; };
+
   // The handle holds the pointer, so a fast drag cannot slip off it.
   const drag = (edge: Edge | null) => ({
     onPointerDown: (e: React.PointerEvent) => {
@@ -48,8 +50,8 @@ export const Window = ({ title, x, y, width, z = 0, onFocus, onClose, children }
         y: Math.max(TOOLBAR + 2, Math.min(s.box.y + dy, window.innerHeight - 24)),
       });
     },
-    onPointerUp: () => { start.current = null; },
-    onPointerCancel: () => { start.current = null; },
+    onPointerUp: end,
+    onPointerCancel: end,
   });
 
   return createPortal(
@@ -73,13 +75,11 @@ export const Window = ({ title, x, y, width, z = 0, onFocus, onClose, children }
 
 /** A window over a scrim. Escape or a click on the scrim closes it. */
 export const Modal = ({ title, onClose, children }: { title: ReactNode; onClose: () => void; children: ReactNode }) => {
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
   useEffect(() => {
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') closeRef.current(); };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', key);
     return () => document.removeEventListener('keydown', key);
-  }, []);
+  }, [onClose]);
   return createPortal(
     <div className="backdrop" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="window static" role="dialog" aria-modal="true">

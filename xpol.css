@@ -34,6 +34,9 @@
    angle not set, a polygon with no name. A box where choosing is the next step
    (no scope yet) says so and is faded, with a plus: .selection.empty.
 
+   Dates are always year-month-day, then the 24-hour time: 2026-12-17 16:57.
+   Never "7 DEC" or "12/17": the same order everywhere, and it sorts.
+
    NEVER use the HTML `title` attribute. The browser's own tooltip is slow,
    grey and out of style; every tooltip is a .tooltip (useTooltip).
    ══════════════════════════════════════════════════════════════════════════ */
@@ -415,7 +418,7 @@ span[placeholder]:empty:before {
     cursor: pointer;
 }
 
-.icon.button > span::before { opacity: 0.75; }   /* at rest; full on hover */
+.icon.button > span::before { opacity: 1; }      /* white at rest: the hover edge shows what is under the pointer; only .disabled fades */
 
 .icon.button:hover {
     outline: 1px solid var(--icon-color, currentColor);
@@ -803,6 +806,7 @@ textarea.inputbox {
 .slider-bar.opacity .slider-bar-value { top: 9px; }
 
 /* Up to the middle of the handle, whose travel stops 2.5px from each end. */
+.slider-bar.weight { background-color: transparent; }   /* a share of the blend: see-through, glass behind */
 .slider-bar.weight .slider-bar-fill {
     top: auto;
     height: calc(2.5px + var(--value, 0) * (100% - 7px));
@@ -1067,11 +1071,11 @@ textarea.inputbox {
     position: sticky;
     top: -2px;                      /* flush, through .sidebar-layers' 2px padding */
     z-index: 2;
-    background-color: var(--glass);
+    background-color: transparent;  /* no tint: only a blur, so it matches the sidebar and stays readable over what scrolls under */
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
 }
-.drawer-header:hover { background-color: #303030C0; }   /* the 20% lift, kept opaque enough to cover what scrolls under */
+.drawer-header:hover { background-color: var(--fill-2); }
 
 .drawer + .drawer > .drawer-header { border-top: 1px solid var(--line); }
 
@@ -1494,7 +1498,12 @@ textarea.inputbox {
     background-color: transparent;
 }
 .cell .inputbox.plain { flex: 0 1 auto; field-sizing: content; border-bottom: none; }
-.cell .selection > .inputbox { flex: 0 1 auto; }   /* an editable dropdown's field stays its text's size, so its mark sits beside it */
+.cell .selection > .inputbox { flex: 0 1 auto; }
+/* In a popover, cells never shrink below what they hold (a date, a dropdown's
+   value): the popover grows to fit. Give the box a min-width with room for the
+   longest value, so cells sharing a row split it evenly and the lines between
+   them meet the row's above and below. */
+.popover-container .cell { min-width: max-content; }   /* an editable dropdown's field stays its text's size, so its mark sits beside it */
 
 /* A cell holding a field is the field, as in a window's title bar: it lifts on
    hover, and takes the field fill while you type. No underline. Make the cell a

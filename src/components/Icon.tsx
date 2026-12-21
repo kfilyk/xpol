@@ -1,7 +1,7 @@
 import type { ComponentProps, CSSProperties } from 'react';
 
 interface IconProps extends ComponentProps<'span'> {
-  /** A built-in drawing (check, close, plus, grip, chevron, merge, cloud, cog, folder), or any SVG's url. */
+  /** A built-in drawing (BUILT_IN below), or any SVG's url. */
   name: string;
   /** Extra classes: button, fit, inset-4, selected-tool, down... */
   classes?: string;
