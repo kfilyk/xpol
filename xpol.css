@@ -1119,10 +1119,21 @@ textarea.inputbox {
    Position it yourself (or with a popover library). */
 .popover-container {
     position: relative;
-    outline: 1px solid #FFFFFF;
-    outline-offset: -1px;
     background-color: #000000;
     z-index: 10;
+}
+
+/* The edge: 1px white inside the box, on a layer over the contents, so nothing
+   inside (a cell's black) can cover it, and a hovered edge cell's white edge
+   lands on it. */
+.popover-container::after {
+    content: '';
+    position: absolute;
+    inset: 0px;
+    z-index: 3;
+    outline: 1px solid #FFFFFF;
+    outline-offset: -1px;
+    pointer-events: none;
 }
 
 .popover-container::before {
