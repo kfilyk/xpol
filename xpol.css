@@ -109,7 +109,7 @@
 
     /* Layout */
     --toolbar-height: 32px;
-    --sidebar-width:  148px;    /* a 122px thumbnail and its 20px slider bar */
+    --sidebar-width:  148px;    /* a thumbnail and its 16px slider bar, as cells */
     --ruler-size:     24px;
 
     /* Effects */
@@ -575,6 +575,8 @@ span[placeholder]:empty:before {
 .inputbox {
     border: unset;
     border-radius: 0px;
+    /* A thin black outline round the text, so it reads over an image. */
+    text-shadow: 0.5px 0.5px #000000, -0.5px 0.5px #000000, -0.5px -0.5px #000000, 0.5px -0.5px #000000;
 }
 
 /* The edge goes white on hover or focus. */
@@ -595,17 +597,17 @@ span[placeholder]:empty:before {
 }
 
 /* Plain: an input that reads as text, for names you sometimes change. No fill,
-   edge or side padding, so it lines up with the text around it; a faint dotted
-   underline says it can be edited. White on hover; typing shows the field fill
-   and a solid line, and the text does not move. */
+   edge or side padding, so it lines up with the text around it. Its underline
+   shows on hover (grey); typing shows the field fill and a solid white line,
+   and the text does not move. */
 .inputbox.plain {
     box-sizing: border-box;
     padding: 0px;
     background-color: transparent;
     outline: none;
-    border-bottom: 1px dotted var(--line);
+    border-bottom: 1px dashed transparent;
 }
-.inputbox.plain:hover { border-bottom-color: #FFFFFF; }
+.inputbox.plain:hover { border-bottom-color: var(--text-3); }
 .inputbox.plain:focus { background-color: var(--fill-1); border-bottom: 1px solid #FFFFFF; }
 
 /* Text area: an .inputbox for several lines, on 16px lines like a list.
@@ -767,9 +769,9 @@ textarea.inputbox {
     position: relative;
     isolation: isolate;             /* for the value's blend mode */
     box-sizing: border-box;
-    flex: 0 0 20px;
-    width: 20px;
-    border: 1px solid var(--line-mid);
+    flex: 0 0 16px;
+    width: 16px;
+    border: 1px solid var(--line);
     background-color: transparent;  /* see-through */
 }
 
@@ -865,16 +867,14 @@ textarea.inputbox {
 .option-list {
     display: flex;
     flex-direction: column;
-    padding: 2px;                   /* the highlight sits 2px inside the edge all round */
+    gap: 2px;
+    padding: 4px;
     font-size: var(--fs);
     text-align: left;
 }
 
 .option-list-item {
-    box-sizing: border-box;
-    height: var(--h);
-    line-height: var(--h);
-    padding: 0px 6px;               /* text at 8px from the list's edge */
+    padding: 2px;
     white-space: nowrap;
     color: var(--text-2);
     cursor: pointer;
@@ -890,8 +890,8 @@ textarea.inputbox {
 .option-list.confirm { max-width: 240px; }
 
 .confirm-message {
-    margin: 0px -2px;               /* out through the list's 2px, so the divider spans the box */
-    padding: 2px 8px 6px;
+    margin-bottom: 2px;
+    padding: 2px 6px 6px;           /* lines up with the items below */
     border-bottom: 1px solid var(--line);
     color: #FFFFFF;
     overflow-wrap: anywhere;
@@ -989,7 +989,7 @@ textarea.inputbox {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding: 6px 8px;               /* like a list: 16px rows, 8px clear of the box */
+    padding: 4px 8px 8px;
     box-sizing: border-box;
     font-size: var(--fs-sm);
 }
@@ -1201,6 +1201,7 @@ textarea.inputbox {
     background-color: #000000;
     outline: 1px solid #FFFFFF;
     outline-offset: -1px;
+    box-shadow: var(--shadow);
     pointer-events: none;
 }
 
@@ -1442,25 +1443,25 @@ textarea.inputbox {
 .cell.button:hover { color: #FFFFFF; }
 
 /* An action at a row's end, in the chevron's place and at its size (sign out
-   beside the user): no box of its own, brightening on hover. The glyph is 8px;
+   beside the user): no box of its own, brightening on hover. The glyph is 9px;
    invisible padding, cancelled by margins, makes the click area the row's full
    height and reach the cell's edge, so it is easy to hit. */
 .icon.row-end {
     flex: 0 0 auto;
     box-sizing: content-box;
-    width: 8px;
-    height: 8px;
-    padding: 8px 6px 8px 8px;
-    margin: -8px -6px -8px auto;
-    color: var(--text-2);
+    width: 9px;
+    height: 9px;
+    padding: 7.5px 6px 7.5px 7.5px;
+    margin: -7.5px -6px -7.5px auto;
+    opacity: 0.75;
     cursor: pointer;
 }
-.icon.row-end:hover { color: #FFFFFF; }
+.icon.row-end:hover { opacity: 1; }
 
 /* Settings and other read-outs: a .cell-label column, then the value. A
    .heading row names a section (bold), as in a window that mixes the user's
    settings with their organization's. */
-.cell-label { flex: 0 0 88px; color: var(--text-2); }
+.cell-label { font-size: var(--fs-xs); color: var(--text-3); }   /* give a label column a width (88px in settings) */
 .cells-row.heading > .cell { font-weight: bolder; }
 
 /* A control in a cell fills it: no edge, no fill, no side padding of its own.
@@ -1512,7 +1513,7 @@ textarea.inputbox {
     background-color: #000000;
     outline: 1px solid #FFFFFF;
     outline-offset: -1px;
-    box-shadow: var(--shadow);
+    box-shadow: rgba(0, 0, 0, 0.5) 0px 2px 10px;
     text-align: left;
     pointer-events: auto;
 }
@@ -1535,6 +1536,8 @@ textarea.inputbox {
 
 .notice-message {
     padding: 0px 8px 8px;
+    max-height: 40vh;               /* a long error scrolls */
+    overflow-y: auto;
     color: var(--text-2);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
