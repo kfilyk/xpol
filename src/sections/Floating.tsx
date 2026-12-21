@@ -99,7 +99,7 @@ export const Windows = () => {
   return (
     <Section id="windows" title="Windows" note="drag the title · resize from the sides · click one to bring it forward">
       <div className="sg-demo">
-        <Item cap=".window › .window-controls › .window-handle › .window-title · .window-content">
+        <Item cap={<>.window › .window-controls › .window-handle › .window-title · .window-content<br />STATS and CLASSES share data: untick a class and its share goes.</>}>
           <div className="row gap-2">
             {(Object.keys(TITLES) as WindowId[]).map(id => (
               <div key={id} className={`btn edge${open.includes(id) ? ' primary' : ''}`} onClick={() => open.includes(id) ? close(id) : front(id)}>{TITLES[id]}</div>
@@ -110,7 +110,6 @@ export const Windows = () => {
           <div className="btn edge" onClick={() => setImporting(true)}>Open a dialog</div>
         </Item>
       </div>
-      <p className="sg-p small" style={{ marginTop: 8 }}>STATS and CLASSES share data: untick a class and its share goes.</p>
 
       {open.includes('stats') && <Window title={<>STATS <span className="light small">TS-027</span></>} x={220} y={240} width={220} {...props('stats')}><Stats off={off} /></Window>}
       {open.includes('classes') && <Window title="CLASSES" x={300} y={370} width={240} {...props('classes')}><ClassList off={off} setOff={setOff} /></Window>}
