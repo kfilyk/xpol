@@ -1048,6 +1048,15 @@ textarea.inputbox {
 .thumb:not(.active):not(.selected):hover { outline-color: var(--line-mid); }
 .thumb.active   { outline: 2px solid #FFFFFF;     outline-offset: -2px; }
 
+/* Unsaved: an asterisk, the editor's mark for changes not yet saved. After a
+   name (TS-027*), or .corner in the top left of a thumbnail, outlined so it
+   shows on any image. Faded while .saving; red if saving failed (.error). */
+.unsaved::before { content: '*'; }
+.unsaved         { font-weight: bolder; color: #FFFFFF; }
+.unsaved.corner  { position: absolute; left: 4px; top: 2px; z-index: 1; line-height: 1; text-shadow: var(--text-outline); pointer-events: none; }
+.unsaved.saving  { opacity: 0.4; }
+.unsaved.error   { color: var(--danger); }
+
 .thumb.active::after {
     content: '';
     position: absolute;

@@ -5,6 +5,9 @@ import { Slider } from '../components/Slider';
 import { Item, Section } from './Item';
 import { Blocks, PICTURES } from './data';
 
+/** Which example layers have changes not saved: PPOL unsaved, REF failed to save. */
+const UNSAVED: Record<string, string> = { PPOL: '', REF: 'error' };
+
 export function useLayerStack() {
   /** Each image's share of the picture, summing to 1. Alone, an image's share is its opacity. */
   const [weights, setWeights] = useState<Record<string, number>>({ XPOL: 1 });
@@ -73,6 +76,7 @@ export const LayerList = ({ weights, select, setWeight, order, setOrder, grid, s
               onDragEnd={() => { setDragged(null); setMark(null); }}
             >
               <Blocks colours={PICTURES.find(p => p.name === name)!.colours} />
+              {name in UNSAVED && <span className={`unsaved corner ${UNSAVED[name]}`} />}
               <span className="small text-outline" style={{ position: 'absolute', left: 5, bottom: 4 }}>{name}</span>
             </div>
             <Slider
@@ -117,6 +121,16 @@ export const Drawers = () => {
         </Item>
         <Item cap={<>.thumb.selected<br />selected, not in use</>}>
           <div className="thumb selected" style={{ width: 96 }}><Blocks colours={PICTURES[2].colours} /></div>
+        </Item>
+        <Item cap={<>.unsaved · .corner · .saving · .error<br />changes not saved: after a name, or on a thumbnail</>}>
+          <div className="row gap-3">
+            <span>TS-027<span className="unsaved" /></span>
+            <span>TS-027<span className="unsaved saving" /></span>
+            <span>TS-027<span className="unsaved error" /></span>
+            {['', 'saving', 'error'].map(st => (
+              <div key={st} className="thumb" style={{ width: 48 }}><Blocks colours={PICTURES[1].colours} /><span className={`unsaved corner ${st}`} /></div>
+            ))}
+          </div>
         </Item>
       </div>
     </Section>
