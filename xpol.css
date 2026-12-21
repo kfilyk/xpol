@@ -1233,10 +1233,10 @@ textarea.inputbox {
     content: '';
     position: absolute;
     inset: 0px;
-    z-index: 0;
+    z-index: 3;                     /* over the title bar's cells */
     pointer-events: none;
     outline: 1px solid #FFFFFF;
-    outline-offset: 2px;
+    outline-offset: -1px;           /* the window's own edge turns white (rule 3), not a frame outside it */
 }
 
 /* Title bar: a row of cells (see .cells), 24px. The handle is a cell holding
@@ -1382,6 +1382,7 @@ textarea.inputbox {
 .cells-row > .icon.button { flex: 0 0 var(--h-md); width: var(--h-md); height: auto; padding: 6px; background-color: #000000; }
 /* Hover: the usual 20% white, over the cell's black (the lines behind would show through a plain fill). */
 .cell.button:hover, .window-handle:hover { box-shadow: inset 0 0 0 99px var(--fill-2); }
+.window-handle:hover { outline: 1px solid #FFFFFF; outline-offset: -1px; }   /* lifts, with a white edge like a hovered icon */
 /* An icon cell keeps the icon button's own hover: a 1px white edge inside. */
 .cell.button { justify-content: space-between; cursor: pointer; color: var(--text-2); }  /* label left, icon right */
 .cell.button:hover { color: #FFFFFF; }
