@@ -87,8 +87,8 @@
     --s-6: 32px;
 
     /* Heights */
-    --h:    20px;               /* every row and control */
-    --h-md: 24px;               /* every header (drawer, list, window title bar); chip, ruler */
+    --h:    20px;               /* every row and control; drawer header */
+    --h-md: 24px;               /* list header, window title bar; chip, ruler */
     --h-lg: 32px;               /* toolbar */
     --h-xl: 34px;               /* large form input and button */
 
@@ -987,7 +987,7 @@ span[placeholder]:empty:before {
     align-items: center;
     justify-content: space-between;
     box-sizing: border-box;
-    height: var(--h-md);
+    height: var(--h);
     padding: 0px 8px;
     cursor: pointer;
     user-select: none;
