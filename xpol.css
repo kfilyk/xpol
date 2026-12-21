@@ -323,13 +323,12 @@ span[placeholder]:empty:before {
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding: 2px;
     overflow-x: hidden;
     overflow-y: auto;
     direction: rtl;
 }
 .sidebar-layers > * { direction: ltr; }
+.cells + .sidebar-layers { border-top: 1px solid var(--line); }   /* the line between the rows that stay and the drawers */
 .sidebar-layers::-webkit-scrollbar       { width: 6px; }
 .sidebar-layers::-webkit-scrollbar-track { background: transparent; }
 .sidebar-layers::-webkit-scrollbar-thumb { background-color: var(--green); border: none; }
@@ -1068,7 +1067,7 @@ textarea.inputbox {
     /* In a scrolling list the header stays at the top while its drawer scrolls
        past, until the next drawer's header pushes it off. */
     position: sticky;
-    top: -2px;                      /* flush, through .sidebar-layers' 2px padding */
+    top: 0px;
     z-index: 2;
     background-color: transparent;  /* see-through, no blur: a blur inside the glass sidebar sees only its tint, and reads as a solid bar */
 }
@@ -1084,6 +1083,7 @@ textarea.inputbox {
 
 /* Empty state: italic grey inside a dashed inset edge. */
 .drawer-hint {
+    border-top: 1px solid #FFFFFF17;   /* a cell, like the rows */
     padding: 8px 0px;
     font-size: var(--fs-xs);
     font-style: italic;
@@ -1093,30 +1093,30 @@ textarea.inputbox {
     outline-offset: -4px;
 }
 
-/* A thumbnail with its .slider-bar down the right side. */
-/* 2px clear of the header above and the edges either side. */
+/* A thumbnail with its .slider-bar down the right side, as cells: no gaps or
+   padding, the cells' 1px line above the row and between the two, and every
+   edge drawn inside its box. The thumbnail takes all the width left. */
 .thumb-row {
     flex: 0 0 auto;
     display: flex;
     flex-direction: row;
     align-items: stretch;
-    gap: 2px;
-    padding: 2px 2px 0px;
+    border-top: 1px solid #FFFFFF17;
 }
+.thumb-row > .slider-bar { border: none; border-left: 1px solid #FFFFFF17; }   /* the cell's lines are its edge */
 
 .thumb-row > .thumb {
     flex: 1 1 0;
     min-width: 0;
 }
 
-/* Thumbnail: soft edge. Active (in use, any number of them): 2px white with a
-   black line just inside it. Only selected, not in use: 2px blue. */
+/* Thumbnail: no edge of its own; the cell lines separate it. Hover: a white
+   edge. Active (in use, any number of them): 2px white with a black line just
+   inside it. Only selected, not in use: 2px blue. All inside the box. */
 .thumb {
     position: relative;
     flex: 0 0 auto;
     cursor: pointer;
-    outline: 1px solid var(--line);
-    outline-offset: -1px;
 }
 
 .thumb img {
@@ -1126,7 +1126,7 @@ textarea.inputbox {
     object-fit: cover;
 }
 
-.thumb:not(.active):not(.selected):hover { outline-color: var(--line-mid); }
+.thumb:not(.active):not(.selected):hover { outline: 1px solid #FFFFFF; outline-offset: -1px; }
 .thumb.active   { outline: 2px solid #FFFFFF;     outline-offset: -2px; }
 
 /* Save state after a name (TS-027*): a mark at the chevron's 8px and stroke,
@@ -1155,9 +1155,9 @@ textarea.inputbox {
     pointer-events: none;
 }
 
-/* Drag to reorder: a 3px blue bar where the item will land. */
-.drop-before { box-shadow: 0px -3px 0px 0px var(--blue); }
-.drop-after  { box-shadow: 0px  3px 0px 0px var(--blue); }
+/* Drag to reorder: a 3px blue bar where the item will land, inside its box. */
+.drop-before { box-shadow: inset 0px  3px 0px 0px var(--blue); }
+.drop-after  { box-shadow: inset 0px -3px 0px 0px var(--blue); }
 
 
 /* ── 10. FLOATING SURFACES ─────────────────────────────────────────────── */

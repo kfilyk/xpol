@@ -84,8 +84,8 @@ export const Classes = () => (
             <tr><td>.drawer-header</td><td>20px, 10px uppercase: a section label; name left, count and chevron right, the chevron where a dropdown's is; divider between drawers; sticks to the top of a scrolling list until the next one pushes it off</td></tr>
             <tr><td>.unsaved · .saving · .saved · .error</td><td>save state after a name: amber asterisk, turning blue, green check, red asterisk; the chevron's size and stroke</td></tr>
             <tr><td>.drawer-hint</td><td>empty state in a dashed inset edge</td></tr>
-            <tr><td>.thumb · .active .selected</td><td>image tile: soft edge · in use: 2px white, 1px black inside it · only selected: 2px blue</td></tr>
-            <tr><td>.thumb-row</td><td>a .thumb with its .slider-bar down the right side</td></tr>
+            <tr><td>.thumb · .active .selected</td><td>image tile, no edge of its own (cell lines separate it); hover: white edge · in use: 2px white, 1px black inside it · only selected: 2px blue; all inside the box</td></tr>
+            <tr><td>.thumb-row</td><td>a .thumb with its .slider-bar down the right side, as cells: no gaps, 1px lines above and between; the thumbnail takes the rest of the width</td></tr>
             <tr><td>.drop-before · .drop-after</td><td>3px blue bar where a dragged item will land</td></tr>
 
             <tr className="sg-group"><td colSpan={2}>Floating surfaces</td></tr>
@@ -122,7 +122,7 @@ export const Use = () => (
     - Headers: the text starts at 8px on the left; chevrons, icons and counts go on the opposite side, at the right edge.
     - No transitions. Hover = opacity 0.5 -> 1 (icon buttons are full white at rest; only disabled ones fade), or invert to white background with black text. Anything with an edge (icons, fields, dropdowns, cells) gets a white edge on hover.
     - One dropdown: Selector (.selection). It can be editable, carry a mark after its value and actions under its list; no separate type-or-pick input.
-    - A sidebar: rows that stay at the top, full width; under them only the drawers scroll, scrollbar on the left; drawer headers stick.
+    - A sidebar: rows that stay at the top, full width; under them only the drawers scroll, scrollbar on the left; drawer headers stick. Drawers are cells too: thumbnail and slider rows with no gaps, 1px lines between every box, thumbnails as wide as the row allows.
     - Colour only as signal: --green editable value, --blue selection/focus, --red drag handle, --pending (amber) not yet saved, --danger destructive.
     - Text over images uses .text-outline. Images use .pixelated.
 - Icons are <span class="icon" style="--icon-src:url(x.svg)"><span></span></span>.
