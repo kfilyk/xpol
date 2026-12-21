@@ -70,7 +70,7 @@
     /* Type */
     --font:         "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
     --font-display: "Geist Mono", "IBM Plex Mono", ui-monospace, monospace;
-    --fs-xs:  10px;             /* secondary text, drawer headers, counts */
+    --fs-xs:  10px;             /* secondary text, counts */
     --fs-sm:  11px;             /* dense tables */
     --fs:     12px;             /* everything else */
     --fs-lg:  20px;             /* app name (display font) */
@@ -980,7 +980,6 @@ span[placeholder]:empty:before {
     justify-content: space-between;
     height: var(--h);
     padding: 0px 4px;
-    font-size: var(--fs-xs);
     border-top: 1px solid var(--line);
     cursor: pointer;
     user-select: none;
