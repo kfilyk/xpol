@@ -1362,7 +1362,7 @@ textarea.inputbox {
 
 
 /* Cells: controls packed into boxes split by 1px lines, like a window's title
-   bar. Rows are 24px. A .cell holds text 8px in, or a control that fills it
+   bar. Rows are 24px. A .cell holds text 6px in, or a control that fills it
    with no edge or fill of its own; an icon button is a square cell. The lines
    are the --line-dim showing through 1px gaps. The outer edge is the box it
    sits in (a popover, a window), so a hovered edge cell's white edge merges with
@@ -1387,7 +1387,7 @@ textarea.inputbox {
     align-items: center;
     gap: 8px;
     min-width: 0;
-    padding: 0px 8px;
+    padding: 0px 6px;
     background-color: #000000;
     white-space: nowrap;            /* a cell is one line */
 }
