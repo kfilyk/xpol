@@ -118,7 +118,7 @@ export const Type = () => (
 
 const SPACES: [token: string, px: number][] = [['--s-1', 2], ['--s-2', 4], ['--s-3', 8], ['--s-4', 16], ['--s-5', 24], ['--s-6', 32]];
 const HEIGHTS: [token: string, px: number, use: string][] = [
-    ['--h-sm', 16, 'list row, drawer header'], ['--h', 20, 'every other row and control'], ['--h-md', 24, 'list header, window title bar; chip, ruler'],
+    ['--h-sm', 16, 'list row'], ['--h', 20, 'every other row and control; drawer header'], ['--h-md', 24, 'list header, window title bar; chip, ruler'],
     ['--h-lg', 32, 'toolbar'], ['--h-xl', 34, 'large input'],
 ];
 const SWATCH = { width: 96, height: 48 };

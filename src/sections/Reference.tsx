@@ -82,7 +82,7 @@ export const Classes = () => (
 
             <tr className="sg-group"><td colSpan={2}>Drawers and thumbnails</td></tr>
             <tr><td>.drawer · .drop-active</td><td>foldable group · blue ring while a drag is over it</td></tr>
-            <tr><td>.drawer-header</td><td>16px, 10px uppercase: a section label; name left, count and chevron right; divider between drawers</td></tr>
+            <tr><td>.drawer-header</td><td>20px, 10px uppercase: a section label; name left, count and chevron right; divider between drawers</td></tr>
             <tr><td>.unsaved · .saving · .saved · .error</td><td>save state after a name: amber asterisk, turning blue, green check, red cross; the chevron's size and stroke</td></tr>
             <tr><td>.drawer-hint</td><td>empty state in a dashed inset edge</td></tr>
             <tr><td>.thumb · .active .selected</td><td>image tile: soft edge · in use: 2px white, 1px black inside it · only selected: 2px blue</td></tr>
@@ -117,7 +117,7 @@ export const Use = () => (
     - border-radius is always 0.
     - Edges are 1px outlines with outline-offset: -1px (.edge-dim at rest, white on hover, 2px when active, plus a 1px black line inside it over images). Windows and popovers are the exception: white at rest, just outside the box, moving onto the box's edge on hover. Use border only for dividers.
     - IBM Plex Mono 12px, letter-spacing -0.5px. Secondary text 10px (.small). Geist Mono only for the app name (.display).
-    - Spacing 2 / 4 / 8px. List rows and drawer headers 16px; every other row and control 20px; list headers and window title bars 24px; toolbar 32px.
+    - Spacing 2 / 4 / 8px. List rows 16px; every other row, control and drawer header 20px; list headers and window title bars 24px; toolbar 32px.
     - Headers: the text starts at 8px on the left; chevrons, icons and counts go on the opposite side, at the right edge.
     - No transitions. Hover = opacity 0.5 -> 1 (icon buttons 0.75 -> 1), or invert to white background with black text.
     - Colour only as signal: --green editable value, --blue selection/focus, --red drag handle, --pending (amber) not yet saved, --danger destructive.
