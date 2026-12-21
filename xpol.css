@@ -1352,13 +1352,13 @@ textarea.inputbox {
     pointer-events: none;
 }
 
-/* Notice: a black box like a popover. A 24px header (what kind, in its colour,
+/* Notice: a black box like a popover, edged in its kind's colour. A 24px header (what kind, in its colour,
    on the left; close on the right), the message 8px clear of every edge, and an
    optional .btn-row of actions along the bottom. Appears instantly. */
 .notice {
     width: 280px;
     background-color: #000000;
-    outline: 1px solid var(--line);
+    outline: 1px solid #FFFFFF;
     outline-offset: -1px;
     box-shadow: var(--shadow);
     text-align: left;
@@ -1375,9 +1375,11 @@ textarea.inputbox {
     text-transform: uppercase;
 }
 
+/* The kind's colour goes on the edge and the header: white, green or red. */
+.notice.ok    { outline-color: var(--green-hi); }
+.notice.error { outline-color: var(--danger); }
 .notice.ok    .notice-head { color: var(--green-hi); }
 .notice.error .notice-head { color: var(--danger); }
-.notice.error              { outline-color: var(--danger); }
 
 .notice-message {
     padding: 0px 8px 8px;
