@@ -946,7 +946,6 @@ textarea.inputbox {
     background-color: var(--chip-color, #FFFFFF20);
     color: var(--chip-contrast, #FFFFFF);
     outline-offset: -2px;
-    filter: brightness(0.75);
     cursor: pointer;
     user-select: none;
 }
@@ -955,13 +954,11 @@ textarea.inputbox {
 .chip.active {
     font-weight: bolder;
     outline: 2px solid var(--chip-outline, #FFFFFF);
-    filter: unset;
 }
 
 .chip.selected {
     height: var(--h-lg);
     font-weight: bolder;
-    filter: unset;
 }
 
 /* Tag: a value you can click to edit. Always green. */
