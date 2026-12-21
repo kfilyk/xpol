@@ -1382,9 +1382,7 @@ textarea.inputbox {
 .cells-row > .icon.button { flex: 0 0 var(--h-md); width: var(--h-md); height: auto; padding: 6px; background-color: #000000; }
 /* Hover: the usual 20% white, over the cell's black (the lines behind would show through a plain fill). */
 .cell.button:hover, .window-handle:hover { box-shadow: inset 0 0 0 99px var(--fill-2); }
-/* An icon cell keeps the icon button's white hover edge, drawn on the cell's
-   grid line (not 1px inside it, which would double the line). */
-.cells-row > .icon.button:hover { position: relative; z-index: 1; outline-offset: 0px; }
+/* An icon cell keeps the icon button's own hover: a 1px white edge inside. */
 .cell.button { justify-content: space-between; cursor: pointer; color: var(--text-2); }  /* label left, icon right */
 .cell.button:hover { color: #FFFFFF; }
 
