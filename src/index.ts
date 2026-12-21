@@ -1,4 +1,4 @@
-// xpol: the components. Import the styles once in your app: import 'xpol/xpol.css';
+// xpol: the components. Import the styles once in your app: import '@sudonyym/xpol/xpol.css';
 export { Icon, Chevron } from './components/Icon.js';
 export { Selector, type Option } from './components/Selector.js';
 export { Popover } from './components/Popover.js';

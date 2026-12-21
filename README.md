@@ -5,12 +5,12 @@ small React components (Icon, Selector, Popover, OptionInput, Slider, Window,
 Modal, Drawer, Tooltip).
 
 ```
-npm i xpol
+npm i @sudonyym/xpol
 ```
 
 ```tsx
-import 'xpol/xpol.css';
-import { Icon, Selector } from 'xpol';
+import '@sudonyym/xpol/xpol.css';
+import { Icon, Selector } from '@sudonyym/xpol';
 
 <Selector
   value={unit}

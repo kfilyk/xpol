@@ -1,5 +1,5 @@
 {
-  "name": "xpol",
+  "name": "@sudonyym/xpol",
   "version": "0.3.0",
   "description": "A black-field, hairline, monospace interface style: xpol.css and its React components.",
   "license": "MIT",
@@ -50,5 +50,8 @@
     "vite": "^6.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
