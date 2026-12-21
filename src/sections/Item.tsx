@@ -7,10 +7,10 @@ export const Section = ({ id, title, note, children }: PropsWithChildren<{ id: s
   </section>
 );
 
-/** One example, with the classes it uses under it. */
+/** One example: its docs on the left, the live thing on the right. */
 export const Item = ({ cap, children }: PropsWithChildren<{ cap: ReactNode }>) => (
   <div className="sg-item">
-    {children}
     <span className="sg-cap">{cap}</span>
+    <div className="sg-ex">{children}</div>
   </div>
 );
