@@ -544,7 +544,7 @@ span[placeholder]:empty:before {
 /* The edge goes white on hover or focus. */
 .inputbox:hover, .inputbox.lg:focus, .search:focus-within,
 .selection:hover, .selection.open { outline-color: #FFFFFF; }
-.inputbox::placeholder        { font-style: italic; opacity: 0.5; }
+.inputbox::placeholder        { font-style: italic; font-weight: normal; opacity: 0.5; }   /* a hint, even in a bold title bar */
 .inputbox:hover::placeholder  { opacity: 1; }
 .inputbox option              { background-color: #000000; color: #FFFFFF; }
 
