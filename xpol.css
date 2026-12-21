@@ -245,14 +245,12 @@ span[placeholder]:empty:before {
 .text-outline      { text-shadow: var(--text-outline); }
 .text-outline-soft { text-shadow: var(--text-outline-soft); }
 
-/* Glass: translucent black, blurred. The class, and the rulers, which lie over
-   the picture. The toolbar and sidebar are solid black. */
-.glass, .ruler {
+/* Glass: translucent black, blurred. The class, and the chrome that is always glass. */
+.glass, .toolbar, .sidebar, .ruler {
     background-color: var(--glass);
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
 }
-.toolbar, .sidebar { background-color: #000000; }
 
 /* Hairlines. Outlines sit inside the box, so they never move the layout. */
 .edge        { outline: 1px solid var(--line);     outline-offset: -1px; }
@@ -1045,9 +1043,10 @@ textarea.inputbox {
     position: sticky;
     top: 0px;
     z-index: 2;
-    background-color: #000000;      /* solid, the sidebar's black: what scrolls under it is hidden */
+    -webkit-backdrop-filter: var(--glass-blur);   /* blurred, so what scrolls under it blurs */
+    backdrop-filter: var(--glass-blur);
 }
-.drawer-header:hover { background-color: #333333; }   /* 20% white over black, solid */
+.drawer-header:hover { background-color: var(--fill-2); }
 
 .drawer + .drawer > .drawer-header { border-top: 1px solid var(--line); }
 
@@ -1439,8 +1438,7 @@ textarea.inputbox {
 }
 /* A destructive one: the glyph goes red; the edge stays white, like every hover. */
 .cells-row > .icon.button.danger:hover { color: var(--danger); outline-color: #FFFFFF; }
-.cell.button { justify-content: space-between; cursor: pointer; color: var(--text-2); }  /* label left, icon right */
-.cell.button:hover { color: #FFFFFF; }
+.cell.button { justify-content: space-between; cursor: pointer; }  /* label left, icon right */
 
 /* An action at a row's end, in the chevron's place and at its size (sign out
    beside the user): no box of its own, brightening on hover. The glyph is 9px;
