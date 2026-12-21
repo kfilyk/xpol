@@ -731,8 +731,8 @@ textarea.inputbox {
     background-size: 100% 100%, 12px 12px;
 }
 
-/* Opacity: no border. The checkers run to the edge, with a 1px black line on top,
-   inside it (blue when focused). The input, handle and value move out by the 1px
+/* Opacity: no border. The checkers run to the edge; 1px inside it, a 1px black
+   line on top (blue when focused). The input, handle and value move out by the 1px
    the border took, so they sit exactly where they were. */
 .slider-bar.opacity { border: none; }
 .slider-bar.opacity .slider-bar-fill { inset: 0px; }
@@ -742,7 +742,7 @@ textarea.inputbox {
     inset: 0px;
     z-index: 1;
     outline: 1px solid #000000;
-    outline-offset: -1px;
+    outline-offset: -2px;           /* one checker pixel outside it */
     pointer-events: none;
 }
 .slider-bar.opacity:has(input:focus-visible)::after { outline-color: var(--blue); }
