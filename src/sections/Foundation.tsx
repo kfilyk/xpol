@@ -12,7 +12,7 @@ export const Rules = () => (
         <h2 className="sg-h">Rules <span>ten habits that make a screen look like it belongs</span></h2>
         <div className="sg-demo rules">
             <Item cap={<><b><i>01</i>Black field</b>The page is #000000. Chrome floating over content is 75% black with an 8px blur. Nothing is grey-filled.</>}>
-                <div className="row gap-3"><Box style={{ background: 'var(--bg)', outline: '1px solid var(--line-dim)' }} /><div className="sg-onchecker" style={{ padding: '6px 6px 6px 24px' }}><Box className="glass">chrome</Box></div></div>
+                <div className="row gap-3"><Box className="edge-dim" /><div className="sg-onchecker" style={{ padding: '6px 6px 6px 24px' }}><Box className="glass">chrome</Box></div></div>
             </Item>
             <Item cap={<><b><i>02</i>Square</b>border-radius is always 0. Buttons, inputs, thumbs, scrollbars, slider handles.</>}>
                 <div className="row gap-3" style={{ alignItems: 'center' }}><button className="btn">Button</button><input className="inputbox" defaultValue="input" style={{ width: 64 }} /><span className="check on" /></div>
@@ -115,25 +115,22 @@ export const Type = () => (
     </section>
 );
 
+const SPACES: [token: string, px: number][] = [['--s-1', 2], ['--s-2', 4], ['--s-3', 8], ['--s-4', 16], ['--s-5', 24], ['--s-6', 32]];
+const HEIGHTS: [token: string, px: number, use: string][] = [
+    ['--h-xs', 16, 'drawer header'], ['--h-sm', 18, 'list row'], ['--h', 20, 'control, title bar'],
+    ['--h-md', 24, 'chip, ruler'], ['--h-lg', 32, 'toolbar'], ['--h-xl', 34, 'large input'],
+];
+const SWATCH = { width: 96, height: 48 };
+
 export const Space = () => (
     <section className="sg-section" id="space">
         <h2 className="sg-h">Space &amp; size <span>2 / 4 / 8, then doubles</span></h2>
         <div className="sg-demo">
-            <div className="sg-item"><div className="sg-bar" style={{ width: '2px' }}></div><span className="sg-cap">--s-1 · 2</span></div>
-            <div className="sg-item"><div className="sg-bar" style={{ width: '4px' }}></div><span className="sg-cap">--s-2 · 4</span></div>
-            <div className="sg-item"><div className="sg-bar" style={{ width: '8px' }}></div><span className="sg-cap">--s-3 · 8</span></div>
-            <div className="sg-item"><div className="sg-bar" style={{ width: '16px' }}></div><span className="sg-cap">--s-4 · 16</span></div>
-            <div className="sg-item"><div className="sg-bar" style={{ width: '24px' }}></div><span className="sg-cap">--s-5 · 24</span></div>
-            <div className="sg-item"><div className="sg-bar" style={{ width: '32px' }}></div><span className="sg-cap">--s-6 · 32</span></div>
+            {SPACES.map(([t, px]) => <Item key={t} cap={`${t} · ${px}`}><div className="sg-bar" style={{ width: px }} /></Item>)}
         </div>
         <h3 className="sg-sub">Heights</h3>
-        <div className="sg-demo" style={{ alignItems: 'flex-end' }}>
-            <div className="sg-item"><div className="sg-hbox" style={{ height: '16px' }}>16</div><span className="sg-cap">--h-xs · drawer header</span></div>
-            <div className="sg-item"><div className="sg-hbox" style={{ height: '18px' }}>18</div><span className="sg-cap">--h-sm · list row</span></div>
-            <div className="sg-item"><div className="sg-hbox" style={{ height: '20px' }}>20</div><span className="sg-cap">--h · control, title bar</span></div>
-            <div className="sg-item"><div className="sg-hbox" style={{ height: '24px' }}>24</div><span className="sg-cap">--h-md · chip, ruler</span></div>
-            <div className="sg-item"><div className="sg-hbox" style={{ height: '32px' }}>32</div><span className="sg-cap">--h-lg · toolbar</span></div>
-            <div className="sg-item"><div className="sg-hbox" style={{ height: '34px' }}>34</div><span className="sg-cap">--h-xl · large input</span></div>
+        <div className="sg-demo">
+            {HEIGHTS.map(([t, px, use]) => <Item key={t} cap={`${t} · ${use}`}><div className="sg-hbox" style={{ height: px }}>{px}</div></Item>)}
         </div>
     </section>
 );
@@ -142,17 +139,17 @@ export const Lines = () => (
     <section className="sg-section" id="lines">
         <h2 className="sg-h">Lines &amp; surfaces <span>outlines inside the box</span></h2>
         <div className="sg-demo">
-            <div className="sg-item"><div className="edge-dim" style={{ width: '96px', height: '48px' }}></div><span className="sg-cap">.edge-dim · rest</span></div>
-            <div className="sg-item"><div className="edge" style={{ width: '96px', height: '48px' }}></div><span className="sg-cap">.edge · chrome</span></div>
-            <div className="sg-item"><div className="edge-hi" style={{ width: '96px', height: '48px' }}></div><span className="sg-cap">.edge-hi · active</span></div>
-            <div className="sg-item"><div style={{ width: '96px', height: '48px', outline: '2px solid var(--blue)', outlineOffset: '-2px' }}></div><span className="sg-cap">2px --blue · selected</span></div>
-            <div className="sg-item"><div className="edge-dashed" style={{ width: '96px', height: '48px' }}></div><span className="sg-cap">.edge-dashed · empty</span></div>
+            <Item cap=".edge-dim · rest"><div className="edge-dim" style={SWATCH} /></Item>
+            <Item cap=".edge · chrome"><div className="edge" style={SWATCH} /></Item>
+            <Item cap=".edge-hi · active"><div className="edge-hi" style={SWATCH} /></Item>
+            <Item cap="2px --blue · selected"><div style={{ ...SWATCH, outline: '2px solid var(--blue)', outlineOffset: -2 }} /></Item>
+            <Item cap=".edge-dashed · empty"><div className="edge-dashed" style={SWATCH} /></Item>
         </div>
         <h3 className="sg-sub">Glass and patterns</h3>
-        <div className="sg-demo image">
-            <div className="sg-item"><div className="glass edge" style={{ width: '120px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>.glass</div></div>
-            <div className="sg-item"><div className="checker" style={{ width: '120px', height: '48px', backgroundColor: '#000' }}></div><span className="sg-cap text-outline" style={{ color: '#fff' }}>.checker</span></div>
-            <div className="sg-item"><div className="hatch edge-dim" style={{ width: '120px', height: '48px', backgroundColor: '#000' }}></div><span className="sg-cap text-outline" style={{ color: '#fff' }}>.hatch</span></div>
+        <div className="sg-demo">
+            <Item cap=".glass · over imagery"><div className="sg-demo image" style={{ outline: 'none', padding: 8 }}><Box className="glass edge" style={{ width: 120, height: 32 }}>.glass</Box></div></Item>
+            <Item cap=".checker"><div className="checker" style={SWATCH} /></Item>
+            <Item cap=".hatch"><div className="hatch edge-dim" style={SWATCH} /></Item>
         </div>
     </section>
 );

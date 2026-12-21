@@ -486,7 +486,8 @@ span[placeholder]:empty:before {
     flex: 0 0 auto;
     height: var(--h-xl);
     padding: 0px 16px;
-    border: 1px solid #FFFFFF;
+    outline: 1px solid #FFFFFF;
+    outline-offset: -1px;
     background-color: #FFFFFF;
     color: #000000;
     font-weight: 600;
@@ -504,7 +505,8 @@ span[placeholder]:empty:before {
     flex: 0 0 auto;
     height: 30px;
     padding: 0px 16px;
-    border: 1px solid var(--line-soft);
+    outline: 1px solid var(--line-soft);
+    outline-offset: -1px;
     background-color: transparent;
     background-image: var(--hatch);
     color: #777777;
@@ -514,7 +516,7 @@ span[placeholder]:empty:before {
 }
 
 .btn.hatched:hover {
-    border-color: #FFFFFF;
+    outline-color: #FFFFFF;
     background-image: var(--hatch-hi);
     color: #FFFFFF;
 }
@@ -545,12 +547,12 @@ span[placeholder]:empty:before {
     height: var(--h-xl);
     padding: 0px 10px;
     background-color: var(--field);
-    border: 1px solid var(--line-soft);
-    outline: none;
+    outline: 1px solid var(--line-soft);
+    outline-offset: -1px;
 }
 
 .inputbox.lg::placeholder { font-style: normal; opacity: 1; color: var(--text-4); }
-.inputbox.lg:focus        { border-color: #FFFFFF; }
+.inputbox.lg:focus        { outline-color: #FFFFFF; }
 
 /* Search field: a soft edge that goes white while typing. */
 .search {
@@ -928,7 +930,7 @@ span[placeholder]:empty:before {
 
 .tag:hover {
     filter: brightness(1.25);
-    outline: 1px solid white;
+    outline: 1px solid #FFFFFF;
     outline-offset: -1px;
 }
 
@@ -1037,7 +1039,7 @@ span[placeholder]:empty:before {
     object-fit: cover;
 }
 
-.thumb:not(.active):not(.selected):hover { outline-color: #FFFFFF7F; }
+.thumb:not(.active):not(.selected):hover { outline-color: var(--line-mid); }
 .thumb.selected { outline: 2px solid var(--blue); outline-offset: -2px; }
 .thumb.active   { outline: 2px solid #FFFFFF;     outline-offset: -2px; }
 
@@ -1284,7 +1286,8 @@ span[placeholder]:empty:before {
     gap: 8px;
     width: 288px;
     padding: 32px;
-    border: 1px solid #2A2A2A;
+    outline: 1px solid var(--line-dim);
+    outline-offset: -1px;
 }
 
 .panel-title {

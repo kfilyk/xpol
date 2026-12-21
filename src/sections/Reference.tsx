@@ -1,20 +1,22 @@
 // The sign-in panel, the class list, and how to use the stylesheet elsewhere.
+import { Item } from './Item';
 
 export const Panel = () => (
     <section className="sg-section" id="panel">
         <h2 className="sg-h">Panel <span>a form alone on a page</span></h2>
-        <div className="sg-demo" style={{ justifyContent: 'center', padding: '32px' }}>
-            <div className="panel">
-                <h1 className="panel-title">MOSAIC</h1>
-                <input className="inputbox lg" placeholder="Email" />
-                <input className="inputbox lg" type="password" placeholder="Password" />
-                <button className="btn cta">Sign in</button>
-                <p className="error">Wrong email or password</p>
-                <p className="fineprint">Access is by invitation.</p>
-                <button className="btn hatched" style={{ marginTop: '16px' }}>Dev sign-in</button>
-            </div>
+        <div className="sg-demo">
+            <Item cap=".panel › .panel-title · .inputbox.lg · .btn.cta · .error · .fineprint · .btn.hatched">
+                <div className="panel">
+                    <h1 className="panel-title">MOSAIC</h1>
+                    <input className="inputbox lg" placeholder="Email" />
+                    <input className="inputbox lg" type="password" placeholder="Password" />
+                    <button className="btn cta">Sign in</button>
+                    <p className="error">Wrong email or password</p>
+                    <p className="fineprint">Access is by invitation.</p>
+                    <button className="btn hatched" style={{ marginTop: '16px' }}>Dev sign-in</button>
+                </div>
+            </Item>
         </div>
-        <p className="sg-cap small" style={{ color: 'var(--text-3)', marginTop: '6px' }}>.panel › .panel-title · .inputbox.lg · .btn.cta · .error · .fineprint · .btn.hatched</p>
     </section>
 );
 
