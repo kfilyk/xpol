@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Icon } from '../components/Icon';
 import { OptionInput } from '../components/OptionInput';
 import { Popover } from '../components/Popover';
+import { Selector } from '../components/Selector';
 import { useTooltip, type Side } from '../components/Tooltip';
 import { Modal, Window } from '../components/Window';
 import { Notice } from '../components/Notice';
@@ -66,6 +67,9 @@ export const Popovers = () => {
             )}
           </Popover>
         </Item>
+        <Item cap={<>.cells › .cells-row › .cell · .cell.button<br />every control a box, split by 1px lines, like a window's title bar; 24px rows</>}>
+          <LayerCells />
+        </Item>
         <Item cap=".option-list.confirm › .confirm-message">
           <div className="row gap-3">
             <Popover anchor={button('Delete sample')}>
@@ -116,6 +120,35 @@ export const Feedback = () => {
         {shown.map(n => <Notice key={n.id} kind={n.kind} timeout={4000} onClose={() => setShown(s => s.filter(x => x.id !== n.id))}>{n.text}</Notice>)}
       </div>
     </Section>
+  );
+};
+
+const svg = (d: string) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12"><path fill="white" d="${d}"/></svg>`)}`;
+const DOWNLOAD = svg('M5 0h2v6h3L6 10 2 6h3zM1 11h10v1H1z');
+const SAVE = svg('M0 0h9l3 3v9H0zM2 1v3h6V1zM3 7v4h6V7z');
+const MERGE = svg('M5 0h2v4h3L6 8 2 4h3zM1 9h10v3H1z');
+
+/** The layer controls, built from cells: everything a box, split by 1px lines. */
+const LayerCells = () => {
+  const [kind, setKind] = useState('basic'), [channel, setChannel] = useState('xpol');
+  return (
+    <div className="cells" style={{ width: 280, outline: '1px solid #FFFFFF', outlineOffset: -1 }}>
+      <div className="cells-row">
+        <div className="cell"><input className="inputbox plain" defaultValue="dev_red_xpol.jpg" spellCheck={false} /><span className="unsaved" /></div>
+        <Icon name={DOWNLOAD} classes="button" aria-label="Download" />
+        <Icon name="close" classes="button" aria-label="Remove" />
+      </div>
+      <div className="cells-row">
+        <div className="cell">13.16 KB</div>
+        <div className="cell muted" style={{ justifyContent: 'flex-end', fontStyle: 'italic' }}>Unsaved changes</div>
+      </div>
+      <div className="cells-row">
+        <div className="cell"><span className="small muted">KIND</span><Selector options={[{ value: 'basic' }, { value: 'mask' }, { value: 'seg' }]} value={kind} onChange={setKind} /></div>
+        <div className="cell"><span className="small muted">CHANNEL</span><Selector options={[{ value: 'xpol' }, { value: 'ppol' }, { value: 'refl' }]} value={channel} onChange={setChannel} /></div>
+      </div>
+      <div className="cells-row"><div className="cell button">Save to sample<Icon name={SAVE} /></div></div>
+      <div className="cells-row"><div className="cell button">Merge down<Icon name={MERGE} /></div></div>
+    </div>
   );
 };
 

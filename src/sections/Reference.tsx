@@ -92,6 +92,7 @@ export const Classes = () => (
             <tr className="sg-group"><td colSpan={2}>Floating surfaces</td></tr>
             <tr><td>.popover-container · .popover-right</td><td>black, white hairline, 6px arrow up (or left)</td></tr>
             <tr><td>.tooltip · .top .left .right</td><td>the smallest popover: plain text, arrow drawn in outline</td></tr>
+            <tr><td>.cells › .cells-row › .cell · .cell.button</td><td>controls packed into boxes split by 1px lines, like a title bar; 24px rows; a control in a cell loses its own edge</td></tr>
             <tr><td>.notices › .notice · .ok .error › .notice-head · .notice-message</td><td>corner stack; black box, 24px header (kind left, close right), message 8px clear</td></tr>
             <tr><td>.progress · .busy</td><td>4px track filled to --value; busy: a block steps across</td></tr>
             <tr><td>.window · .static</td><td>draggable panel; white ring 2px outside on hover</td></tr>
