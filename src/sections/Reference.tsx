@@ -61,6 +61,7 @@ export const Classes = () => (
 
             <tr className="sg-group"><td colSpan={2}>Inputs</td></tr>
             <tr><td>.inputbox · .inputbox.lg</td><td>20px field, 6% white · 34px form field with a real border</td></tr>
+            <tr><td>textarea.inputbox</td><td>several 16px lines; grows with its text, 3 to 12 lines</td></tr>
             <tr><td>.search</td><td>transparent field, soft edge that goes white on focus</td></tr>
             <tr><td>.selection</td><td>native select with a square chevron</td></tr>
             <tr><td>.option-input</td><td>wrapper: .inputbox + .icon.chevron that opens an .option-list</td></tr>
@@ -89,6 +90,8 @@ export const Classes = () => (
             <tr className="sg-group"><td colSpan={2}>Floating surfaces</td></tr>
             <tr><td>.popover-container · .popover-right</td><td>black, white hairline, 6px arrow up (or left)</td></tr>
             <tr><td>.tooltip · .top .left .right</td><td>the smallest popover: plain text, arrow drawn in outline</td></tr>
+            <tr><td>.notices › .notice · .ok .error › .notice-head · .notice-message</td><td>corner stack; black box, 24px header (kind left, close right), message 8px clear</td></tr>
+            <tr><td>.progress · .busy</td><td>4px track filled to --value; busy: a block steps across</td></tr>
             <tr><td>.window · .static</td><td>draggable panel; white ring 2px outside on hover</td></tr>
             <tr><td>.window-controls › .window-handle › .window-title</td><td>24px title bar; siblings of the handle are icon buttons</td></tr>
             <tr><td>.window-content</td><td>body of a window</td></tr>

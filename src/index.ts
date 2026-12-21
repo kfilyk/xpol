@@ -7,3 +7,5 @@ export { Slider } from './components/Slider.js';
 export { Window, Modal } from './components/Window.js';
 export { Drawer } from './components/Drawer.js';
 export { TooltipProvider, useTooltip, type Side } from './components/Tooltip.js';
+export { Notice, type NoticeKind } from './components/Notice.js';
+export { Progress } from './components/Progress.js';

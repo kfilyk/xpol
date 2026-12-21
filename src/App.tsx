@@ -1,6 +1,6 @@
 import { Drawer } from './components/Drawer';
 import { Buttons, Chips, Icons, Inputs, Lists, Sliders } from './sections/Controls';
-import { Popovers, Tooltips, Windows } from './sections/Floating';
+import { Feedback, Popovers, Tooltips, Windows } from './sections/Floating';
 import { Colour, Lines, Rules, Space, Type } from './sections/Foundation';
 import { Drawers } from './sections/Layers';
 import { Classes, Panel, Use } from './sections/Reference';
@@ -11,7 +11,7 @@ const NAV: Record<string, [id: string, label: string][]> = {
     ['icons', 'Icons'], ['buttons', 'Buttons'], ['inputs', 'Inputs'], ['sliders', 'Sliders'], ['lists', 'Lists & rows'],
     ['chips', 'Chips & tags'], ['drawers', 'Drawers & thumbs'], ['panel', 'Panel'],
   ],
-  FLOATING: [['tooltips', 'Tooltips'], ['popovers', 'Popovers'], ['windows', 'Windows']],
+  FLOATING: [['tooltips', 'Tooltips'], ['popovers', 'Popovers'], ['windows', 'Windows'], ['notices', 'Notices & progress']],
   REFERENCE: [['classes', 'Class list'], ['use', 'Use it elsewhere']],
 };
 
@@ -36,7 +36,7 @@ const App = () => (
       </header>
       <Rules /><Colour /><Type /><Space /><Lines />
       <Icons /><Buttons /><Inputs /><Sliders /><Lists /><Chips /><Drawers /><Panel />
-      <Tooltips /><Popovers /><Windows />
+      <Tooltips /><Popovers /><Windows /><Feedback />
       <Classes /><Use />
     </main>
   </>

@@ -5,6 +5,8 @@ import { OptionInput } from '../components/OptionInput';
 import { Popover } from '../components/Popover';
 import { useTooltip, type Side } from '../components/Tooltip';
 import { Modal, Window } from '../components/Window';
+import { Notice } from '../components/Notice';
+import { Progress } from '../components/Progress';
 import { ClassList } from './Controls';
 import { Item, Section } from './Item';
 import { LayerList, LayerPicture, useLayerStack } from './Layers';
@@ -85,6 +87,37 @@ export const Popovers = () => {
 
 type WindowId = 'stats' | 'layers' | 'classes';
 const TITLES: Record<WindowId, string> = { stats: 'STATS', layers: 'LAYERS', classes: 'CLASSES' };
+
+export const Feedback = () => {
+  const [shown, setShown] = useState<{ id: number; kind: 'info' | 'ok' | 'error'; text: string }[]>([]);
+  const push = (kind: 'info' | 'ok' | 'error', text: string) => setShown(s => [...s, { id: Date.now(), kind, text }]);
+  const [value, setValue] = useState(0.42);
+  return (
+    <Section id="notices" title="Notices & progress" note="click to send one to the corner · it closes itself; hover to keep it">
+      <div className="sg-demo">
+        <Item cap={<>.notice · .ok · .error › .notice-head · .notice-message<br />24px header: kind on the left, close on the right</>}>
+          <div className="row gap-3">
+            <div className="btn edge" onClick={() => push('info', 'Loadouts refreshed.')}>Info</div>
+            <div className="btn edge" onClick={() => push('ok', 'Saved TS-027 and its 6 layers.')}>Done</div>
+            <div className="btn edge" onClick={() => push('error', 'Upload failed: the server took longer than 300 s.')}>Error</div>
+          </div>
+        </Item>
+        <Item cap={<>as it looks: a running job<br />.progress inside, .btn-row of actions</>}>
+          <Notice title="Working 0:12" progress="busy" actions={<div className="btn danger">Cancel</div>}>Predicting TS-027 with the G-CNN...</Notice>
+        </Item>
+        <Item cap={<>.progress · --value 0 to 1<br />.progress.busy: a block steps across</>}>
+          <div style={{ width: 280 }} className="col gap-3">
+            <div onClick={() => setValue(v => (v + 0.17) % 1)} style={{ cursor: 'pointer' }}><Progress value={value} /></div>
+            <Progress />
+          </div>
+        </Item>
+      </div>
+      <div className="notices">
+        {shown.map(n => <Notice key={n.id} kind={n.kind} timeout={4000} onClose={() => setShown(s => s.filter(x => x.id !== n.id))}>{n.text}</Notice>)}
+      </div>
+    </Section>
+  );
+};
 
 export const Windows = () => {
   // Open windows, the front one last.
