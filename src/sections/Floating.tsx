@@ -117,7 +117,7 @@ export const Windows = () => {
       {open.includes('layers') && (
         <Window title="LAYERS" x={560} y={240} width={460} {...props('layers')}>
           <div className="row" style={{ alignItems: 'flex-start' }}>
-            <div style={{ flex: '0 0 148px', padding: 2, boxSizing: 'border-box' }}><LayerList {...stack} /></div>
+            <div style={{ flex: '0 0 148px', padding: '2px 0', boxSizing: 'border-box' }}><LayerList {...stack} /></div>
             <div style={{ flex: 1, minWidth: 0 }}><LayerPicture {...stack} /></div>
           </div>
         </Window>

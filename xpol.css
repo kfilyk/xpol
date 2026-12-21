@@ -288,7 +288,7 @@ span[placeholder]:empty:before {
     align-items: stretch;
     gap: 2px;
     width: var(--sidebar-width);
-    padding: 2px;
+    padding: 2px 0px;
     background-color: var(--glass);
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
@@ -964,7 +964,6 @@ span[placeholder]:empty:before {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 2px;
 }
 
 .drawer.drop-active {
@@ -978,14 +977,15 @@ span[placeholder]:empty:before {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    box-sizing: border-box;
     height: var(--h);
-    padding: 0px 4px;
-    border-top: 1px solid var(--line);
+    padding: 0px 8px;
     cursor: pointer;
     user-select: none;
 }
 
 .drawer-header:hover { background-color: var(--fill-2); }
+.drawer + .drawer > .drawer-header { border-top: 1px solid var(--line); }
 
 .drawer-title {
     display: flex;
@@ -1005,12 +1005,14 @@ span[placeholder]:empty:before {
 }
 
 /* A thumbnail with its .slider-bar down the right side. */
+/* 2px clear of the header above and the edges either side. */
 .thumb-row {
     flex: 0 0 auto;
     display: flex;
     flex-direction: row;
     align-items: stretch;
     gap: 2px;
+    padding: 2px 2px 0px;
 }
 
 .thumb-row > .thumb {
