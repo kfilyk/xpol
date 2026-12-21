@@ -523,7 +523,7 @@ span[placeholder]:empty:before {
 /* A field: the input box, and the selection box that looks like one. */
 .inputbox, .selection {
     min-height: var(--h);
-    padding: 0px 8px;
+    padding: 0px 6px;
     background-color: var(--fill-1);
     color: #FFFFFF;
     outline: 1px solid var(--line-dim);
@@ -809,7 +809,7 @@ span[placeholder]:empty:before {
     box-sizing: border-box;
     height: var(--h);
     line-height: var(--h);
-    padding: 0px 6px;               /* text at 8px from the list's edge, like the field's */
+    padding: 0px 6px;               /* text at 8px from the list's edge */
     white-space: nowrap;
     color: var(--text-2);
     cursor: pointer;
