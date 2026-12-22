@@ -4,6 +4,10 @@
   "description": "A black-field, hairline, monospace interface style: xpol.css and its React components.",
   "license": "MIT",
   "author": "Kelvin Filyk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kfilyk/xpol.git"
+  },
   "type": "module",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
