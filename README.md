@@ -1,7 +1,7 @@
 # xpol
 
 A black-field, hairline, monospace interface style: one stylesheet and a few
-small React components (Icon, InputBox, Selector, Popover, Slider, Window,
+small React components (Icon, InputBox, Selector, Popover, ConfirmBox, Slider, Rulers, Window,
 Modal, Drawer, Tooltip, Notice, Progress).
 
 ```

@@ -131,18 +131,19 @@ const SidebarHead = () => {
 export const Drawers = () => {
   const stack = useLayerStack();
   return (
-    <Section id="drawers" title="Drawers & thumbnails" note="a working layer list">
+    <Section id="drawers" title="Drawers & thumbnails">
       <div className="sg-demo">
-        <Item cap={<>.sidebar › .cells (stay) + .sidebar-layers (scroll)<br />.drawer › .drawer-header (sticks at the top)<br />.thumb-row › .thumb + .slider-bar<br />.thumb · .active · .selected · .drop-before · .drop-after<br />.drawer-hint<br />scroll the drawers: each header stays until the next pushes it off</>}>
-          <div className="edge glass" style={{ width: 148, height: 340, display: 'flex', flexDirection: 'column' }}>
+        <Item>
+          {/* its edge is drawn just outside, as the real .sidebar's is, so it does not lie over the cells along it */}
+          <div className="glass" style={{ width: 148, height: 340, display: 'flex', flexDirection: 'column', outline: '1px solid var(--line)' }}>
             <SidebarHead />
             <div className="sidebar-layers"><LayerList {...stack} /></div>
           </div>
         </Item>
-        <Item cap={<>Click an image to show it alone. Cmd or Ctrl-click to blend several.<br />Drag a slider to change its share. Drag a thumbnail to reorder: the blend stays the same.</>}>
+        <Item>
           <div className="edge" style={{ width: 360 }}><LayerPicture {...stack} /></div>
         </Item>
-        <Item cap={<>.thumb.selected<br />selected, not in use</>}>
+        <Item>
           <div className="thumb selected" style={{ width: 96 }}><Blocks colours={PICTURES[2].colours} /></div>
         </Item>
       </div>

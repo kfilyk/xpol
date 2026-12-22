@@ -1,8 +1,8 @@
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PropsWithChildren } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PropsWithChildren, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
 export type Side = 'top' | 'bottom' | 'left' | 'right';
-type Tip = { text: string; side: Side; anchor: DOMRect };
+type Tip = { text: ReactNode; side: Side; anchor: DOMRect };
 
 const TooltipContext = createContext<(tip: Tip | null) => void>(() => {});
 const GAP = 8;          // room for the arrow
@@ -57,10 +57,11 @@ export const TooltipProvider = ({ children }: PropsWithChildren) => {
   );
 };
 
-/** const tip = useTooltip();   <Icon {...tip('Undo')} />   <Icon {...tip('Undo', 'top')} /> */
+/** const tip = useTooltip();   <Icon {...tip(<b>UNDO</b>)} />   <Icon {...tip('Undo', 'top')} />
+ *  A name goes in bold capitals; anything said about it follows, plain. */
 export function useTooltip() {
   const show = useContext(TooltipContext);
-  return useCallback((text: string, side: Side = 'bottom') => ({
+  return useCallback((text: ReactNode, side: Side = 'bottom') => ({
     onMouseEnter: (e: React.MouseEvent) => show({ text, side, anchor: e.currentTarget.getBoundingClientRect() }),
     onMouseLeave: () => show(null),
   }), [show]);

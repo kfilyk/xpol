@@ -5,42 +5,60 @@
    Use:  <link rel="stylesheet" href="xpol.css">   — no build step, no JS.
    See the style guide (npm run dev) for every class live.
 
-   THE RULES (follow these and a new screen will look like it belongs)
-    1. The field is pure black. Chrome that floats over content is 75% black
-       with an 8px blur (.glass). Nothing is grey-filled.
-    2. Everything is square. border-radius is always 0.
-    3. Edges are 1px hairlines drawn with `outline` + `outline-offset: -1px`,
-       not `border`, so a line never changes an element's size.
-       Dim (#242424) at rest -> white on hover -> 2px white when active. Over
-       imagery, the active line also has a 1px black line just inside it.
-       Floating boxes (windows, popovers) are the exception: their edge is white
-       at rest, just outside the box, and moves onto the box's own edge on hover.
-    4. One typeface, IBM Plex Mono, at 12px with -0.5px tracking. Secondary
-       text is 10px. Hierarchy comes from brightness and weight, not size.
-       Geist Mono is used once: the app name.
-    5. Spacing is 2 / 4 / 8px. Controls are 20px tall, bars are 32px.
-    6. White at low alpha is the only fill: 10% field, 20% hover, 40% line.
-    7. Hover is instant. No transitions, no easing. Either brightness goes
-       50% -> 100% (icon buttons 75% -> 100%), or the element inverts to white
-       with black text.
-    8. Colour is information, never decoration: green = live / editable value,
-       blue = selection and focus, red = the thing you are dragging,
-       amber = changed, not yet saved, pink-red = destructive. Data colours (labels, swatches) come from data.
-    9. Text over imagery gets a hard 1px black outline (.text-outline),
-       never a soft shadow.
-   10. Images render pixelated. Disabled things get a checkerboard or hatch.
-
-   An empty value shows as -- (two hyphens), not a blank or "none": a stage
-   angle not set, a polygon with no name. A box where choosing is the next step
-   (no scope yet) says so and is faded, with a plus: .selection.empty.
-
-   Dates are always year-month-day, then the 24-hour time: 2026-12-17 16:57.
-   Never "7 DEC" or "12/17": the same order everywhere, and it sorts.
-
-   NEVER use the HTML `title` attribute. The browser's own tooltip is slow,
-   grey and out of style; every tooltip is a .tooltip (useTooltip).
+   THE RULES (follow these and a new screen will look like it belongs). This
+   list is the brief: the style guide shows each one working, and prints the
+   list to hand to an assistant. Keep each as: number, name, full stop, text.
+    1. Black field. The page is #000000. Chrome that floats over content
+       (toolbar, sidebar, rulers) is .glass: 75% black with an 8px blur. Nothing
+       is grey-filled.
+    2. Square. border-radius is always 0.
+    3. Hairlines, drawn inside. Edges are 1px `outline` with `outline-offset:
+       -1px`, not `border` (that is for dividers), so a line never changes a
+       size. .edge-dim at rest, white on hover, 2px white when active; over
+       imagery the active line also has a 1px black line just inside it.
+       Windows and popovers are the exception: white at rest, just outside the
+       box, moving onto the box's own edge on hover.
+    4. One typeface. IBM Plex Mono 12px, tracked -0.5px. Secondary text is 10px
+       (.small). Hierarchy is brightness and weight, not size. Geist Mono only
+       for the app name (.display).
+    5. 2 / 4 / 8. All spacing is 2, 4 or 8px. List rows are 16px; every other
+       row, control and drawer header 20px; list headers, cells and window
+       title bars 24px; the toolbar 32px.
+    6. White at low alpha. The only fill is white: 10% for a field, 20% for
+       hover, 40% for a line (--fill-1, --fill-2, --fill-3).
+    7. Instant. No transitions, no easing. Hover lifts opacity 50% to 100%
+       (icon buttons are full white at rest; only disabled ones fade), or
+       inverts to white with black text. Anything with an edge (icons, fields,
+       dropdowns, cells) gets a white edge on hover.
+    8. Colour is information. --green a live, editable value; --blue selection
+       and focus; --red the thing being dragged; --pending (amber) changed, not
+       yet saved; --danger destructive. Data colours (labels, swatches) come
+       from the data.
+    9. Hard text outline. Text over imagery gets a 1px black outline
+       (.text-outline), never a soft shadow.
+   10. Pixels stay pixels. Images render pixelated (.pixelated). Disabled
+       things get a checkerboard or a hatch, not a grey wash.
+   11. Headers. The text starts 8px from the left; chevrons, icons and counts
+       go on the opposite side, at the right edge.
+   12. One dropdown. Selector (.selection). It can be editable, carry a mark
+       after its value and actions under its list; there is no separate
+       type-or-pick input. Where choosing is the next step it is .empty: faded,
+       with a plus.
+   13. Sidebar. Rows that stay at the top, full width; under them only the
+       drawers scroll, scrollbar on the left; drawer headers stick. Drawers are
+       cells: thumbnail and slider rows with no gaps, 1px lines between every
+       box, thumbnails as wide as the row allows.
+   14. Icons. Any SVG, used as a mask and coloured by the text:
+       <span class="icon" style="--icon-src:url(x.svg)"><span></span></span>.
+   15. Tooltips. Never the HTML `title` attribute: the browser's own tooltip is
+       slow, grey and out of style. Every tooltip is a .tooltip (useTooltip).
+   16. Empty is two hyphens. An empty value shows as --, not a blank or "none":
+       a stage angle not set, a polygon with no name.
+   17. One date. Year-month-day, then the 24-hour time: 2026-12-17 16:57. Never
+       "7 DEC" or "12/17": the same order everywhere, and it sorts.
    ══════════════════════════════════════════════════════════════════════════ */
 
+/* Fonts come from Google Fonts. To host them yourself, replace this line with your own @font-face rules. */
 @import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
 
 
@@ -111,11 +129,15 @@
     --toolbar-height: 32px;
     --sidebar-width:  148px;    /* a thumbnail and its 16px slider bar, as cells */
     --ruler-size:     24px;
+    --stage-top:  calc(var(--toolbar-height) + var(--ruler-size) + 2px);   /* under the toolbar and the top ruler */
+    --stage-left: calc(var(--sidebar-width) + var(--ruler-size));          /* right of the sidebar and the left ruler */
 
     /* Effects */
     --shadow: rgba(0, 0, 0, 0.12) 0px 2px 10px, rgba(0, 0, 0, 0.16) 0px 2px 5px;
-    --text-outline:      1px 1px #000000, -1px 1px #000000, -1px -1px #000000, 1px -1px #000000;
-    --text-outline-soft: 1px 1px #00000080, -1px 1px #00000080, -1px -1px #00000080, 1px -1px #00000080;
+    /* An outline round text: a stroke painted under the letters, so half of it
+       shows, evenly, all the way round. Use with the three lines .text-outline has. */
+    --text-outline:      2px #000000;
+    --text-outline-soft: 2px #00000080;
     --checker: repeating-conic-gradient(#FFFFFF20 0% 25%, transparent 0% 50%);
     --hatch:   repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 6px);
     --hatch-hi: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px 6px);
@@ -194,23 +216,27 @@ span[placeholder]:empty:before {
     opacity: 0.75;
 }
 
+/* Scrollbars: 8px and black, with one line (the grey of the chrome's lines) on
+   the side facing the page, and a white thumb, 1px clear of the line, that goes
+   green under the pointer. */
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
     background: var(--bg);
 }
 
+::-webkit-scrollbar-track:vertical   { box-shadow: inset 1px 0px 0px var(--line); }
+::-webkit-scrollbar-track:horizontal { box-shadow: inset 0px 1px 0px var(--line); }
+
 ::-webkit-scrollbar-thumb {
-    background: #666666;
-    border: 1px solid transparent;
+    background: #FFFFFF;
+    border: 2px solid transparent;
     background-clip: padding-box;
 }
 
-::-webkit-scrollbar-thumb:hover {
-    background: #FFFFFF;
-    border: 1px solid transparent;
-    background-clip: padding-box;
-}
+::-webkit-scrollbar-thumb:hover { background-color: var(--green); }
+
+::-webkit-scrollbar-corner { background: var(--bg); }
 
 
 /* ── 3. UTILITIES ──────────────────────────────────────────────────────── */
@@ -242,14 +268,14 @@ span[placeholder]:empty:before {
 }
 
 /* Text that must read over an image. */
-.text-outline      { text-shadow: var(--text-outline); }
-.text-outline-soft { text-shadow: var(--text-outline-soft); }
+.text-outline      { -webkit-text-stroke: var(--text-outline);      paint-order: stroke fill; stroke-linejoin: round; }
+.text-outline-soft { -webkit-text-stroke: var(--text-outline-soft); paint-order: stroke fill; stroke-linejoin: round; }
 
 /* Glass: translucent black, blurred. The class, and the chrome that is always
    glass. The sidebar's is on a layer behind its contents: a blur on the sidebar
    itself would make it a backdrop of its own, and a drawer header's blur would
    see only its tint (a near-black band) instead of the picture. */
-.glass, .toolbar, .ruler, .sidebar::before {
+.glass, .toolbar, .ruler, .ruler-corner, .sidebar::before {
     background-color: var(--glass);
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
@@ -257,7 +283,9 @@ span[placeholder]:empty:before {
 .sidebar::before { content: ''; position: absolute; inset: -1px -1px 0px 0px; z-index: -1; pointer-events: none;
     border-top: 1px solid var(--line); border-right: 1px solid var(--line); }   /* out to the edges, where it draws the edge lines */
 
-/* Hairlines. Outlines sit inside the box, so they never move the layout. */
+/* Hairlines. Outlines sit inside the box, so they never move the layout.
+   .edge-dim at rest, .edge for chrome, .edge-hi when active (2px --blue when
+   selected), .edge-dashed for something empty. */
 .edge        { outline: 1px solid var(--line);     outline-offset: -1px; }
 .edge-dim    { outline: 1px solid var(--line-dim); outline-offset: -1px; }
 .edge-hi     { outline: 1px solid var(--line-hi);  outline-offset: -1px; }
@@ -337,17 +365,52 @@ span[placeholder]:empty:before {
 .sidebar-layers::-webkit-scrollbar-track { background: transparent; }
 .sidebar-layers::-webkit-scrollbar-thumb { background-color: var(--green); border: none; }
 
-/* A measuring strip along an edge of the stage. */
-.ruler {
+/* Rulers along the top and left of the stage (the Rulers component draws
+   them): the unit in .ruler-corner, right of the sidebar, then .ruler-top and
+   .ruler-left, both <canvas>. The top one is a 24px row between two lines, as a
+   row of the sidebar's cells is, so its lower line carries on from the line
+   under the sidebar's first row. The stage starts at --stage-top, --stage-left. */
+.ruler, .ruler-corner {
+    position: fixed;
+    z-index: 3;
     box-sizing: border-box;
-    border-bottom: 1px solid var(--line);
-    letter-spacing: 0px;
+    font-family: var(--font-display);
     font-size: var(--fs-xs);
+    letter-spacing: 0px;
     pointer-events: none;
     user-select: none;
 }
 
-/* Toolbar item that is switched on. */
+.ruler-corner {
+    top: var(--toolbar-height);
+    left: var(--sidebar-width);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--ruler-size);
+    height: calc(var(--ruler-size) + 2px);
+    border: solid var(--line);
+    border-width: 0px 1px 1px 0px;
+}
+
+.ruler-top {
+    top: var(--toolbar-height);
+    left: var(--stage-left);
+    width: calc(100% - var(--stage-left));
+    height: calc(var(--ruler-size) + 2px);
+    border: solid var(--line);
+    border-width: 1px 0px;
+}
+
+.ruler-left {
+    top: var(--stage-top);
+    left: var(--sidebar-width);
+    width: var(--ruler-size);
+    height: calc(100% - var(--stage-top));
+    box-shadow: inset -1px 0px 0px var(--line);   /* its line, inside the 24px */
+}
+
+/* Toolbar item that is switched on: one of its group at a time. */
 .selected-tool {
     background-color: var(--green-hi);
 }
@@ -578,8 +641,10 @@ span[placeholder]:empty:before {
 .inputbox {
     border: unset;
     border-radius: 0px;
-    /* A thin black outline round the text, so it reads over an image. */
-    text-shadow: 0.5px 0.5px #000000, -0.5px 0.5px #000000, -0.5px -0.5px #000000, 0.5px -0.5px #000000;
+    /* A thin black outline round the text, so it reads over an image: half a pixel of a 1px stroke. */
+    -webkit-text-stroke: 1px #000000;
+    paint-order: stroke fill;
+    stroke-linejoin: round;
 }
 
 /* The edge goes white on hover or focus. */
@@ -748,14 +813,19 @@ textarea.inputbox {
     left: 50%;
     transform: translate(-50%, -55%);
     font-size: var(--fs-xs);
-    text-shadow: var(--text-outline);
+    -webkit-text-stroke: var(--text-outline);
+    paint-order: stroke fill;
+    stroke-linejoin: round;
     pointer-events: none;
     z-index: 3;
 }
 
-/* Slider bar: vertical, 20px wide, as tall as its flex-row parent; 0% at the
-   bottom. From the outside in: a 1px line, a 1px black inset, the fill, and a
-   red handle 1px inside that on every side.
+/* Slider bar: a bar that fills up to its handle. Upright, it is 16px wide and
+   as tall as its flex-row parent, 0% at the bottom. With .horizontal it lies
+   down: 16px high, as wide as its parent (in a row, give it a width), 0% at the
+   left. From the outside in: a 1px line, 2px of black, the fill. The end
+   of the fill is the handle; at 0%, with no fill, a red line shows where it is.
+   An .opacity bar always shows it.
 
      <div class="slider-bar opacity" style="--value: 0.65">
          <div class="slider-bar-fill"></div>
@@ -763,11 +833,22 @@ textarea.inputbox {
          <span class="slider-bar-value">65%</span>
      </div>
 
-     .opacity   how see-through one thing is: a checkerboard fading to white
-     .weight    its share of a blend: empty, filled white up to the handle
+     .opacity   how see-through one thing is: a checkerboard as see-through as
+                the value, under a red handle, with no text
+     .weight    its share of a blend (the shares of the things blended add up to 100%)
+     .coloured  filled with --color, not white
 
-   Keep --value (0 to 1) and the text in step with the input. On a .weight bar,
-   add .empty at 0% and .full at 100%, so the fill reaches the very ends. */
+   Without the input it is a meter: it shows a value and nothing moves it. Set
+   --from (0 to 1) as well and the fill runs from there to --value, not from
+   the 0% end: a value either side of a middle. A lying bar may hold a
+   .slider-bar-mark: a line across it at --at (0 to 1), with a word beside it;
+   and a .slider-bar-name: a word or two centred over the fill.
+
+   The text turns the fill inside out (black on white); on a colour it is white,
+   softly outlined.
+
+   Keep --value (0 to 1, how far along the handle is) and the text in step with
+   the input. Add .empty at 0% and .full at 100%, so the fill reaches the very ends. */
 .slider-bar {
     position: relative;
     isolation: isolate;             /* for the value's blend mode */
@@ -778,25 +859,40 @@ textarea.inputbox {
     background-color: transparent;  /* see-through */
 }
 
-.slider-bar:has(input:focus-visible) { border-color: var(--blue); }
+/* Under the pointer, held, or focused: a white edge, as every hover ends on.
+   It is drawn over the bar's own line; where the bar is a cell, with no line
+   of its own, over the cell's lines round it. */
+.slider-bar { outline-offset: -1px; }
+.slider-bar:has(input):hover, .slider-bar:has(input:active, input:focus-visible) { outline: 1px solid #FFFFFF; }   /* (not a meter) */
 
 .slider-bar-fill {
     position: absolute;
-    inset: 1px;
+    inset: 2px;
 }
 
-/* Opacity and weight look the same: see-through, white up to the middle of the
-   handle, whose travel stops 2.5px from each end. How full the bar is, is the value. */
+/* See-through, filled up to the middle of the handle, which at each end of its
+   travel sits just inside the fill's end. How full the bar is, is the value. */
 .slider-bar .slider-bar-fill {
     top: auto;
-    height: calc(2.5px + var(--value, 0) * (100% - 7px));
-    background-color: #FFFFFF;
+    bottom: calc(2px + var(--from, 0) * (100% - 6px));
+    height: calc(1px + (var(--value, 0) - var(--from, 0)) * (100% - 6px));
+    background-color: var(--color, #FFFFFF);
 }
 
 .slider-bar.empty .slider-bar-fill { height: 0px; }
-.slider-bar.full .slider-bar-fill { height: auto; top: 1px; }
+.slider-bar.full .slider-bar-fill { height: auto; top: 2px; }
 
-/* Sticks out 4px past each end, to make up for the handle's grab margins. */
+/* Opacity: 2px white squares, as see-through as the value says. They cover the
+   whole bar and are cut off 1px short of the handle, so they stay put as it moves. */
+.slider-bar.opacity .slider-bar-fill {
+    top: 2px;
+    height: auto;
+    background: repeating-conic-gradient(var(--color, #FFFFFF) 0% 25%, transparent 0% 50%) left bottom / 4px 4px;
+    opacity: var(--value, 0);
+    clip-path: inset(calc(100% - var(--value, 0) * (100% - 2px) + 1px) 0px 0px 0px);
+}
+
+/* As wide as the fill. Sticks out 4px past each end, to make up for the handle's grab margins. */
 .slider-bar input {
     -webkit-appearance: none;
     appearance: none;
@@ -815,52 +911,201 @@ textarea.inputbox {
     background: transparent;
 }
 
-/* 3px of red; the 6px transparent borders above and below are the grab margin. */
+/* 2px, as wide as the fill, and red: at 0%, where it sits at the fill's end,
+   1px in from the line, and always on an .opacity bar. The 6px transparent
+   borders above and below are the grab margin. */
+.slider-bar input::-webkit-slider-runnable-track { width: 100%; }
 .slider-bar input::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
     box-sizing: content-box;
-    width: 14px;
-    height: 3px;
+    width: 100%;
+    height: 2px;
     border: solid transparent;
     border-width: 6px 0px;
     border-radius: 0%;
-    background-color: var(--red);
+    background-color: transparent;
     background-clip: content-box;
 }
+
+.slider-bar.empty input::-webkit-slider-thumb, .slider-bar.opacity input::-webkit-slider-thumb { background-color: var(--red); }
+.slider-bar.empty input::-moz-range-thumb, .slider-bar.opacity input::-moz-range-thumb { background-color: var(--red); }
 
 .slider-bar input::-moz-range-track { background: transparent; }
 
 .slider-bar input::-moz-range-thumb {
     box-sizing: content-box;
-    width: 14px;
-    height: 3px;
+    width: 100%;
+    height: 2px;
     border: solid transparent;
     border-width: 6px 0px;
     border-radius: 0%;
-    background-color: var(--red);
+    background-color: transparent;
     background-clip: content-box;
 }
 
-/* Runs down the bar, clear of the handle at 100%. */
+/* Runs down the bar, to 4px from its 0% end. */
 .slider-bar-value {
     position: absolute;
-    top: 8px;
+    bottom: 4px;
     left: 50%;
     transform: translateX(-50%);
     writing-mode: vertical-rl;
     font-size: var(--fs-xs);
-    font-weight: bolder;
     line-height: 1;
     color: #000000;
     letter-spacing: 0px;
     pointer-events: none;
 }
 
-/* Black on the filled part, white on the empty part. */
+/* The fill's colour turned inside out where it is over the fill (black on
+   white); white on the empty part. */
 .slider-bar .slider-bar-value {
     color: #FFFFFF;
     mix-blend-mode: difference;
+}
+
+.slider-bar.coloured .slider-bar-value { mix-blend-mode: normal; -webkit-text-stroke: var(--text-outline-soft); paint-order: stroke fill; stroke-linejoin: round; }   /* white, whatever the colour */
+
+/* Lying down: the same bar, turned a quarter. The value sits at the 100% end. */
+.slider-bar.horizontal {
+    flex: 0 0 auto;
+    width: auto;
+    height: 16px;
+}
+
+.slider-bar.horizontal .slider-bar-fill {
+    top: 2px;
+    right: auto;
+    bottom: 2px;
+    left: calc(2px + var(--from, 0) * (100% - 6px));
+    width: calc(1px + (var(--value, 0) - var(--from, 0)) * (100% - 6px));
+    height: auto;
+}
+
+.slider-bar.horizontal.empty .slider-bar-fill { width: 0px; }
+.slider-bar.horizontal.full .slider-bar-fill { width: auto; right: 2px; }
+.slider-bar.horizontal.opacity .slider-bar-fill {
+    right: 2px;
+    width: auto;
+    clip-path: inset(0px calc(100% - var(--value, 0) * (100% - 2px) + 1px) 0px 0px);
+}
+
+.slider-bar.horizontal input {
+    writing-mode: horizontal-tb;
+    direction: ltr !important;
+    top: 2px;
+    left: -4px;
+    width: calc(100% + 8px);
+    height: calc(100% - 4px);
+    cursor: ew-resize;
+}
+
+.slider-bar.horizontal input::-webkit-slider-runnable-track { height: 100%; }
+.slider-bar.horizontal input::-webkit-slider-thumb { width: 2px; height: 100%; border-width: 0px 6px; }
+.slider-bar.horizontal input::-moz-range-thumb { width: 2px; height: 100%; border-width: 0px 6px; }
+
+.slider-bar.horizontal .slider-bar-value {
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    right: 4px;
+    transform: translateY(-50%);
+    writing-mode: horizontal-tb;
+}
+
+/* A mark: a 1px white line across a lying bar at --at (0 to 1), its word after
+   it, or .before it near the far end. */
+.slider-bar-mark {
+    position: absolute;
+    top: 0px;
+    bottom: calc(var(--bottom, 2px) - 2px);     /* (in a cell on a grid's bottom edge, it stops short of that edge) */
+    left: calc(var(--left, 2px) + var(--at, 0) * (100% - 2px - var(--left, 2px) - var(--right, 2px)));
+    display: flex;
+    align-items: center;
+    padding-left: 3px;
+    border-left: 1px solid #FFFFFF;
+    font-size: var(--fs-xs);
+    line-height: 1;
+    color: #FFFFFF;
+    -webkit-text-stroke: var(--text-outline);
+    paint-order: stroke fill;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+.slider-bar-mark.before { transform: translateX(calc(1px - 100%)); padding: 0px 3px 0px 0px; border-left: none; border-right: 1px solid #FFFFFF; }
+/* A name: a word or two centred on the bar, over the fill. */
+.slider-bar-name {
+    position: absolute;
+    top: 0px;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    color: var(--color, #FFFFFF);   /* the fill's colour, outlined in black so it reads over the fill too */
+    -webkit-text-stroke: var(--text-outline);
+    paint-order: stroke fill;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+/* In a toolbar a lying bar is a cell: the bar's full height, 96px wide, no edge
+   of its own, and the cells' line before it. Taller than 16px, so the fill
+   keeps 2px of black round it, as in a row of cells. */
+.toolbar .slider-bar.horizontal {
+    --top: 2px; --left: 2px; --right: 2px; --bottom: 2px;
+    align-self: stretch;
+    flex: 0 0 96px;
+    height: auto;
+    margin-left: 1px;
+    border: none;
+    outline-offset: 0px;
+}
+.toolbar .slider-bar.horizontal::before { content: ''; position: absolute; left: -1px; top: 0px; bottom: 0px; width: 1px; background-color: var(--line); }
+
+/* In a .cells-row it is a cell too: as tall as the row (24px) and sized as a
+   .cell is. The fill keeps its 2px of black round it, as in any bar. At rest
+   that is 2px in from the cell's edge, or 3px on a side
+   where the row draws a line (the top and the left, inside the cell). Hovered,
+   the white edge lies on the cell's outermost pixel all the way round, as any
+   hovered cell's does, so it is 3px on every side. */
+.cells-row > .slider-bar.horizontal {
+    --top: 2px; --left: 2px; --right: 2px; --bottom: 2px;
+    align-self: stretch;
+    flex: 1 1 0;
+    box-sizing: content-box;        /* padding and all, as a .cell, so columns line up down the rows */
+    height: auto;
+    padding: 0px 6px;
+    border: none;
+}
+.cells-row + .cells-row > .slider-bar.horizontal { --top: 3px; }
+.cells-row > * + .slider-bar.horizontal { --left: 3px; }
+/* In a grid with an .edge of its own, that edge is on the outermost pixel of the cells along it. */
+.cells.edge > .cells-row:first-child > .slider-bar.horizontal { --top: 3px; }
+.cells.edge > .cells-row:last-child > .slider-bar.horizontal { --bottom: 3px; }
+.cells.edge > .cells-row > .slider-bar.horizontal:first-child { --left: 3px; }
+.cells.edge > .cells-row > .slider-bar.horizontal:last-child { --right: 3px; }
+/* (and while the popover or window it is in is hovered: that box's white edge is then on the cells' outermost pixel too) */
+.cells-row > .slider-bar.horizontal:has(input):hover, .cells-row > .slider-bar.horizontal:has(input:active, input:focus-visible),
+.popover-container:hover .cells-row > .slider-bar.horizontal, .window:hover .cells-row > .slider-bar.horizontal {
+    --top: 3px; --left: 3px; --right: 3px; --bottom: 3px;
+}
+/* (a toolbar's bar is placed by the same four insets) */
+.cells-row > .slider-bar.horizontal .slider-bar-fill, .toolbar .slider-bar.horizontal .slider-bar-fill {
+    top: var(--top);
+    bottom: var(--bottom);
+    left: calc(var(--left) + var(--from, 0) * (100% - 2px - var(--left) - var(--right)));
+    width: calc(1px + (var(--value, 0) - var(--from, 0)) * (100% - 2px - var(--left) - var(--right)));
+}
+.cells-row > .slider-bar.horizontal.empty .slider-bar-fill, .toolbar .slider-bar.horizontal.empty .slider-bar-fill { width: 0px; }
+.cells-row > .slider-bar.horizontal.full .slider-bar-fill, .toolbar .slider-bar.horizontal.full .slider-bar-fill { width: auto; right: var(--right); }
+.cells-row > .slider-bar.horizontal input, .toolbar .slider-bar.horizontal input {
+    top: var(--top);
+    left: calc(var(--left) - 6px);
+    width: calc(100% + 12px - var(--left) - var(--right));
+    height: calc(100% - var(--top) - var(--bottom));
 }
 
 
@@ -891,6 +1136,16 @@ textarea.inputbox {
 
 /* Confirmation: a question above two option-list items. */
 .option-list.confirm { max-width: 240px; }
+
+/* Confirm box: the same question asked over the whole app, on a .backdrop. A
+   black box with a white edge and no arrow: it points at nothing. */
+.option-list.confirm.confirm-box {
+    max-width: 360px;
+    padding: 6px;
+    background-color: #000000;
+    outline: 1px solid #FFFFFF;
+    outline-offset: -1px;
+}
 
 .confirm-message {
     margin-bottom: 2px;
@@ -977,7 +1232,9 @@ textarea.inputbox {
     white-space: nowrap;
     background-color: var(--green);
     color: #FFFFFF;
-    text-shadow: var(--text-outline-soft);
+    -webkit-text-stroke: var(--text-outline-soft);
+    paint-order: stroke fill;
+    stroke-linejoin: round;
     cursor: pointer;
 }
 
@@ -1024,7 +1281,7 @@ textarea.inputbox {
     align-items: stretch;
 }
 
-/* Selected: a 2px blue edge inside. */
+/* Selected: a 2px blue edge inside. A .thumb can be selected without being .active (in use). */
 .drawer.drop-active, .thumb.selected {
     outline: 2px solid var(--blue);
     outline-offset: -2px;
@@ -1084,11 +1341,12 @@ textarea.inputbox {
     align-items: stretch;
     border-top: 1px solid var(--line);
 }
-/* The thumbnail and its slider sit 1px in from the lines; the line between
-   them runs down the middle of that 2px. */
-.thumb-row > .thumb, .thumb-row > .slider-bar { margin: 1px; }
-.thumb-row > .slider-bar { border: none; }
-.thumb-row > .slider-bar::before { content: ''; position: absolute; left: -2px; top: -1px; bottom: -1px; width: 1px; background-color: var(--line); }
+/* The thumbnail sits 1px in from the lines. The slider has no edge of its own:
+   the cells' lines are its edge, its fill is 2px in from them as in any bar, and
+   its white hover edge lies on the lines. */
+.thumb-row > .thumb { margin: 1px; }
+.thumb-row > .slider-bar { border: none; outline-offset: 0px; }
+.thumb-row > .slider-bar::before { content: ''; position: absolute; left: -1px; top: 0px; bottom: 0px; width: 1px; background-color: var(--line); }
 
 .thumb-row > .thumb {
     flex: 1 1 0;
@@ -1191,7 +1449,8 @@ textarea.inputbox {
     border-left: none;
 }
 
-/* Tooltip: the smallest popover, holding a word or two of plain text. Its arrow
+/* Tooltip: the smallest popover, holding a word or two: a name in bold capitals
+   (<b>SAVE</b>), and anything said about it after, plain or in a signal colour. Its arrow
    is drawn in outline, where a popover's is solid. Opens below its anchor, or
    add .top, .left or .right. If it is pushed sideways to stay on screen, set
    --arrow-shift to how far, and the arrow keeps pointing at the anchor. */
@@ -1465,7 +1724,7 @@ textarea.inputbox {
 /* Settings and other read-outs: a .cell-label column, then the value. A
    .heading row names a section (bold), as in a window that mixes the user's
    settings with their organization's. */
-.cell-label { font-size: var(--fs-xs); color: var(--text-3); }   /* give a label column a width (88px in settings) */
+.cell-label { color: var(--text-3); }   /* the value's size, set apart by its grey. give a label column a width (88px in settings) */
 .cells-row.heading > .cell { font-weight: bolder; }
 
 /* A control in a cell fills it: no edge, no fill, no side padding of its own.

@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Icon } from '../components/Icon';
 import { Popover } from '../components/Popover';
+import { ConfirmBox } from '../components/ConfirmBox';
 import { Selector } from '../components/Selector';
 import { useTooltip, type Side } from '../components/Tooltip';
 import { Modal, Window } from '../components/Window';
@@ -15,22 +16,22 @@ import { MINERALS, Stats } from './data';
 export const Tooltips = () => {
   const tip = useTooltip();
   return (
-    <Section id="tooltips" title="Tooltips" note="the smallest popover: a word or two of text · hover these · never the HTML title attribute">
+    <Section id="tooltips" title="Tooltips">
       <div className="sg-demo">
-        <Item cap=".tooltip · what an icon does">
+        <Item>
           <div className="row">
-            <Icon name="plus" classes="button" {...tip('Add layer')} />
-            <Icon name="check" classes="button" {...tip('Apply')} />
-            <Icon name="grip" classes="button" {...tip('Move')} />
-            <Icon name="close" classes="button" {...tip('Delete')} />
+            <Icon name="plus" classes="button" {...tip(<b>ADD LAYER</b>)} />
+            <Icon name="check" classes="button" {...tip(<><b>APPLY</b> to this layer</>)} />
+            <Icon name="grip" classes="button" {...tip(<b>MOVE</b>)} />
+            <Icon name="close" classes="button" {...tip(<b>DELETE</b>)} />
           </div>
         </Item>
-        <Item cap=".top · .left · .right, or below without one">
+        <Item>
           <div className="row gap-2">
             {(['bottom', 'top', 'left', 'right'] as Side[]).map(side => <span key={side} className="edge-dim" style={{ padding: '4px 8px' }} {...tip('Undo', side)}>{side}</span>)}
           </div>
         </Item>
-        <Item cap="as it looks">
+        <Item>
           <div className="tooltip" style={{ position: 'relative', marginTop: 8 }}>Undo</div>
         </Item>
       </div>
@@ -42,12 +43,13 @@ export const Popovers = () => {
   const [visible, setVisible] = useState(true);
   const [rock, setRock] = useState('Gabbro');
   const [done, setDone] = useState('');
+  const [asking, setAsking] = useState(false), [restarted, setRestarted] = useState('');
   const button = (label: string) => (open: boolean, toggle: () => void) =>
     <div className={`btn edge${open ? ' primary' : ''}`} onClick={toggle}>{label}</div>;
   return (
-    <Section id="popovers" title="Popovers" note="click to open · Escape or a click outside closes">
+    <Section id="popovers" title="Popovers">
       <div className="sg-demo">
-        <Item cap=".popover-container › .control-row">
+        <Item>
           <Popover width={190} anchor={button('Settings')}>
             <div style={{ padding: 4 }}>
               <div className="control-row"><span>Visible</span><span className={`check${visible ? ' on' : ''}`} onClick={() => setVisible(v => !v)} /></div>
@@ -56,7 +58,7 @@ export const Popovers = () => {
             </div>
           </Popover>
         </Item>
-        <Item cap=".popover-right › .option-list">
+        <Item>
           <Popover side="right" anchor={button('Menu')}>
             {close => (
               <div className="option-list">
@@ -67,10 +69,10 @@ export const Popovers = () => {
             )}
           </Popover>
         </Item>
-        <Item cap={<>.cells › .cells-row › .cell · .cell.button<br />every control a box, split by 1px lines, like a window's title bar; 24px rows</>}>
+        <Item>
           <LayerCells />
         </Item>
-        <Item cap=".option-list.confirm › .confirm-message">
+        <Item>
           <div className="row gap-3">
             <Popover anchor={button('Delete sample')}>
               {close => (
@@ -83,6 +85,19 @@ export const Popovers = () => {
             </Popover>
             <span className="note">{done}</span>
           </div>
+        </Item>
+        <Item>
+          <div className="row gap-3">
+            {button('Restart')(false, () => setAsking(true))}
+            <span className="note">{restarted}</span>
+          </div>
+          {asking && (
+            <ConfirmBox
+              message="Restart the pond? This run is lost unless saved." confirmLabel="Restart"
+              onConfirm={() => { setRestarted('Restarted (not really).'); setAsking(false); }}
+              onCancel={() => { setRestarted('Kept.'); setAsking(false); }}
+            />
+          )}
         </Item>
       </div>
     </Section>
@@ -97,19 +112,19 @@ export const Feedback = () => {
   const push = (kind: 'info' | 'ok' | 'error', text: string) => setShown(s => [...s, { id: Date.now(), kind, text }]);
   const [value, setValue] = useState(0.42);
   return (
-    <Section id="notices" title="Notices & progress" note="click to send one to the corner · it closes itself; hover to keep it">
+    <Section id="notices" title="Notices & progress">
       <div className="sg-demo">
-        <Item cap={<>.notice · .ok · .error › .notice-head · .notice-message<br />24px header: kind on the left, close on the right</>}>
+        <Item>
           <div className="row gap-3">
             <div className="btn edge" onClick={() => push('info', 'Loadouts refreshed.')}>Info</div>
             <div className="btn edge" onClick={() => push('ok', 'Saved TS-027 and its 6 layers.')}>Done</div>
             <div className="btn edge" onClick={() => push('error', 'Upload failed: the server took longer than 300 s.')}>Error</div>
           </div>
         </Item>
-        <Item cap={<>as it looks: a running job<br />.progress inside, .btn-row of actions</>}>
+        <Item>
           <Notice title="Working 0:12" progress="busy" actions={<div className="btn danger">Cancel</div>}>Predicting TS-027 with the G-CNN...</Notice>
         </Item>
-        <Item cap={<>save status, after a name: unsaved · saving · saved · failed<br />.unsaved · .saving · .saved · .error (the chevron's size and stroke)</>}>
+        <Item>
           <div className="row gap-3">
             <span>TS-027<span className="unsaved" /></span>
             <span>TS-027<span className="unsaved saving" /></span>
@@ -117,7 +132,7 @@ export const Feedback = () => {
             <span>TS-027<span className="unsaved error" /></span>
           </div>
         </Item>
-        <Item cap={<>.progress · --value 0 to 1<br />.progress.busy: a block steps across</>}>
+        <Item>
           <div style={{ width: 280 }} className="col gap-3">
             <div onClick={() => setValue(v => (v + 0.17) % 1)} style={{ cursor: 'pointer' }}><Progress value={value} /></div>
             <Progress />
@@ -169,16 +184,16 @@ export const Windows = () => {
   const props = (id: WindowId) => ({ z: open.indexOf(id), onFocus: () => front(id), onClose: () => close(id) });
 
   return (
-    <Section id="windows" title="Windows" note="drag the title · resize from the sides · click one to bring it forward">
+    <Section id="windows" title="Windows">
       <div className="sg-demo">
-        <Item cap={<>.window › .window-controls (a .cells-row) › .window-handle (a .cell) · .window-content<br />STATS and CLASSES share data: untick a class and its share goes.</>}>
+        <Item>
           <div className="row gap-2">
             {(Object.keys(TITLES) as WindowId[]).map(id => (
               <div key={id} className={`btn edge${open.includes(id) ? ' primary' : ''}`} onClick={() => open.includes(id) ? close(id) : front(id)}>{TITLES[id]}</div>
             ))}
           </div>
         </Item>
-        <Item cap=".backdrop › .window.static › .dialog">
+        <Item>
           <div className="btn edge" onClick={() => setImporting(true)}>Open a dialog</div>
         </Item>
       </div>

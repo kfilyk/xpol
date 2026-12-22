@@ -1,6 +1,6 @@
 {
   "name": "@sudonyym/xpol",
-  "version": "0.4.2",
+  "version": "0.6.3",
   "description": "A black-field, hairline, monospace interface style: xpol.css and its React components.",
   "license": "MIT",
   "author": "Kelvin Filyk",

@@ -1,53 +1,54 @@
 // The rules and tokens.
 import type { CSSProperties, ReactNode } from 'react';
 import { Item } from './Item';
+import { RULES } from './rules';
+import { Drawer } from '../components/Drawer';
+import { Icon } from '../components/Icon';
+import { Selector } from '../components/Selector';
+import { useTooltip } from '../components/Tooltip';
 
 const Box = ({ className = '', style, children }: { className?: string; style?: CSSProperties; children?: ReactNode }) =>
     <div className={className} style={{ width: 48, height: 24, display: 'grid', placeItems: 'center', ...style }}>{children}</div>;
 
 const PIXELS = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4" shape-rendering="crispEdges"><rect width="4" height="4" fill="%232C4F70"/><rect x="1" y="1" width="2" height="2" fill="%23D8C9A0"/><rect x="3" width="1" height="1" fill="%238A5A2B"/></svg>';
 
-export const Rules = () => (
-    <section className="sg-section" id="rules">
-        <h2 className="sg-h">Rules <span>ten habits that make a screen look like it belongs</span></h2>
-        <div className="sg-demo rules">
-            <Item cap={<><b><i>01</i>Black field</b>The page is #000000. Chrome floating over content is 75% black with an 8px blur. Nothing is grey-filled.</>}>
-                <div className="row gap-3"><Box className="edge-dim" /><div className="sg-onchecker" style={{ padding: '6px 6px 6px 24px' }}><Box className="glass">chrome</Box></div></div>
-            </Item>
-            <Item cap={<><b><i>02</i>Square</b>border-radius is always 0. Buttons, inputs, thumbs, scrollbars, slider handles.</>}>
-                <div className="row gap-3" style={{ alignItems: 'center' }}><button className="btn">Button</button><input className="inputbox" defaultValue="input" style={{ width: 64 }} /><span className="check on" /></div>
-            </Item>
-            <Item cap={<><b><i>03</i>Hairlines, drawn inside</b>Edges are 1px <code>outline</code> with <code>outline-offset: -1px</code>, so a line never changes a size. Dim → white on hover → 2px when active. Windows and popovers are white at rest, just outside the box, moving onto its edge on hover.</>}>
-                <div className="row gap-3"><Box className="edge-dim">rest</Box><Box className="edge">hover</Box><Box className="edge-hi">active</Box></div>
-            </Item>
-            <Item cap={<><b><i>04</i>One typeface, one size</b>IBM Plex Mono 12px, tracked -0.5px. Secondary text is 10px. Hierarchy is brightness and weight, not size.</>}>
-                <div className="row gap-3" style={{ alignItems: 'baseline' }}><span>Quartz</span><b>Quartz</b><span className="muted">Quartz</span><span className="small muted">10px</span></div>
-            </Item>
-            <Item cap={<><b><i>05</i>2 / 4 / 8</b>All spacing is 2, 4 or 8px. Controls are 20px tall, bars 32px.</>}>
-                <div className="row" style={{ alignItems: 'flex-end', gap: 8 }}>{[2, 4, 8].map(g => <div key={g} className="row" style={{ gap: g }}>{[0, 1, 2].map(i => <div key={i} style={{ width: 8, height: 20, background: 'var(--fill-3)' }} />)}</div>)}</div>
-            </Item>
-            <Item cap={<><b><i>06</i>White at low alpha</b>The only fill is white: 10% for a field, 20% for hover, 40% for a line.</>}>
-                <div className="row gap-3">{['--fill-1', '--fill-2', '--fill-3'].map(f => <Box key={f} style={{ background: `var(${f})` }} />)}</div>
-            </Item>
-            <Item cap={<><b><i>07</i>Instant</b>No transitions. Hover either lifts opacity 50% → 100% (icons 75% → 100%) or inverts to white with black text.</>}>
-                <div className="row gap-3" style={{ alignItems: 'center' }}><button>hover me</button><div className="option-list-item">hover me</div></div>
-            </Item>
-            <Item cap={<><b><i>08</i>Colour is information</b>Green: a live, editable value. Blue: selection and focus. Red: the thing being dragged. Amber: changed, not yet saved. Pink-red: destructive.</>}>
-                <div className="row gap-3" style={{ alignItems: 'center' }}><span className="tag">0.52</span><Box style={{ outline: '2px solid var(--blue)', outlineOffset: -2 }} /><div style={{ width: 24, height: 3, background: 'var(--red)' }} /><span>TS-027<span className="unsaved" /></span><span style={{ color: 'var(--danger)' }}>Delete</span></div>
-            </Item>
-            <Item cap={<><b><i>09</i>Hard text outline</b>Text over imagery gets a 1px black outline on four sides, never a soft shadow.</>}>
-                <div className="sg-demo image" style={{ outline: 'none', padding: '8px 12px' }}><span className="text-outline">250 µm</span></div>
-            </Item>
-            <Item cap={<><b><i>10</i>Pixels stay pixels</b>Images render pixelated. Disabled things get a checkerboard or a hatch, not a grey wash.</>}>
-                <div className="row gap-3"><img src={PIXELS} width={24} height={24} style={{ imageRendering: 'pixelated' }} alt="" /><Box className="checker" /><Box className="hatch" /></div>
-            </Item>
-        </div>
-    </section>
-);
+/** Each rule shown working, by its number in xpol.css. */
+const SHOWN: Record<number, (tip: ReturnType<typeof useTooltip>) => ReactNode> = Object.fromEntries(Object.entries({
+    1: <div className="row gap-3"><Box className="edge-dim" /><div className="sg-onchecker" style={{ padding: '6px 6px 6px 24px' }}><Box className="glass">chrome</Box></div></div>,
+    2: <div className="row gap-3" style={{ alignItems: 'center' }}><button className="btn">Button</button><input className="inputbox" defaultValue="input" style={{ width: 64 }} /><span className="check on" /></div>,
+    3: <div className="row gap-3"><Box className="edge-dim">rest</Box><Box className="edge">hover</Box><Box className="edge-hi">active</Box></div>,
+    4: <div className="row gap-3" style={{ alignItems: 'baseline' }}><span>Quartz</span><b>Quartz</b><span className="muted">Quartz</span><span className="small muted">10px</span></div>,
+    5: <div className="row" style={{ alignItems: 'flex-end', gap: 8 }}>{[2, 4, 8].map(g => <div key={g} className="row" style={{ gap: g }}>{[0, 1, 2].map(i => <div key={i} style={{ width: 8, height: 20, background: 'var(--fill-3)' }} />)}</div>)}</div>,
+    6: <div className="row gap-3">{['--fill-1', '--fill-2', '--fill-3'].map(f => <Box key={f} style={{ background: `var(${f})` }} />)}</div>,
+    7: <div className="row gap-3" style={{ alignItems: 'center' }}><button>hover me</button><div className="option-list-item">hover me</div></div>,
+    8: <div className="row gap-3" style={{ alignItems: 'center' }}><span className="tag">0.52</span><Box style={{ outline: '2px solid var(--blue)', outlineOffset: -2 }} /><div style={{ width: 24, height: 3, background: 'var(--red)' }} /><span>TS-027<span className="unsaved" /></span><span style={{ color: 'var(--danger)' }}>Delete</span></div>,
+    9: <div className="sg-demo image" style={{ outline: 'none', padding: '8px 12px' }}><span className="text-outline">250 µm</span></div>,
+    10: <div className="row gap-3"><img src={PIXELS} width={24} height={24} style={{ imageRendering: 'pixelated' }} alt="" /><Box className="checker" /><Box className="hatch" /></div>,
+    11: <div style={{ width: 160 }}><Drawer title="CANVAS" count={2} startClosed /></div>,
+    12: <div className="row gap-3"><Selector options={[{ value: 'µm' }, { value: 'mm' }]} value="µm" onChange={() => {}} /><Selector empty options={[{ value: 'Granite' }]} value="" placeholder="No scope" onChange={() => {}} /></div>,
+    14: <div className="row gap-3">{['check', 'cog', 'folder', 'user'].map(i => <Icon key={i} name={i} />)}</div>,
+    16: <span><span className="muted">ANGLE </span>--</span>,
+    17: <span>2026-12-17 16:57</span>,
+}).map(([n, shown]) => [n, () => shown]));
+SHOWN[15] = tip => <div className="btn edge" {...tip(<b>UNDO</b>)}>hover me</div>;
+
+export const Rules = () => {
+    const tip = useTooltip();
+    return (
+        <section className="sg-section" id="rules">
+            <h2 className="sg-h">Rules</h2>
+            <div className="sg-demo rules">
+                {RULES.map(r => (
+                    <Item key={r.n} cap={<><i>{String(r.n).padStart(2, '0')}</i>{r.name}</>}>{SHOWN[r.n]?.(tip)}</Item>
+                ))}
+            </div>
+        </section>
+    );
+};
 
 export const Colour = () => (
     <section className="sg-section" id="colour">
-        <h2 className="sg-h">Colour <span>tokens in :root</span></h2>
+        <h2 className="sg-h">Colour</h2>
 
         <h3 className="sg-sub">Surfaces &amp; fills</h3>
         <div className="sg-swatches">
@@ -92,26 +93,23 @@ export const Colour = () => (
 
 export const Type = () => (
     <section className="sg-section" id="type">
-        <h2 className="sg-h">Type <span>IBM Plex Mono · Geist Mono for the app name only</span></h2>
-        <table className="sg-table"><tbody>
-            <tr><th>Sample</th><th>Token / class</th><th>Use</th></tr>
-            <tr><td><span className="display">Mosaic</span></td><td><code>.display</code> · --fs-lg 20px</td><td>App name. Geist Mono.</td></tr>
-            <tr><td><span style={{ fontSize: '22px' }} className="wide">SIGN IN</span></td><td><code>.panel-title</code> · --fs-xl 22px</td><td>Title of a sign-in panel. 600, tracked 2px.</td></tr>
-            <tr><td>Quartz 42.7% of area</td><td>--fs 12px</td><td>Everything. Tracked -0.5px.</td></tr>
-            <tr><td><span className="bold">LAYER 3</span></td><td><code>.bold</code></td><td>Window titles, active chips.</td></tr>
-            <tr><td><span className="muted">µm / px</span></td><td><code>.muted</code> · --text-2</td><td>Units, menu items at rest.</td></tr>
-            <tr><td><span style={{ fontSize: '11px' }} className="light">Plagioclase</span></td><td><code>.stats</code> · --fs-sm 11px</td><td>Dense tables; labels lighter weight.</td></tr>
-            <tr><td><span className="small">CANVAS</span></td><td><code>.small</code> · --fs-xs 10px</td><td>Drawer headers, counts, values on sliders.</td></tr>
-            <tr><td><span className="note">Drop an image here</span></td><td><code>.note</code></td><td>Hints and empty states. 10px italic grey.</td></tr>
-            <tr><td><span className="wide small">Continue</span></td><td><code>.wide</code></td><td>Uppercase calls to action. Tracked 2px.</td></tr>
-            <tr><td><span className="error">Wrong password</span></td><td><code>.error</code></td><td>Error text.</td></tr>
-        </tbody></table>
-
-        <h3 className="sg-sub">Over imagery: <code>.text-outline</code> and <code>.text-outline-soft</code></h3>
+        <h2 className="sg-h">Type</h2>
+        <div className="sg-demo">
+            <Item><span className="display">Mosaic</span></Item>
+            <Item><span style={{ fontSize: '22px' }} className="wide">SIGN IN</span></Item>
+            <Item>Quartz 42.7% of area</Item>
+            <Item><span className="bold">LAYER 3</span></Item>
+            <Item><span className="muted">µm / px</span></Item>
+            <Item><span style={{ fontSize: '11px' }} className="light">Plagioclase</span></Item>
+            <Item><span className="small">CANVAS</span></Item>
+            <Item><span className="note">Drop an image here</span></Item>
+            <Item><span className="wide small">Continue</span></Item>
+            <Item><span className="error">Wrong password</span></Item>
+        </div>
         <div className="sg-demo image">
-            <span className="text-outline">250 µm · .text-outline</span>
-            <span className="text-outline-soft">250 µm · .text-outline-soft</span>
-            <span>250 µm · none</span>
+            <span className="text-outline">250 µm</span>
+            <span className="text-outline-soft">250 µm</span>
+            <span>250 µm</span>
         </div>
     </section>
 );
@@ -125,32 +123,32 @@ const SWATCH = { width: 96, height: 48 };
 
 export const Space = () => (
     <section className="sg-section" id="space">
-        <h2 className="sg-h">Space &amp; size <span>2 / 4 / 8, then doubles</span></h2>
+        <h2 className="sg-h">Space &amp; size</h2>
         <div className="sg-demo">
-            {SPACES.map(([t, px]) => <Item key={t} cap={`${t} · ${px}`}><div className="sg-bar" style={{ width: px }} /></Item>)}
+            {SPACES.map(([t, px]) => <Item key={t}><div className="sg-bar" style={{ width: px }} /></Item>)}
         </div>
         <h3 className="sg-sub">Heights</h3>
         <div className="sg-demo">
-            {HEIGHTS.map(([t, px, use]) => <Item key={t} cap={`${t} · ${use}`}><div className="sg-hbox" style={{ height: px }}>{px}</div></Item>)}
+            {HEIGHTS.map(([t, px]) => <Item key={t}><div className="sg-hbox" style={{ height: px }}>{px}</div></Item>)}
         </div>
     </section>
 );
 
 export const Lines = () => (
     <section className="sg-section" id="lines">
-        <h2 className="sg-h">Lines &amp; surfaces <span>outlines inside the box</span></h2>
+        <h2 className="sg-h">Lines &amp; surfaces</h2>
         <div className="sg-demo">
-            <Item cap=".edge-dim · rest"><div className="edge-dim" style={SWATCH} /></Item>
-            <Item cap=".edge · chrome"><div className="edge" style={SWATCH} /></Item>
-            <Item cap=".edge-hi · active"><div className="edge-hi" style={SWATCH} /></Item>
-            <Item cap="2px --blue · selected"><div style={{ ...SWATCH, outline: '2px solid var(--blue)', outlineOffset: -2 }} /></Item>
-            <Item cap=".edge-dashed · empty"><div className="edge-dashed" style={SWATCH} /></Item>
+            <Item><div className="edge-dim" style={SWATCH} /></Item>
+            <Item><div className="edge" style={SWATCH} /></Item>
+            <Item><div className="edge-hi" style={SWATCH} /></Item>
+            <Item><div style={{ ...SWATCH, outline: '2px solid var(--blue)', outlineOffset: -2 }} /></Item>
+            <Item><div className="edge-dashed" style={SWATCH} /></Item>
         </div>
         <h3 className="sg-sub">Glass and patterns</h3>
         <div className="sg-demo">
-            <Item cap=".glass · over imagery"><div className="sg-demo image" style={{ outline: 'none', padding: 8 }}><Box className="glass edge" style={{ width: 120, height: 32 }}>.glass</Box></div></Item>
-            <Item cap=".checker"><div className="checker" style={SWATCH} /></Item>
-            <Item cap=".hatch"><div className="hatch edge-dim" style={SWATCH} /></Item>
+            <Item><div className="sg-demo image" style={{ outline: 'none', padding: 8 }}><Box className="glass edge" style={{ width: 120, height: 32 }}>.glass</Box></div></Item>
+            <Item><div className="checker" style={SWATCH} /></Item>
+            <Item><div className="hatch edge-dim" style={SWATCH} /></Item>
         </div>
     </section>
 );

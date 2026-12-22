@@ -12,31 +12,29 @@ export const Icons = () => {
   const tip = useTooltip();
   const [tool, setTool] = useState('plus');
   return (
-    <Section id="icons" title="Icons" note=".icon — any SVG, used as a mask, coloured by currentColor">
+    <Section id="icons" title="Icons">
       <div className="sg-demo">
-        <Item cap=".icon · 1em, inherits colour">
+        <Item>
           <div className="row gap-3">{['check', 'close', 'plus', 'grip'].map(n => <Icon key={n} name={n} />)}</div>
         </Item>
-        <Item cap=".icon.button · 20px, hover me">
+        <Item>
           <div className="row">{['check', 'plus', 'close', 'grip'].map(n => <Icon key={n} name={n} classes="button" {...tip(`i-${n}`, 'top')} />)}</div>
         </Item>
-        <Item cap=".icon.chevron · .right .down .left">
+        <Item>
           <div className="row gap-3" style={{ height: 20 }}><Chevron to="up" /><Chevron to="right" /><Chevron to="down" /><Chevron to="left" /></div>
         </Item>
-        <Item cap="--icon-color">
+        <Item>
           <div className="row gap-3"><Icon name="check" classes="button" colour="var(--green)" /><Icon name="close" classes="button" colour="var(--danger)" /></div>
         </Item>
-        <Item cap=".selected-tool · pick one">
+        <Item>
           <div className="row">
             {['plus', 'grip', 'check'].map(n => (
               <Icon key={n} name={n} classes={`button${tool === n ? ' selected-tool opaque' : ''}`} onClick={() => setTool(n)} />
             ))}
           </div>
         </Item>
-        <Item cap=".shimmer"><Icon name="plus" classes="button shimmer" /></Item>
+        <Item><Icon name="plus" classes="button shimmer" /></Item>
       </div>
-      <h3 className="sg-sub">Markup</h3>
-      <pre className="sg-pre">{'<span class="icon button" style="--icon-src: url(icons/save.svg)"><span></span></span>'}</pre>
     </Section>
   );
 };
@@ -44,17 +42,17 @@ export const Icons = () => {
 export const Buttons = () => (
   <Section id="buttons" title="Buttons">
     <div className="sg-demo">
-      <Item cap="<button> · 50% → 100%"><div className="row gap-3"><button>Bare button</button><button>Another</button></div></Item>
-      <Item cap=".btn-row › .btn · .btn.danger · .btn.primary">
+      <Item><div className="row gap-3"><button>Bare button</button><button>Another</button></div></Item>
+      <Item>
         <div className="edge-dim" style={{ width: 280 }}>
           <div className="btn-row" style={{ borderTop: 'none' }}>
             <div className="btn">Keep as layer</div><div className="btn danger">Discard</div><div className="btn primary">Import</div>
           </div>
         </div>
       </Item>
-      <Item cap=".btn.disabled"><div className="btn disabled">Disabled</div></Item>
-      <Item cap=".btn.cta"><button className="btn cta">Continue</button></Item>
-      <Item cap=".btn.hatched"><button className="btn hatched">Dev sign-in</button></Item>
+      <Item><div className="btn disabled">Disabled</div></Item>
+      <Item><button className="btn cta">Continue</button></Item>
+      <Item><button className="btn hatched">Dev sign-in</button></Item>
     </div>
   </Section>
 );
@@ -73,23 +71,23 @@ const Pick = ({ options, icon, empty, editable }: { options: Option[]; icon?: st
 export const Inputs = () => (
   <Section id="inputs" title="Inputs">
     <div className="sg-demo">
-      <Item cap={<>InputBox<br />Enter keeps, Escape puts back, Tab takes the hint</>}><InputBox placeholder="Sample name" /></Item>
-      <Item cap=".inputbox · filled"><input className="inputbox" defaultValue="TS-027" style={{ width: 80 }} /></Item>
-      <Item cap=".search"><input className="search" placeholder="Search labels" /></Item>
-      <Item cap=".selection · pick from the list"><Pick options={[{ value: 'µm' }, { value: 'mm' }, { value: 'px' }]} /></Item>
-      <Item cap=".selection.empty · nothing chosen yet: faded, a plus for the chevron"><Pick options={[{ value: '', label: 'No scope' }, { value: 'zeiss', label: 'Zeiss' }]} icon="grip" empty /></Item>
-      <Item cap=".selection · icon on the box"><Pick icon="grip" options={[{ value: 'none', label: 'No scope' }, { value: 'zeiss', label: 'Zeiss' }]} /></Item>
-      <Item cap=".selection · icons on the options"><Pick options={[{ value: 'add', label: 'Add', icon: 'plus' }, { value: 'done', label: 'Done', icon: 'check' }, { value: 'drop', label: 'Remove', icon: 'close' }]} /></Item>
-      <Item cap=".selection · editable: type, or pick from the list"><Pick options={[{ value: 'Granite' }, { value: 'Gabbro' }, { value: 'Schist' }, { value: 'Marble' }]} editable /></Item>
-      <Item cap=".check · .check.on"><div className="row gap-3" style={{ height: 20 }}><Check /><Check /></div></Item>
-      <Item cap=".inputbox.lg"><input className="inputbox lg" placeholder="Email" style={{ width: 200 }} /></Item>
-      <Item cap={<>.inputbox.plain<br />reads as text; grey underline on hover, field when typing</>}>
+      <Item><InputBox placeholder="Sample name" /></Item>
+      <Item><input className="inputbox" defaultValue="TS-027" style={{ width: 80 }} /></Item>
+      <Item><input className="search" placeholder="Search labels" /></Item>
+      <Item><Pick options={[{ value: 'µm' }, { value: 'mm' }, { value: 'px' }]} /></Item>
+      <Item><Pick options={[{ value: '', label: 'No scope' }, { value: 'zeiss', label: 'Zeiss' }]} icon="grip" empty /></Item>
+      <Item><Pick icon="grip" options={[{ value: 'none', label: 'No scope' }, { value: 'zeiss', label: 'Zeiss' }]} /></Item>
+      <Item><Pick options={[{ value: 'add', label: 'Add', icon: 'plus' }, { value: 'done', label: 'Done', icon: 'check' }, { value: 'drop', label: 'Remove', icon: 'close' }]} /></Item>
+      <Item><Pick options={[{ value: 'Granite' }, { value: 'Gabbro' }, { value: 'Schist' }, { value: 'Marble' }]} editable /></Item>
+      <Item><div className="row gap-3" style={{ height: 20 }}><Check /><Check /></div></Item>
+      <Item><input className="inputbox lg" placeholder="Email" style={{ width: 200 }} /></Item>
+      <Item>
         <div className="col" style={{ width: 200 }}>
           <InputBox classes="plain" defaultValue="dev_white_down.png" spellCheck={false} />
           <span className="muted">51.72KB</span>
         </div>
       </Item>
-      <Item cap={<>textarea.inputbox<br />16px lines; grows with its text, 3 to 12 lines</>}>
+      <Item>
         <textarea className="inputbox" style={{ width: 280 }} placeholder="Notes on this sample" defaultValue={'Medium-grained, equigranular.\nOlivine partly altered to serpentine along fractures.'} />
       </Item>
     </div>
@@ -101,15 +99,68 @@ export const Sliders = () => {
   const [colour, setColour] = useState(70);
   const [opacity, setOpacity] = useState(0.65);
   const [weight, setWeight] = useState(0.63);
+  const [speed, setSpeed] = useState(24);
+  const [tool, setTool] = useState(40);
   return (
     <Section id="sliders" title="Sliders">
       <div className="sg-demo">
-        <Item cap=".slider-container › .slider + .slider-value"><Slider value={size} onChange={setSize} label="Size" /></Item>
-        <Item cap="--color on .slider"><Slider value={colour} onChange={setColour} colour="var(--green)" label="Coloured" /></Item>
-        <Item cap={<>.slider-bar.opacity<br />how see-through one thing is</>}>
+        <Item>
+          <div style={{ width: 160 }}><Slider horizontal value={size} onChange={setSize} min={5} max={100} step={1} unit="px" label="Size" /></div>
+        </Item>
+        <Item>
+          <div style={{ width: 160 }}><Slider horizontal value={colour} onChange={setColour} min={5} max={100} step={1} unit="px" colour="var(--green)" label="Coloured" /></div>
+        </Item>
+        {/* in a toolbar the bar is a cell at the bar's full height. The strip is a toolbar kept in the page, its edge drawn just outside so it does not lie over the bar's 2px of black */}
+        <Item>
+          <div className="toolbar" style={{ position: 'relative', width: 240, outline: '1px solid var(--line)' }}>
+            <div className="toolbar-right"><Slider horizontal value={tool} onChange={setTool} min={5} max={100} step={1} unit="px" colour="var(--green)" label="Size" /></div>
+          </div>
+        </Item>
+        <Item>
+          <div className="cells edge" style={{ width: 360 }}>
+            <div className="cells-row">
+              <div className="cell"><span className="cell-label">LIVE</span>128</div>
+              <div className="cell"><span className="cell-label">DEAD</span>0</div>
+              <div className="cell"><span className="cell-label">LOW</span>128</div>
+            </div>
+            <div className="cells-row">
+              <div className="cell"><span className="cell-label">TIME</span>531</div>
+              <Slider horizontal value={speed} onChange={setSpeed} min={1} max={31} step={1} format={v => v === 31 ? 'MAX' : `${v * 10} TPS`} label="Speed" />
+              <div className="cell button">Restart</div>
+            </div>
+            <div className="cells-row">
+              <div className="cell button">Load</div>
+              <div className="cell button">Save</div>
+              <div className="cell"><span className="cell-label">SEED</span>10791999</div>
+            </div>
+          </div>
+        </Item>
+        <Item>
+          <div className="popover-container" style={{ width: 240 }}><div className="cells"><div className="cells-row">
+            <div className="cell" style={{ flex: 'none' }}><span className="cell-label">SPEED</span></div>
+            <Slider horizontal value={speed} onChange={setSpeed} min={1} max={31} step={1} format={v => v === 31 ? 'MAX' : `${v * 10} TPS`} label="Speed" />
+          </div></div></div>
+        </Item>
+        <Item>
+          <div className="cells edge" style={{ width: 360 }}>
+            <div className="cells-row">
+              <div className="cell"><span className="cell-label">AGE</span><b>5798</b></div>
+              <div className="cell"><span className="cell-label">BRAIN</span>55.4</div>
+            </div>
+            <div className="cells-row">
+              <Slider horizontal value={377} max={1017} mark={{ at: 900, label: '0.9' }} name="ϟ 377/1017" format={() => ''} colour="var(--pending)" label="Energy" />
+            </div>
+            {([['R', -0.48, 'var(--red)'], ['G', 0.2, 'var(--green-hi)'], ['B', 0.22, 'var(--blue)']] as const).map(([name, v, colour]) => (
+              <div className="cells-row" key={name}>
+                <Slider horizontal value={v} min={-1} max={1} from={0} name={name} format={v => v.toFixed(2)} colour={colour} label={name} />
+              </div>
+            ))}
+          </div>
+        </Item>
+        <Item>
           <div className="row" style={{ height: 96, alignItems: 'stretch' }}><Slider type="OPACITY" value={opacity} onChange={setOpacity} /></div>
         </Item>
-        <Item cap={<>.slider-bar.weight<br />shares of a blend: these two add up to 100%</>}>
+        <Item>
           <div className="row gap-3" style={{ height: 96, alignItems: 'stretch' }}>
             <Slider type="WEIGHT" value={weight} onChange={setWeight} />
             <Slider type="WEIGHT" value={1 - weight} onChange={w => setWeight(1 - w)} />
@@ -144,7 +195,7 @@ export const Lists = () => {
   return (
     <Section id="lists" title="Lists & rows">
       <div className="sg-demo">
-        <Item cap=".option-list › .option-list-item · .active .disabled .danger">
+        <Item>
           <div className="edge-hi" style={{ background: '#000' }}>
             <div className="option-list">
               {['Rename', 'Duplicate'].map(o => <div key={o} className={`option-list-item${o === item ? ' active' : ''}`} onClick={() => setItem(o)}>{o}</div>)}
@@ -153,10 +204,10 @@ export const Lists = () => {
             </div>
           </div>
         </Item>
-        <Item cap=".list-row · .head .off › .check .swatch .label .count">
+        <Item>
           <div className="edge-dim" style={{ width: 220 }}><ClassList off={off} setOff={setOff} /></div>
         </Item>
-        <Item cap=".stats › .stats-table › .stats-label .stats-percent">
+        <Item>
           <div className="edge-dim" style={{ width: 200 }}><Stats /></div>
         </Item>
       </div>
@@ -185,9 +236,9 @@ const Tag = ({ value: initial }: { value: string }) => {
 export const Chips = () => {
   const [active, setActive] = useState('K-feldspar');
   return (
-    <Section id="chips" title="Chips & tags" note="the colour comes from the data">
+    <Section id="chips" title="Chips & tags">
       <div className="sg-demo">
-        <Item cap=".chip · .active · .selected — set --chip-color and --chip-contrast">
+        <Item>
           <div className="row gap-1" style={{ alignItems: 'flex-start', height: 32 }}>
             {MINERALS.map(m => (
               <span
@@ -199,10 +250,10 @@ export const Chips = () => {
             <span className="chip">No colour</span>
           </div>
         </Item>
-        <Item cap=".tag · click to edit">
+        <Item>
           <div className="row gap-2" style={{ height: 20 }}><span className="muted">scale</span><Tag value="0.52" /><span className="muted">µm/px</span></div>
         </Item>
-        <Item cap=".swatch"><div className="row gap-2">{MINERALS.map(m => <span key={m.name} className="swatch" style={{ background: m.colour }} />)}</div></Item>
+        <Item><div className="row gap-2">{MINERALS.map(m => <span key={m.name} className="swatch" style={{ background: m.colour }} />)}</div></Item>
       </div>
     </Section>
   );

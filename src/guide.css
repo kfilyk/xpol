@@ -1,113 +1,67 @@
-/* Layout of this guide only. Everything prefixed sg- stays here; the system is xpol.css. */
-:root { --sidebar-width: 160px; }
+/* Layout of this guide only. Everything prefixed sg- stays here; the system is xpol.css.
+   The guide keeps xpol's own rules: spacing of 2, 4, 8 or 16px, the type sizes
+   and greys from the tokens, hairlines drawn inside. */
 
-html { scroll-padding-top: 48px; }
-
+/* Everything live and packed close: the page is for looking at. What a thing is
+   for, and when to use it, is written in xpol.css. Two columns of sections,
+   each as tall as it needs; the wide ones run across both. No sidebar: the left
+   ruler is against the edge. */
 .sg-main {
-    margin-top: var(--toolbar-height);
-    margin-left: var(--sidebar-width);
-    padding: 16px 16px 96px;
+    margin-top: var(--stage-top);
+    margin-left: var(--ruler-size);
+    padding: var(--s-4);
+    column-count: 2;
+    column-gap: var(--s-4);
 }
+.ruler-corner, .ruler-left, .ruler-top { --sidebar-width: 0px; --stage-left: var(--ruler-size); }   /* (the sidebar example further down keeps its own width) */
+#rules, #colour { column-span: all; }
 
-.sg-nav a {
-    display: block;
-    height: var(--h);
-    line-height: var(--h);
-    padding: 0px 8px;
-    color: var(--text-2);
-    text-decoration: none;
-}
-.sg-nav a:hover { background-color: #FFFFFF; color: #000000; }
+.sg-section { margin-bottom: var(--s-4); break-inside: avoid; }
 
-.sg-section { margin-bottom: 32px; }
+/* A section's name, and a group's within it: small, grey. */
+.sg-h, .sg-sub { font-size: var(--fs-xs); font-weight: normal; color: var(--text-3); }
+.sg-h { margin-bottom: var(--s-2); text-transform: uppercase; }
+.sg-sub { margin: var(--s-3) 0 var(--s-2); }
 
-.sg-h {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    margin-bottom: 8px;
-    font-family: var(--font-display);
-    font-size: var(--fs-lg);
-    font-weight: 500;
-    text-transform: uppercase;
-}
-.sg-h span { font-size: var(--fs-xs); font-weight: normal; color: var(--text-3); text-transform: none; }
-
-.sg-sub { margin: 24px 0 8px; color: var(--text-2); }
-.sg-sub code, .sg-p code, .sg-table code { color: #FFFFFF; background-color: var(--fill-1); padding: 0px 3px; }
-code { font-family: inherit; }
-
-.sg-p { max-width: 68ch; line-height: 1.5; color: var(--text-2); margin-bottom: 8px; }
-
-/* A list of examples, one per row: docs on the left, the live thing on the right. */
+/* A box of examples, side by side, wrapping. */
 .sg-demo {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
     outline: 1px solid var(--line-dim);
     outline-offset: -1px;
 }
+.sg-item { padding: var(--s-3); }
+.sg-item > .sg-ex { min-width: 0; }
+
+/* Imagery, for what is shown over a picture. */
 .sg-demo.image {
-    background-image:
-        linear-gradient(120deg, #3b2a55 0%, #8a5a2b 30%, #d8c9a0 48%, #2c4f70 70%, #101820 100%);
+    gap: var(--s-4);
+    padding: var(--s-3);
+    background-image: linear-gradient(120deg, #3b2a55 0%, #8a5a2b 30%, #d8c9a0 48%, #2c4f70 70%, #101820 100%);
 }
-.sg-item {
-    display: grid;
-    grid-template-columns: 260px 1fr;
-    gap: 24px;
-    align-items: center;
-    padding: 12px 16px;
-}
-.sg-item + .sg-item { border-top: 1px solid var(--line-dim); }
-.sg-item > .sg-cap { color: var(--text-3); font-size: var(--fs-xs); line-height: 1.5; }
-.sg-item > .sg-ex  { justify-self: start; min-width: 0; }
-
-/* The rules: a sentence of docs, and the rule shown working. */
-.sg-demo.rules .sg-cap   { color: var(--text-2); font-size: var(--fs); }
-.sg-demo.rules .sg-cap b { display: block; color: #FFFFFF; margin-bottom: 2px; }
-.sg-demo.rules .sg-cap i { font-style: normal; color: var(--text-4); margin-right: 6px; }
-
-.sg-hero { margin-bottom: 32px; }
-.sg-hero h1 { font-family: var(--font-display); font-size: 56px; font-weight: 500; letter-spacing: -3px; line-height: 1; }
-.sg-hero p { margin-top: 12px; }
-
-
-.sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
-.sg-sw { outline: 1px solid var(--line-dim); outline-offset: -1px; }
-.sg-sw > div:first-child { height: 40px; }
-.sg-sw > div:last-child { padding: 4px 6px; border-top: 1px solid var(--line-dim); line-height: 1.4; }
-.sg-sw small { display: block; font-size: var(--fs-xs); color: var(--text-3); }
 .sg-onchecker { background-image: var(--checker); background-size: 12px 12px; }
 
-.sg-table { width: 100%; border-collapse: collapse; text-align: left; }
-.sg-table th { font-weight: normal; font-size: var(--fs-xs); color: var(--text-3); padding: 2px 8px 4px 0; border-bottom: 1px solid var(--line); }
-.sg-table td { padding: 3px 8px 3px 0; border-bottom: 1px solid var(--line-dim); vertical-align: top; color: var(--text-2); }
-.sg-table td:first-child { white-space: nowrap; color: #FFFFFF; }
-.sg-table tr.sg-group td { padding-top: 16px; font-size: var(--fs-xs); color: var(--text-3); text-transform: uppercase; border-bottom-color: var(--line); }
+/* The rules: each one's name over the rule shown working. */
+.sg-demo.rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); align-items: stretch; }
+.sg-demo.rules .sg-item { display: flex; flex-direction: column; gap: var(--s-3); }
+.sg-demo.rules .sg-cap   { font-size: var(--fs-xs); color: var(--text-2); }
+.sg-demo.rules .sg-cap i { font-style: normal; color: var(--text-4); margin-right: var(--s-3); }
 
+/* Colour: the four groups side by side, each a boxed list of its tokens, a 24px
+   row apiece as in a row of cells: a square of it, its name, then its value and use in grey. */
+#colour { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--s-4); align-items: start; }
+#colour .sg-h { grid-column: 1 / -1; }
+#colour .sg-sub { grid-row: 2; margin-top: 0px; }
+.sg-swatches { grid-row: 3; display: flex; flex-direction: column; outline: 1px solid var(--line-dim); outline-offset: -1px; }
+.sg-sw { display: flex; align-items: center; gap: var(--s-3); height: var(--h-md); padding: 0px 6px; white-space: nowrap; overflow: hidden; }
+.sg-sw + .sg-sw { border-top: 1px solid var(--line-dim); }
+.sg-sw > div:first-child { flex: 0 0 16px; height: 16px; outline: 1px solid var(--line-dim); outline-offset: -1px; }
+.sg-sw small { margin-left: var(--s-3); font-size: var(--fs-xs); color: var(--text-3); }
+
+/* Space and size: a bar as wide as the space, a box as tall as the height. */
 .sg-bar { background-color: #FFFFFF; height: 8px; }
 .sg-hbox { width: 64px; outline: 1px solid var(--line); outline-offset: -1px; display: flex; align-items: center; justify-content: center; font-size: var(--fs-xs); }
-
-.sg-pre {
-    margin: 0;
-    padding: 12px;
-    font-family: inherit;
-    line-height: 1.5;
-    white-space: pre-wrap;
-    color: var(--text-2);
-    background-color: var(--fill-1);
-    outline: 1px solid var(--line-dim);
-    outline-offset: -1px;
-    user-select: all;
-}
-
-.sg-fakethumb { display: block; width: 96px; height: 64px; image-rendering: pixelated; }
-
-@media (max-width: 720px) {
-    .sidebar { display: none; }
-    .sg-main { margin-left: 0; padding: 24px 16px 64px; }
-    .sg-item { grid-template-columns: 1fr; gap: 8px; }
-    .sg-hero h1 { font-size: 40px; }
-}
 
 /* The overlay in the layer list examples. */
 .grid-lines {
@@ -115,4 +69,11 @@ code { font-family: inherit; }
         linear-gradient(to right, #FFFFFF 2px, transparent 2px),
         linear-gradient(to bottom, #FFFFFF 2px, transparent 2px);
     background-size: 25% 33.34%;
+}
+
+/* One column where two will not fit. */
+@media (max-width: 720px) {
+    .sg-main { column-count: 1; }
+    #colour { grid-template-columns: 1fr 1fr; }
+    #colour .sg-sub, .sg-swatches { grid-row: auto; }
 }

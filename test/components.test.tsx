@@ -85,13 +85,14 @@ describe('Progress', () => {
 describe('Slider', () => {
   it('hands back a number', () => {
     const onChange = vi.fn();
-    render(<Slider value={10} onChange={onChange} label="size" />);
+    render(<Slider horizontal value={10} onChange={onChange} min={5} max={100} step={1} unit="px" label="size" />);
+    expect(screen.getByText('10px')).toBeTruthy();
     fireEvent.change(screen.getByRole('slider', { name: 'size' }), { target: { value: '42' } });
     expect(onChange).toHaveBeenCalledWith(42);
   });
 
   it('as a bar: 0 to 1, shown as a percent, marked empty and full at the ends', () => {
-    const { container, rerender } = render(<Slider type="OPACITY" value={0.5} onChange={() => {}} />);
+    const { container, rerender } = render(<Slider type="WEIGHT" value={0.5} onChange={() => {}} />);
     const bar = container.firstElementChild!;
     expect(screen.getByText('50%')).toBeTruthy();
     expect(screen.getByRole('slider').getAttribute('max')).toBe('1');
