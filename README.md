@@ -20,7 +20,7 @@ import { Icon, Selector } from '@sudonyym/xpol';
 ```
 
 `xpol.css` also works on its own, without React: the rules and every class are
-described at its top. The style guide in this repo shows them all live:
-`npm run dev`.
+described at its top. The style guide shows them all live:
+https://kfilyk.github.io/xpol/ (or `npm run dev` in this repo).
 
 Requires React 18 or later.
